@@ -1,6 +1,7 @@
+using FitTrack.Domain;
 using Microsoft.AspNetCore.Mvc;
 
-namespace api.Controllers
+namespace FitTrack.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]

@@ -1,4 +1,4 @@
-namespace api
+namespace FitTrack.Domain
 {
     public class WeatherForecast
     {
