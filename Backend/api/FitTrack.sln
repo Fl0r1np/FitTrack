@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37027.9
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitTrack.API", "api\FitTrack.API.csproj", "{01729FDE-17BE-4564-99A5-5C970024FB79}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitTrack.Web", "api\FitTrack.Web.csproj", "{01729FDE-17BE-4564-99A5-5C970024FB79}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitTrack.DataAccess", "Fitness.DataAccess\FitTrack.DataAccess.csproj", "{055F53B6-C9FC-41B3-A011-78DD234DB54D}"
 EndProject
