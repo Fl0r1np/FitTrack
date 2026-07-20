@@ -7,11 +7,28 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="http-client.env.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="http-client.env.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.18" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\FitTrack.Domain\FitTrack.Domain.csproj" />
+    <ProjectReference Include="..\FitTrack.DataAccess\FitTrack.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>
