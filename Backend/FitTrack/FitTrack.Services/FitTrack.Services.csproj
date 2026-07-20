@@ -11,4 +11,16 @@
     <Folder Include="Implementations\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\FitTrack.Business\FitTrack.Business.csproj" />
+    <ProjectReference Include="..\FitTrack.Common\FitTrack.Common.csproj" />
+    <ProjectReference Include="..\FitTrack.DataAccess\FitTrack.DataAccess.csproj" />
+    <ProjectReference Include="..\FitTrack.Domain\FitTrack.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+  </ItemGroup>
+
+
 </Project>

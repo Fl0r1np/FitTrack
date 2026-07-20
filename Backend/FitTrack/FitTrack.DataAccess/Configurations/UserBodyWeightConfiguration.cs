@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Configurations
 {
-    public class UserBodyWeightConfiguration : IEntityTypeConfiguration<UserBodyWeight>
+    public class UserBodyWeightConfiguration : IEntityTypeConfiguration<UserBodyWeightEM>
     {
-        public void Configure(EntityTypeBuilder<UserBodyWeight> builder)
+        public void Configure(EntityTypeBuilder<UserBodyWeightEM> builder)
         {
 
             // Table name
