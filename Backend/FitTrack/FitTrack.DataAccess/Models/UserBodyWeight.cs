@@ -10,7 +10,7 @@ namespace FitTrack.DataAccess.Models
     {
 
         public int Id { get; set; }
-        public string UserId { get; set; }
+        public Guid UserId { get; set; }
         public float WeightKg { get; set; }
         public DateTime RecordedAt { get; set; }
 

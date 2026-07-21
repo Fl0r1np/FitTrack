@@ -16,7 +16,7 @@ namespace FitTrack.DataAccess.Models
 
         public string Description { get; set; }
 
-        public string AuthorId { get; set; }
+        public Guid AuthorId { get; set; }
 
         public WorkoutCategory Category { get; set; }
 

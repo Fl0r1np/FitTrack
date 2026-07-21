@@ -17,12 +17,7 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("WorkoutPlans");
 
-            // Primary key
-            builder.HasKey(wp => wp.Id);
-
             // Column constraints
-            builder.Property(wp => wp.Id).ValueGeneratedOnAdd(); // Auto-incrementing primary key
-
 
             builder.Property(wp => wp.Name)
                 .IsRequired()

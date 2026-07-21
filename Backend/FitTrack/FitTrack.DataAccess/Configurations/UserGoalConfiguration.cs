@@ -18,12 +18,8 @@ namespace FitTrack.DataAccess.Configurations
             builder.ToTable("UserGoals");
 
             // Primary key
-            builder.HasKey(ug => ug.Id);
 
             // Column configurations
-
-            builder.Property(ug => ug.Id)
-                .ValueGeneratedOnAdd();
 
             builder.Property(ug => ug.UserId)
                 .IsRequired();

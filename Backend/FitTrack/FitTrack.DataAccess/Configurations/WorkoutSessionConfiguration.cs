@@ -17,14 +17,7 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("WorkoutSessions");
 
-            // Primary key
-            builder.HasKey(ws => ws.Id);
-
             // Column configurations
-
-            builder.Property(ws => ws.Id)
-                .IsRequired()
-                .ValueGeneratedOnAdd();
 
             builder.Property(ws => ws.UserId)
                 .IsRequired();

@@ -17,12 +17,7 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("WorkoutSessionExercises");
 
-            // Primary key
-            builder.HasKey(wse => new { wse.Id, wse.WorkoutSessionId, wse.ExerciseId });
-
             // Column configurations
-            builder.Property(wse => wse.Id)
-                .ValueGeneratedOnAdd();
 
             builder.Property(wse => wse.Sets)
                 .IsRequired();

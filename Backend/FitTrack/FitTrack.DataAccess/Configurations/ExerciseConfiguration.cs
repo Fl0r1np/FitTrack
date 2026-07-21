@@ -17,16 +17,10 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("Exercises");
 
-            // Primary key
-            builder.HasKey(e => e.Id);
-
             // Column configurations
 
-            builder.Property(e => e.Id)
-                .ValueGeneratedOnAdd();
-
             builder.Property(e => e.AuthorId)
-                .IsRequired(false);
+                .IsRequired();
 
             builder.Property(e => e.Name)
                 .IsRequired()

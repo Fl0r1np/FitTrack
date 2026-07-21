@@ -17,12 +17,7 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("UserBodyWeights");
 
-            // Primary key
-            builder.HasKey(ubw => ubw.Id);
-
             // Column configurations
-            builder.Property(ubw => ubw.Id)
-                .ValueGeneratedOnAdd();
 
             builder.Property(ubw => ubw.UserId)
                 .IsRequired();

@@ -1,4 +1,5 @@
 ﻿using FitTrack.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess
 {
-    public class FitTrackDbContext(DbContextOptions<FitTrackDbContext> options) : IdentityDbContext<User>(options)
+    public class FitTrackDbContext(DbContextOptions<FitTrackDbContext> options) : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
     {
 
         protected override void OnModelCreating(ModelBuilder builder)

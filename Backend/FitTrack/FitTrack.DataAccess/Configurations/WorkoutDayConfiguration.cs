@@ -17,12 +17,8 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("WorkoutDays");
 
-            // Primary key
-            builder.HasKey(wd => wd.Id);
 
             // Column configurations
-            builder.Property(wd => wd.Id)
-                .ValueGeneratedOnAdd();
 
             builder.Property(wd => wd.WorkoutPlanId)
                 .IsRequired();
