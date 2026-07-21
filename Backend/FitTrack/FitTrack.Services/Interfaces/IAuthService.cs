@@ -31,5 +31,33 @@ namespace FitTrack.Services.Interfaces
         /// Returns a <see cref="Task{User}"/> if the login is successful, containing the authenticated user entity. If the login fails, it returns null.
         /// </returns>
         Task<User> LoginUserAsync(LoginUserRequest request);
+
+        /// <summary>
+        /// Generates an email confirmation token for the user with the specified email address.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the email address of the user for whom the email confirmation token is to be generated.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task{String}"/> representing the asynchronous operation, with the generated email confirmation token as the result.
+        /// </returns>
+        Task<string> GenerateEmailConfirmationTokenAsync(string email);
+
+        /// <summary>
+        /// Sends a confirmation email to the specified email address with the provided full name and confirmation link.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the recipient's email address to which the confirmation email will be sent.
+        /// </param>
+        /// <param name="fullName">
+        /// A string representing the full name of the user to whom the confirmation email is addressed.
+        /// </param>
+        /// <param name="confirmationLink">
+        /// A string representing the link that the user can click to confirm their email address or complete a specific action.
+        /// </param>
+        /// <returns>
+        /// Completes the asynchronous operation of sending the confirmation email.
+        /// </returns>
+        Task SendConfirmationEmailAsync(string email, string fullName, string confirmationLink);
     }
 }
