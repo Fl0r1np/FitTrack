@@ -23,5 +23,19 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// </returns>
         Task<User> RegisterUserAsync(User user, string password);
 
+        /// <summary>
+        /// Logs in a user with the provided email and password.
+        /// </summary>
+        /// <param name="email">
+        /// User's email address used for login.
+        /// </param>
+        /// <param name="password">
+        /// User's password used for login.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task{User}"/> representing the asynchronous operation, with the logged-in <see cref="User"/> object as the result if login is successful; otherwise, return null.
+        /// </returns>
+        Task<User> LoginUserAsync(string email, string password);
+
     }
 }
