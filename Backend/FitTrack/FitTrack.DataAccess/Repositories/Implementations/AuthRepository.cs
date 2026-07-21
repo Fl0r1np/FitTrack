@@ -82,5 +82,13 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             }
         }
 
+        public async Task<string> GenerateEmailConfirmationTokenAsync(string email)
+        {
+            var userEM = await _userManager.FindByEmailAsync(email) ?? throw new AuthRepositoryException("User not found.");
+            
+            // UserManager generates a cryptographically secure token tied to this user.
+            // Identity will validate this token when the user clicks the confirmation link.
+            return await _userManager.GenerateEmailConfirmationTokenAsync(userEM);
+        }
     }
 }

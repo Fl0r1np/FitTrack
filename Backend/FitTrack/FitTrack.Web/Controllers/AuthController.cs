@@ -3,6 +3,8 @@ using FitTrack.Business.DTOs.Responses;
 using FitTrack.Common.Exceptions;
 using FitTrack.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
+using System.Text;
 
 namespace FitTrack.Web.Controllers
 {
@@ -29,6 +31,19 @@ namespace FitTrack.Web.Controllers
                 {
                     return BadRequest(new { message = "Registration failed." });
                 }
+
+                // Generate the email confirmation token
+                var token = await _authService.GenerateEmailConfirmationTokenAsync(request.Email);
+
+                // The token must be Base64Url encoded — Identity's "/confirmEmail" endpoint
+                // expects it in this format and will decode it automatically on the other end.
+                var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+                // Build the full confirmation URL pointing to Identity's built-in /confirmEmail endpoint
+                var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.Id}&code={encodedToken}";
+
+                // Send the confirmation email
+                await _authService.SendConfirmationEmailAsync(request.Email, result.FullName, confirmationLink);
 
                 return Ok(new UserResponse
                 {
