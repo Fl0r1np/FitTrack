@@ -37,13 +37,13 @@ namespace FitTrack.Services.Implementations
         public async Task SendConfirmationEmailAsync(string toEmail, string userName, string confirmationLink)
         {
             var template = EmailTemplates.ConfirmationEmail(userName, confirmationLink);
-            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody);
+            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
         }
 
         public async Task SendPasswordResetEmailAsync(string toEmail, string userName, string resetLink)
         {
             var template = EmailTemplates.PasswordResetEmail(userName, resetLink);
-            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody);
+            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
         }
 
         /// <summary>
@@ -58,10 +58,13 @@ namespace FitTrack.Services.Implementations
         /// <param name="htmlBody">
         /// A string representing the HTML content of the email body.
         /// </param>
+        /// <param name="plainTextBody">
+        /// A string representing the plain text content of the email body.
+        /// </param>
         /// <returns>
         /// Completed <see cref="Task"/> representing the asynchronous operation of sending the email.
         /// </returns>
-        private async Task SendEmailAsync(string toEmail, string subject, string htmlBody)
+        private async Task SendEmailAsync(string toEmail, string subject, string htmlBody, string plainTextBody)
         {
 
             using var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
@@ -72,16 +75,25 @@ namespace FitTrack.Services.Implementations
                 EnableSsl = _emailSettings.EnableSsl
             };
 
-            // Mail Message
+            // Plain Text Main version
             using var mailMessage = new MailMessage
             {
                 From = new MailAddress(_emailSettings.SenderEmail, _emailSettings.SenderName),
                 Subject = subject,
-                Body = htmlBody,
-                IsBodyHtml = true  // We're sending HTML, not plain text
+                Body = plainTextBody,
+                IsBodyHtml = false
             };
 
+            // HTML Alternate version
+            var htmlView = AlternateView.CreateAlternateViewFromString(
+                htmlBody,
+                null,
+                "text/html"
+            );
+
+            mailMessage.AlternateViews.Add(htmlView);
             mailMessage.To.Add(toEmail);
+
             await smtpClient.SendMailAsync(mailMessage);
 
         }

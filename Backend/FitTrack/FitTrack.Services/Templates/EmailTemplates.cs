@@ -134,7 +134,17 @@ namespace FitTrack.Services.Templates
                 </body>
                 </html>";
 
-            return new EmailTemplate(subject, htmlBody);
+            var plainText = $@"
+                Welcome to FitTrack, {userName}!
+                Please confirm your email address by visiting the link below:
+                {confirmationLink}
+                This link expires in 24 hours.
+                If you did not create a FitTrack account, you can safely ignore this email.
+                © 2026 FitTrack. All rights reserved.
+                ";
+
+
+            return new EmailTemplate(subject, htmlBody, plainText);
 
         }
 
@@ -265,8 +275,18 @@ namespace FitTrack.Services.Templates
                 </body>
                 </html>";
 
+            var plainText = $@"
+                Hi {userName},
+                We received a request to reset your FitTrack password.
+                Visit the link below to choose a new password:
+                {resetLink}
+                This link expires in 24 hours.
+                If you didn't request a password reset, you can safely ignore this email.
+                © 2026 FitTrack. All rights reserved.
+                ";
 
-            return new EmailTemplate(subject, htmlBody);
+
+            return new EmailTemplate(subject, htmlBody, plainText);
 
         }
 
