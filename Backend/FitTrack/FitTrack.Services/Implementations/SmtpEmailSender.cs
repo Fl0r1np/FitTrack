@@ -1,6 +1,7 @@
 ﻿using FitTrack.Common.Settings;
 using FitTrack.DataAccess.Models;
 using FitTrack.Services.Interfaces;
+using FitTrack.Services.Templates;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using System;
@@ -35,26 +36,14 @@ namespace FitTrack.Services.Implementations
         // IEmailService — called by custom endpoints
         public async Task SendConfirmationEmailAsync(string toEmail, string userName, string confirmationLink)
         {
-            var subject = "Confirm your FitTrack email";
-            var body = $@"
-                <h2>Welcome to FitTrack, {userName}!</h2>
-                <p>Please confirm your email address by clicking the link below:</p>
-                <p><a href='{confirmationLink}'>Confirm my email</a></p>
-                <p>If you did not create an account, you can safely ignore this email.</p>
-            ";
-            await SendEmailAsync(toEmail, subject, body);
+            var template = EmailTemplates.ConfirmationEmail(userName, confirmationLink);
+            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody);
         }
 
         public async Task SendPasswordResetEmailAsync(string toEmail, string userName, string resetLink)
         {
-            var subject = "Reset your FitTrack password";
-            var body = $@"
-                <h2>Password Reset Request</h2>
-                <p>Hi {userName}, click the link below to reset your password:</p>
-                <p><a href='{resetLink}'>Reset my password</a></p>
-                <p>If you did not request this, you can safely ignore this email.</p>
-            ";
-            await SendEmailAsync(toEmail, subject, body);
+            var template = EmailTemplates.PasswordResetEmail(userName, resetLink);
+            await SendEmailAsync(toEmail, template.Subject, template.HtmlBody);
         }
 
         /// <summary>
