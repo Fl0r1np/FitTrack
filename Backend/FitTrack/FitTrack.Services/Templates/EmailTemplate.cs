@@ -15,6 +15,9 @@ namespace FitTrack.Services.Templates
     /// <param name="HtmlBody">
     /// A string representing the HTML content of the email body.
     /// </param>
-    public record EmailTemplate(string Subject, string HtmlBody);
+    /// <param name="PlainTextBody"
+    /// A string representing the plain text content of the email body.
+    /// </param>
+    public record EmailTemplate(string Subject, string HtmlBody, string PlainTextBody);
   
 }
