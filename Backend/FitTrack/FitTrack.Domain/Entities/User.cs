@@ -10,7 +10,7 @@ namespace FitTrack.Domain.Entities
     public class User
     {
 
-        public string Id { get; set; } = string.Empty;
+        public Guid Id { get; set; } = Guid.Empty;
 
         public string Email { get; set; } = string.Empty;
 

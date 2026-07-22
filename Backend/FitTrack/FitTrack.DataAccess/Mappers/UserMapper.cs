@@ -49,7 +49,7 @@ namespace FitTrack.DataAccess.Mappers
 
             };
 
-            if (!string.IsNullOrEmpty(domainEntity.Id))
+            if (domainEntity.Id != Guid.Empty)
             {
                 entity.Id = domainEntity.Id;
             }
