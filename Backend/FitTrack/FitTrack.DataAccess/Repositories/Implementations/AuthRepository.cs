@@ -4,6 +4,7 @@ using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,11 +16,17 @@ namespace FitTrack.DataAccess.Repositories.Implementations
     public class AuthRepository : IAuthRepository
     {
 
+        private readonly ILogger<AuthRepository> _logger;
         private readonly UserManager<UserEM> _userManager;
         private readonly IEntityMapper<User, UserEM> _userMapper;
 
-        public AuthRepository(UserManager<UserEM> userManager, IEntityMapper<User, UserEM> userMapper)
+        public AuthRepository(
+            ILogger<AuthRepository> logger,
+            UserManager<UserEM> userManager,
+            IEntityMapper<User, UserEM> userMapper
+            )
         {
+            _logger = logger;
             _userManager = userManager;
             _userMapper = userMapper;
         }
@@ -38,6 +45,12 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
                 if (!result.Succeeded)
                 {
+                    // Warning: Log the errors for debugging purposes
+                    _logger.LogWarning("User registration failed for email {Email}. Errors: {Errors}",
+                        user.Email,
+                        result.Errors.Select(e => e.Description)
+                        );
+
                     // If the creation failed, throw an exception with the error details
                     var errors = result.Errors.Select(e => e.Description).ToList();
                     throw new AuthRepositoryException("User registration failed.", errors);
@@ -59,16 +72,22 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             try
             {
                 // Attempt to find the user by email
-                var userEM = _userManager.FindByEmailAsync(email).Result;
+                var userEM = await _userManager.FindByEmailAsync(email);
                 if (userEM == null)
                 {
+                    // Warning: Log the failed login attempt for debugging purposes
+                    _logger.LogWarning("Login attempt failed for email {Email}. User not found.", email);
+
                     throw new AuthRepositoryException("User not found.");
                 }
 
                 // Check if the provided password is valid for the found user
-                var passwordValid = _userManager.CheckPasswordAsync(userEM, password).Result;
+                var passwordValid = await _userManager.CheckPasswordAsync(userEM, password);
                 if (!passwordValid)
                 {
+                    // Warning: Log the failed login attempt for debugging purposes
+                    _logger.LogWarning("Login attempt failed for email {Email}. Invalid password.", email);
+
                     throw new AuthRepositoryException("Invalid password.");
                 }
 
@@ -84,8 +103,16 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
         public async Task<string> GenerateEmailConfirmationTokenAsync(string email)
         {
-            var userEM = await _userManager.FindByEmailAsync(email) ?? throw new AuthRepositoryException("User not found.");
-            
+            var userEM = await _userManager.FindByEmailAsync(email);
+
+            if (userEM == null) {
+
+                // Warning: Log the failed attempt to generate a confirmation token for debugging purposes
+                _logger.LogWarning("Email confirmation token generation failed for email {Email}. User not found.", email);
+
+                throw new AuthRepositoryException("User not found.");
+            }
+
             // UserManager generates a cryptographically secure token tied to this user.
             // Identity will validate this token when the user clicks the confirmation link.
             return await _userManager.GenerateEmailConfirmationTokenAsync(userEM);

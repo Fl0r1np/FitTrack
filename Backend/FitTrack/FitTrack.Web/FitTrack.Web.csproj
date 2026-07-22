@@ -36,4 +36,8 @@
     <ProjectReference Include="..\FitTrack.Services\FitTrack.Services.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="logs\" />
+  </ItemGroup>
+
 </Project>
