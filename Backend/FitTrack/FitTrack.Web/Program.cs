@@ -9,71 +9,115 @@ using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using FitTrack.Services.Implementations;
 using FitTrack.Services.Interfaces;
+using FitTrack.Web.Middleware;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
 
-// Register the mappers
-builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
+// Bootstrap logger
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
 
-// Register the repositories
-builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+Log.Information("FitTrack API is starting up...");
 
-// Register the services
-builder.Services.AddScoped<IAuthService, AuthService>();
-
-// Register the validators
-builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
-builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
-
-// Bind the EmailSettings section from appsettings.json + User Secrets into a typed object
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-
-// Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
-// Identity will automatically call it during registration, forgot password, etc.
-builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
-builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
-
-// Add DbContext
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-
-builder.Services.AddDbContext<FitTrackDbContext>(options =>
-    options.UseSqlServer(connectionString, sqlOption =>
-    {
-        sqlOption.MigrationsAssembly("FitTrack.DataAccess");
-    })
-);
-
-// Add Identity API Endpoints
-
-builder.Services.AddAuthorization();
-builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
-
-builder.Services.AddControllers();
-
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+try
 {
-    app.MapOpenApi();
-    app.UseSwaggerUI(options =>
+
+    var builder = WebApplication.CreateBuilder(args);
+
+    // Replace the default ASP.NET Core logging with Serilog.
+    builder.Host.UseSerilog((context, services, configuration) => configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext());
+
+
+    // Register the mappers
+    builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
+
+    // Register the repositories
+    builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+
+    // Register the services
+    builder.Services.AddScoped<IAuthService, AuthService>();
+
+    // Register the validators
+    builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
+
+    // Bind the EmailSettings section from appsettings.json + User Secrets into a typed object
+    builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
+    // Identity will automatically call it during registration, forgot password, etc.
+    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
+    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
+
+    // Add DbContext
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+    builder.Services.AddDbContext<FitTrackDbContext>(options =>
+        options.UseSqlServer(connectionString, sqlOption =>
+        {
+            sqlOption.MigrationsAssembly("FitTrack.DataAccess");
+        })
+    );
+
+    // Add Identity API Endpoints
+
+    builder.Services.AddAuthorization();
+    builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
+
+    builder.Services.AddControllers();
+
+    builder.Services.AddOpenApi();
+
+    var app = builder.Build();
+
+    // Global Exception Handler 
+    app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+
+    // HTTP Request Logging 
+    // Automatically logs every incoming request with method, path, status code
+    // and response time.
+    app.UseSerilogRequestLogging(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "FitTrack API");
+        options.MessageTemplate =
+            "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.000}ms";
     });
+
+    // Swagger
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+        app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/openapi/v1.json", "FitTrack API");
+        });
+    }
+
+    // Map Identity API Endpoints
+    app.MapIdentityApi<UserEM>();
+
+    app.UseHttpsRedirection();
+
+    app.UseAuthorization();
+
+    app.MapControllers();
+
+    Log.Information("FitTrack API started. Listening for requests...");
+
+    app.Run();
+
 }
-
-// Map Identity API Endpoints
-app.MapIdentityApi<UserEM>();
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "FitTrack API failed to start.");
+}
+finally
+{
+    Log.CloseAndFlush();
+}
