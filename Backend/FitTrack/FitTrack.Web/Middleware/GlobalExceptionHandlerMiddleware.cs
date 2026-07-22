@@ -1,0 +1,84 @@
+﻿using System.Net;
+using System.Text.Json;
+
+namespace FitTrack.Web.Middleware
+{
+    /// <summary>
+    /// Global middleware that catches ALL unhandled exceptions in the pipeline.
+    /// </summary>
+    public class GlobalExceptionHandlerMiddleware
+    {
+
+        private readonly RequestDelegate _next;
+        private readonly ILogger<GlobalExceptionHandlerMiddleware> _logger;
+
+        public GlobalExceptionHandlerMiddleware(
+            RequestDelegate next,
+            ILogger<GlobalExceptionHandlerMiddleware> logger)
+        {
+            _next = next;
+            _logger = logger;
+        }
+
+        /// <summary>
+        /// Intercepts the HTTP request, catches any unhandled exceptions, and logs them.
+        /// </summary>
+        /// <param name="context">
+        /// A HttpContext object that encapsulates all HTTP-specific information about an individual HTTP request.
+        /// </param>
+        /// <returns>
+        /// Completes the task of processing the HTTP request, either by passing it to the next middleware or by handling an exception.
+        /// </returns>
+        public async Task InvokeAsync(HttpContext context)
+        {
+            try
+            {
+                // Pass the request to the next middleware in the pipeline
+                await _next(context);
+            }
+            catch (Exception ex)
+            {
+                // Log the full exception details 
+                _logger.LogError(
+                    ex,
+                    "Unhandled exception on {RequestMethod} {RequestPath}. TraceId: {TraceId}",
+                    context.Request.Method,
+                    context.Request.Path,
+                    context.TraceIdentifier
+                );
+
+                await WriteErrorResponseAsync(context);
+            }
+        }
+
+        /// <summary>
+        /// Writes a standardized error response to the HTTP context, indicating an internal server error.
+        /// </summary>
+        /// <param name="context">
+        /// A HttpContext object that encapsulates all HTTP-specific information about an individual HTTP request.
+        /// </param>
+        /// <returns>
+        /// Completes the task of writing the error response to the HTTP context.
+        /// </returns>
+        private static async Task WriteErrorResponseAsync(HttpContext context)
+        {
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            
+            var response = new
+            {
+                statusCode = context.Response.StatusCode,
+                message = "An unexpected error occurred. Please try again later."
+                
+            };
+
+            var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            });
+
+            await context.Response.WriteAsync(json);
+        }
+
+    }
+}

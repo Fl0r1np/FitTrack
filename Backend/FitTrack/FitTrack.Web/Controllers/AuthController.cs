@@ -65,10 +65,6 @@ namespace FitTrack.Web.Controllers
             {
                 return BadRequest(new { message = ex.Message, errors = ex.Errors });
             }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { message = "An unexpected error occurred." });
-            }
 
         }
 
@@ -104,10 +100,7 @@ namespace FitTrack.Web.Controllers
             {
                 return BadRequest(new { message = ex.Message, errors = ex.Errors });
             }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { message = "An unexpected error occurred." });
-            }
+          
 
         }
     }
