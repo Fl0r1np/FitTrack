@@ -1,0 +1,19 @@
+export interface LoginRequest {
+  email: string;
+  password?: string;
+}
+
+export interface UserInfo {
+  id: string;
+  email: string;
+  fullName: string;
+  birthDay: string;
+  gender: string;
+  weightKg: number;
+  fitnessLevel: number;
+}
+
+export interface ApiError {
+  message: string;
+  errors: string[];
+}

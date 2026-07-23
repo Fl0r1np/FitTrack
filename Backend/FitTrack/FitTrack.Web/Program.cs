@@ -75,6 +75,23 @@ try
 
     builder.Services.AddOpenApi();
 
+    // CORS
+    // Read allowed origins from config — different per environment (dev vs production)
+    var allowedOrigins = builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? [];
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("FitTrackCorsPolicy", policy =>
+        {
+            policy
+                .WithOrigins(allowedOrigins)
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials();
+        });
+    });
+
     var app = builder.Build();
 
     // Global Exception Handler 
@@ -88,6 +105,9 @@ try
         options.MessageTemplate =
             "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.000}ms";
     });
+
+    // CORS
+    app.UseCors("FitTrackCorsPolicy");
 
     // Swagger
     if (app.Environment.IsDevelopment())

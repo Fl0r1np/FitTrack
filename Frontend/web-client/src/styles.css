@@ -1,1 +1,61 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Final Color System (v4) */
+  --page-bg: #0e1421;
+  --card-bg: #1a1f2e;
+  --input-bg: #242b3d;
+  --green: #2dce89;
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --text-primary: #ffffff;
+  --border-color: #374151;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Smooth antialiasing for dark modes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile full-screen background override */
+@media (max-width: 768px) {
+  body {
+    background-color: var(--card-bg);
+  }
+}
+
+a {
+  text-decoration: none;
+  color: var(--green);
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
