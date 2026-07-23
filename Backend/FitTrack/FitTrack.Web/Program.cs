@@ -133,6 +133,11 @@ try
     app.Run();
 
 }
+catch (HostAbortedException)
+{
+    // Intentionally thrown by EF Core tools during design-time host discovery.
+    // Not a real failure — swallow silently so Serilog doesn't log a false fatal error.
+}
 catch (Exception ex)
 {
     Log.Fatal(ex, "FitTrack API failed to start.");

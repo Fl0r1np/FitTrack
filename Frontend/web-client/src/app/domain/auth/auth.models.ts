@@ -3,6 +3,16 @@ export interface LoginRequest {
   password?: string;
 }
 
+export interface RegisterRequest {
+  email: string;
+  password?: string;
+  fullName: string;
+  birthDay: string;
+  gender: string;
+  weightKg: number;
+  fitnessLevel: number;
+}
+
 export interface UserInfo {
   id: string;
   email: string;

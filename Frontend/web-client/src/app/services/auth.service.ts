@@ -25,7 +25,20 @@ export class AuthService {
   login(credentials: LoginRequest): Observable<UserInfo> {
     return this.http.post<UserInfo>(`${this.apiUrl}/login`, credentials).pipe(
       tap(user => {
-        // Store user details in local storage to keep user logged in between page refreshes
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        this.currentUserSubject.next(user);
+      }),
+      catchError(this.handleError)
+    );
+  }
+
+  /**
+   * Performs the registration API request
+   */
+  register(credentials: any): Observable<UserInfo> {
+    return this.http.post<UserInfo>(`${this.apiUrl}/register`, credentials).pipe(
+      tap(user => {
+        // Since backend logs user in automatically and returns UserInfo, we do exactly what login does
         localStorage.setItem('currentUser', JSON.stringify(user));
         this.currentUserSubject.next(user);
       }),
