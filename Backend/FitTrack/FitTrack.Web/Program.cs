@@ -12,6 +12,7 @@ using FitTrack.Services.Interfaces;
 using FitTrack.Web.Middleware;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -72,6 +73,40 @@ try
     builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
 
     builder.Services.AddControllers();
+
+
+    // Model Binding Error Handling 
+    // By default, [ApiController] returns ASP.NET Core's raw ValidationProblemDetails
+    // when JSON deserialization fails (wrong types, malformed values, etc.).
+    // This overrides that behavior to match our existing error response format
+    // and replaces technical JSON parsing messages with clean user-friendly ones.
+    builder.Services.Configure<ApiBehaviorOptions>(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errors = context.ModelState
+                .Where(kvp => kvp.Value?.Errors.Count > 0)
+                .SelectMany(kvp => kvp.Value!.Errors.Select(error =>
+                {
+                    // Detect if this is a model binding error (JSON deserialization failure)
+                    // vs a validation error (FluentValidation / DataAnnotations).
+                    var isBindingError = error.Exception is not null
+                                      || kvp.Key.StartsWith("$.")
+                                      || kvp.Key == "request";
+                    return isBindingError
+                        ? BuildFieldErrorMessage(kvp.Key)
+                        : error.ErrorMessage;
+                }))
+                .Where(msg => !string.IsNullOrWhiteSpace(msg))
+                .ToList();
+
+            return new BadRequestObjectResult(new
+            {
+                message = "Validation failed",
+                errors
+            });
+        };
+    });
 
     builder.Services.AddOpenApi();
 
@@ -145,4 +180,17 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
+}
+
+static string BuildFieldErrorMessage(string modelStateKey)
+{
+    var genericKeys = new[] { "$", "request", "" };
+
+    var fieldName = modelStateKey.StartsWith("$.")
+        ? modelStateKey[2..] 
+        : modelStateKey;
+
+    return genericKeys.Contains(fieldName)
+        ? "The request body contains invalid or malformed data."
+        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
 }
