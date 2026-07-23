@@ -45,14 +45,18 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
                 if (!result.Succeeded)
                 {
+                    // Map each Identity error code to a user-friendly message
+                    var errors = result.Errors
+                        .Select(IdentityErrorMapper.ToUserFriendlyMessage)
+                        .ToList();
+
                     // Warning: Log the errors for debugging purposes
                     _logger.LogWarning("User registration failed for email {Email}. Errors: {Errors}",
                         user.Email,
-                        result.Errors.Select(e => e.Description)
+                        errors
                         );
 
                     // If the creation failed, throw an exception with the error details
-                    var errors = result.Errors.Select(e => e.Description).ToList();
                     throw new AuthRepositoryException("User registration failed.", errors);
                 }
 
