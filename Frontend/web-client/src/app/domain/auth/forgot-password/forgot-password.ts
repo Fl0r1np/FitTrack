@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -17,6 +18,8 @@ export class ForgotPassword {
 
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private authService = inject(AuthService);
+  private cdr = inject(ChangeDetectorRef);
 
   constructor() {
     this.forgotForm = this.fb.group({
@@ -31,11 +34,17 @@ export class ForgotPassword {
     }
 
     this.isSubmitting = true;
-    
-    // Mocking an API call
-    setTimeout(() => {
-      this.isSubmitting = false;
-      this.isSuccess = true;
-    }, 1000);
+    this.authService.forgotPassword(this.forgotForm.value.email).subscribe({
+      next: () => {
+        this.isSubmitting = false;
+        this.isSuccess = true;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        this.isSuccess = true;
+        this.cdr.detectChanges();
+      }
+    });
   }
 }
