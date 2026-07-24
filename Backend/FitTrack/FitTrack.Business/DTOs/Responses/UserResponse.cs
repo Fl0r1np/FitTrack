@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,5 +19,7 @@ namespace FitTrack.Business.DTOs.Responses
         public float WeightKg { get; set; }
 
         public int FitnessLevel { get; set; }
+
+        public string ProfilePictureUrl { get; set; } = string.Empty;
     }
 }

@@ -41,17 +41,21 @@ try
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+    builder.Services.AddScoped<IUserRepository, UserRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
+    builder.Services.AddScoped<IUserService, UserService>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateUserRequest>, UpdateUserRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
     builder.Services.Configure<ClientSettings>(builder.Configuration.GetSection("ClientSettings"));
+    builder.Services.Configure<FileStorageSettings>(builder.Configuration.GetSection("FileStorageSettings"));
 
     // Add DbContext
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -132,6 +136,8 @@ try
 
     // Global Exception Handler 
     app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+
+    app.UseStaticFiles();
 
     // HTTP Request Logging 
     // Automatically logs every incoming request with method, path, status code
