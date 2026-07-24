@@ -48,5 +48,32 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// </returns>
         Task<string> GenerateEmailConfirmationTokenAsync(string email);
 
+        /// <summary>
+        /// Generates a password reset token for the user with the specified email address.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the email address of the user for whom the password reset token is to be generated.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task{String}"/> representing the asynchronous operation, with the generated password reset token as the result.
+        /// </returns>
+        Task<string> GeneratePasswordResetTokenAsync(string email);
+
+        /// <summary>
+        /// Resets the password for the user with the specified email address using the provided reset code and new password.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the email address of the user whose password is to be reset.
+        /// </param>
+        /// <param name="resetCode">
+        /// A string representing the password reset code/token that was generated for the user.
+        /// </param>
+        /// <param name="newPassword">
+        /// A string representing the new password that the user wants to set for their account.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task"/> representing the asynchronous operation. If the password reset is successful, the task completes successfully; otherwise, it may throw an exception indicating the failure reason.
+        /// </returns>
+        Task ResetPasswordAsync(string email, string resetCode, string newPassword);
     }
 }

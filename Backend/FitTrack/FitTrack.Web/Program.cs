@@ -49,8 +49,9 @@ try
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
 
-    // Bind the EmailSettings section from appsettings.json + User Secrets into a typed object
+    // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+    builder.Services.Configure<ClientSettings>(builder.Configuration.GetSection("ClientSettings"));
 
     // Add DbContext
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");

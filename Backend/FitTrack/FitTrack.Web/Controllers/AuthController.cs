@@ -103,5 +103,31 @@ namespace FitTrack.Web.Controllers
           
 
         }
+
+
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
+        {
+            await _authService.ForgotPasswordAsync(request.Email);
+            
+            return Ok(new { message = "If an account with this email exists, a password reset link has been sent." });
+        }
+
+
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request)
+        {
+            try
+            {
+                await _authService.ResetPasswordAsync(request.Email, request.ResetCode, request.NewPassword);
+                
+                return Ok(new { message = "Password has been reset successfully." });
+            }
+            catch (AuthRepositoryException ex)
+            {
+                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
+        }
+
     }
 }

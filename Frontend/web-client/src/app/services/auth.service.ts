@@ -47,6 +47,24 @@ export class AuthService {
   }
 
   /**
+   * Requests a password reset link
+   */
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/forgot-password`, { email }).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  /**
+   * Resets the user's password with the code from their email
+   */
+  resetPassword(payload: { email: string, resetCode: string, newPassword: string }): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reset-password`, payload).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  /**
    * Logs out the user by clearing local storage and emitting null
    */
   logout() {

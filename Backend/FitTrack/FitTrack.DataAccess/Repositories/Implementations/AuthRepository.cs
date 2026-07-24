@@ -4,6 +4,7 @@ using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -120,6 +121,48 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             // UserManager generates a cryptographically secure token tied to this user.
             // Identity will validate this token when the user clicks the confirmation link.
             return await _userManager.GenerateEmailConfirmationTokenAsync(userEM);
+        }
+
+        public async Task<string> GeneratePasswordResetTokenAsync(string email)
+        {
+            var userEM = await _userManager.FindByEmailAsync(email);
+
+
+            if (userEM == null)
+            {
+                _logger.LogWarning("Password reset token generation failed for {Email}. User not found.", email);
+                throw new AuthRepositoryException("User not found.");
+            }
+
+
+            return await _userManager.GeneratePasswordResetTokenAsync(userEM);
+        }
+
+        public async Task ResetPasswordAsync(string email, string resetCode, string newPassword)
+        {
+
+            var userEM = await _userManager.FindByEmailAsync(email);
+            
+            if (userEM == null)
+            {
+                _logger.LogWarning("Password reset failed for {Email}. User not found.", email);
+                throw new AuthRepositoryException("User not found.");
+            }
+
+            // Decode the Base64Url token
+            var decodedCode = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(resetCode));
+            
+            var result = await _userManager.ResetPasswordAsync(userEM, decodedCode, newPassword);
+            
+            if (!result.Succeeded)
+            {
+                var errors = result.Errors
+                    .Select(IdentityErrorMapper.ToUserFriendlyMessage)
+                    .ToList();
+                _logger.LogWarning("Password reset failed for {Email}. Errors: {Errors}", email, errors);
+                throw new AuthRepositoryException("Password reset failed.", errors);
+            }
+
         }
     }
 }

@@ -1,11 +1,14 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Common.Exceptions;
+using FitTrack.Common.Settings;
 using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using FitTrack.Domain.Enums;
 using FitTrack.Services.Interfaces;
 using FluentValidation;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,13 +25,15 @@ namespace FitTrack.Services.Implementations
         private readonly AbstractValidator<RegisterUserRequest> _registerValidator;
         private readonly AbstractValidator<LoginUserRequest> _loginValidator;
         private readonly IEmailService _emailService;
+        private readonly ClientSettings _clientSettings;
 
         public AuthService(
             ILogger<AuthService> logger,
             IAuthRepository authRepository,
             AbstractValidator<RegisterUserRequest> registerValidator,
             AbstractValidator<LoginUserRequest> loginValidator,
-            IEmailService emailService
+            IEmailService emailService,
+            IOptions<ClientSettings> clientSettings
             )
         {
             _logger = logger;
@@ -36,6 +41,7 @@ namespace FitTrack.Services.Implementations
             _registerValidator = registerValidator;
             _loginValidator = loginValidator;
             _emailService = emailService;
+            _clientSettings = clientSettings.Value;
         }
 
         public async Task<User> RegisterUserAsync(RegisterUserRequest request)
@@ -133,6 +139,42 @@ namespace FitTrack.Services.Implementations
             // Log the successful sending of the confirmation email
             _logger.LogInformation("Confirmation email sent successfully to: {Email}", email);
 
+        }
+
+        public async Task ForgotPasswordAsync(string email)
+        {
+            _logger.LogInformation("Password reset requested for {Email}", email);
+
+            try
+            {
+                var token = await _authRepository.GeneratePasswordResetTokenAsync(email);
+                
+                // Encode token for safe URL transport
+                var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+                // Reset link pointing to your Angular frontend
+                var resetLink = $"{_clientSettings.BaseUrl}{_clientSettings.ResetPasswordPath}" + $"?email={Uri.EscapeDataString(email)}&code={encodedToken}";
+                
+                await _emailService.SendPasswordResetEmailAsync(email, email, resetLink);
+                
+                _logger.LogInformation("Password reset email sent to {Email}", email);
+            }
+            catch (AuthRepositoryException)
+            {
+                // Silently swallow — never reveal if email is registered (account enumeration prevention)
+                _logger.LogWarning("Password reset requested for unknown email {Email}. Returning silently.", email);
+            }
+        }
+
+        public async Task ResetPasswordAsync(string email, string resetCode, string newPassword)
+        {
+
+            _logger.LogInformation("Password reset attempt for {Email}", email);
+            
+            await _authRepository.ResetPasswordAsync(email, resetCode, newPassword);
+            
+            _logger.LogInformation("Password reset successfully for {Email}", email);
+            
         }
     }
 }
