@@ -34,7 +34,10 @@ namespace FitTrack.Services.Implementations
         public async Task SendConfirmationLinkAsync(UserEM user, string email, string confirmationLink)
            => await SendConfirmationEmailAsync(email, user.FullName, confirmationLink);
         public async Task SendPasswordResetLinkAsync(UserEM user, string email, string resetLink)
-            => await SendPasswordResetEmailAsync(email, user.FullName, resetLink);
+        {
+            Console.WriteLine($">>> SmtpEmailSender.SendPasswordResetLinkAsync called for {email}");
+            await SendPasswordResetEmailAsync(email, user.FullName, resetLink);
+        }
         public Task SendPasswordResetCodeAsync(UserEM user, string email, string resetCode)
             => Task.CompletedTask; // OTP-style reset — not used
 

@@ -52,11 +52,6 @@ try
     // Bind the EmailSettings section from appsettings.json + User Secrets into a typed object
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
-    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
-    // Identity will automatically call it during registration, forgot password, etc.
-    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
-    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
-
     // Add DbContext
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
@@ -71,6 +66,11 @@ try
 
     builder.Services.AddAuthorization();
     builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
+
+    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
+    // Identity will automatically call it during registration, forgot password, etc.
+    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
+    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
 
     builder.Services.AddControllers();
 
