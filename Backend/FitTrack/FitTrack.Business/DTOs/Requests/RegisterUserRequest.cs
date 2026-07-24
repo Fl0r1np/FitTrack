@@ -1,4 +1,5 @@
-﻿using System;
+using FitTrack.Domain.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +16,7 @@ namespace FitTrack.Business.DTOs.Requests
         public string FullName { get; set; } = string.Empty;
         public DateTime BirthDay { get; set; }
 
-        public string Gender { get; set; } = string.Empty;
+        public Gender Gender { get; set; }
 
         public float WeightKg { get; set; }
 

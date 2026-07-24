@@ -1,4 +1,4 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Domain.Enums;
 using FluentValidation;
 using System;
@@ -39,8 +39,7 @@ namespace FitTrack.Business.Validators
 
             // Gender Rules
             RuleFor(x => x.Gender)
-                .NotEmpty().WithMessage("Gender is required.")
-                .IsEnumName(typeof(Gender), false).WithMessage("Gender must be one of the following values: Male, Female, Other.");
+                .IsInEnum().WithMessage("Gender must be one of the following values: Male, Female, Other.");
 
             // Weight Rules
             RuleFor(x => x.WeightKg)

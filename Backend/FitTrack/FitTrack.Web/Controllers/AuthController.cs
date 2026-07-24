@@ -1,4 +1,4 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.DTOs.Responses;
 using FitTrack.Common.Exceptions;
 using FitTrack.Services.Interfaces;
@@ -40,22 +40,12 @@ namespace FitTrack.Web.Controllers
                 var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
                 // Build the full confirmation URL pointing to Identity's built-in /confirmEmail endpoint
-                var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.Id}&code={encodedToken}";
+                var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.User.Id}&code={encodedToken}";
 
                 // Send the confirmation email
-                await _authService.SendConfirmationEmailAsync(request.Email, result.FullName, confirmationLink);
+                await _authService.SendConfirmationEmailAsync(request.Email, result.User.FullName, confirmationLink);
 
-                return Ok(new UserResponse
-                {
-                    Id = result.Id,
-                    Email = result.Email,
-                    FullName = result.FullName,
-                    BirthDay = result.BirthDay,
-                    Gender = result.Gender.ToString(),
-                    WeightKg = result.WeightKg,
-                    FitnessLevel = result.FitnessLevel
-
-                });
+                return Ok(result);
             }
             catch (CustomValidationException ex)
             {
@@ -80,17 +70,8 @@ namespace FitTrack.Web.Controllers
                 {
                     return BadRequest(new { message = "Login failed." });
                 }
-                return Ok(new UserResponse
-                {
-                    Id = result.Id,
-                    Email = result.Email,
-                    FullName = result.FullName,
-                    BirthDay = result.BirthDay,
-                    Gender = result.Gender.ToString(),
-                    WeightKg = result.WeightKg,
-                    FitnessLevel = result.FitnessLevel
-                });
-
+                
+                return Ok(result);
             }
             catch (CustomValidationException ex)
             {

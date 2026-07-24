@@ -1,6 +1,8 @@
 using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Responses;
 using FitTrack.Common.Exceptions;
 using FitTrack.Common.Settings;
+using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using FitTrack.Domain.Enums;
@@ -25,6 +27,7 @@ namespace FitTrack.Services.Implementations
         private readonly AbstractValidator<RegisterUserRequest> _registerValidator;
         private readonly AbstractValidator<LoginUserRequest> _loginValidator;
         private readonly IEmailService _emailService;
+        private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly ClientSettings _clientSettings;
 
         public AuthService(
@@ -33,7 +36,8 @@ namespace FitTrack.Services.Implementations
             AbstractValidator<RegisterUserRequest> registerValidator,
             AbstractValidator<LoginUserRequest> loginValidator,
             IEmailService emailService,
-            IOptions<ClientSettings> clientSettings
+            IOptions<ClientSettings> clientSettings,
+            IJwtTokenGenerator jwtTokenGenerator
             )
         {
             _logger = logger;
@@ -42,9 +46,10 @@ namespace FitTrack.Services.Implementations
             _loginValidator = loginValidator;
             _emailService = emailService;
             _clientSettings = clientSettings.Value;
+            _jwtTokenGenerator = jwtTokenGenerator;
         }
 
-        public async Task<User> RegisterUserAsync(RegisterUserRequest request)
+        public async Task<LoginResponse> RegisterUserAsync(RegisterUserRequest request)
         {
 
             // Log the attempt to register
@@ -66,26 +71,49 @@ namespace FitTrack.Services.Implementations
             }
 
             // Create a new User object from the request data
-            var newUser = new User {
+            var newUser = new User
+            {
                 Email = request.Email,
                 FullName = request.FullName,
                 BirthDay = request.BirthDay,
-                Gender = Enum.Parse<Gender>(request.Gender, ignoreCase: true),
+                Gender = request.Gender,
                 WeightKg = request.WeightKg,
                 FitnessLevel = request.FitnessLevel
             };
 
-            var result = await _authRepository.RegisterUserAsync(newUser, request.Password);
+            var user = await _authRepository.RegisterUserAsync(newUser, request.Password);
 
-            // Log the successful validation
-            _logger.LogInformation("User registered successfully. UserId: {UserId}, Email: {Email}", result.Id, result.Email);
+            // Log the successful registration
+            _logger.LogInformation("User registered successfully. UserId: {UserId}, Email: {Email}", user.Id, user.Email);
 
-            // Call the repository method to register the user
-            return result;
+            // Generate JWT for the newly registered user
+            var userEm = new UserEM 
+            { 
+                Id = user.Id, 
+                Email = user.Email, 
+                FullName = user.FullName 
+            };
+            var token = _jwtTokenGenerator.GenerateToken(userEm);
 
+            var userResponse = new UserResponse
+            {
+                Id = user.Id,
+                Email = user.Email,
+                FullName = user.FullName,
+                BirthDay = user.BirthDay,
+                Gender = user.Gender.ToString(),
+                WeightKg = user.WeightKg,
+                FitnessLevel = user.FitnessLevel
+            };
+
+            return new LoginResponse 
+            { 
+                Token = token,
+                User = userResponse 
+            };
         }
 
-        public async Task<User> LoginUserAsync(LoginUserRequest request)
+        public async Task<LoginResponse> LoginUserAsync(LoginUserRequest request)
         {
 
             // Log the attempt to login
@@ -108,12 +136,40 @@ namespace FitTrack.Services.Implementations
             }
 
             // Call the repository method to login the user
-            var result = await _authRepository.LoginUserAsync(request.Email, request.Password);
+            var user = await _authRepository.LoginUserAsync(request.Email, request.Password);
+
+            // Construct UserEM required by token generator
+            var userEm = new UserEM 
+            { 
+                Id = user.Id, 
+                Email = user.Email, 
+                FullName = user.FullName 
+            };
+            var token = _jwtTokenGenerator.GenerateToken(userEm);
+
+            var userResponse = new UserResponse
+            {
+                Id = user.Id,
+                Email = user.Email,
+                FullName = user.FullName,
+                BirthDay = user.BirthDay,
+                Gender = user.Gender.ToString(),
+                WeightKg = user.WeightKg,
+                FitnessLevel = user.FitnessLevel,
+                ProfilePictureUrl = user.ProfilePictureUrl
+            };
+
+            var result = new LoginResponse 
+            { 
+                Token = token,
+                User = userResponse 
+            };
 
             // Log the successful validation
-            _logger.LogInformation("User logged in successfully. UserId: {UserId}, Email: {Email}", result.Id, result.Email);
-
+            _logger.LogInformation("User logged in successfully. UserId: {UserId}, Email: {Email}", user.Id, user.Email);
+        
             return result;
+
         }
 
         public async Task<string> GenerateEmailConfirmationTokenAsync(string email)
