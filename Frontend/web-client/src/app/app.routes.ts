@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./domain/auth/register/register').then(c => c.Register)
   },
   {
+    path: 'forgot-password',
+    loadComponent: () => import('./domain/auth/forgot-password/forgot-password').then(c => c.ForgotPassword)
+  },
+  {
     path: 'dashboard',
     loadComponent: () => import('./domain/dashboard/dashboard').then(c => c.Dashboard)
   },
