@@ -33,7 +33,7 @@ namespace FitTrack.DataAccess.Configurations
             builder.Property(u => u.WeightKg)
                 .IsRequired();
 
-            builder.Property(u => u.ProfilePictureUrl)
+            builder.Property(u => u.ProfilePictureFilename)
                 .IsRequired(false)
                 .HasMaxLength(255);
 

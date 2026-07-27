@@ -23,7 +23,7 @@ namespace FitTrack.DataAccess.Mappers
                 BirthDay = entityModel.BirthDay,
                 Gender = entityModel.Gender,
                 WeightKg = entityModel.WeightKg,
-                ProfilePictureUrl = entityModel.ProfilePictureUrl,
+                ProfilePictureUrl = entityModel.ProfilePictureFilename,
                 FitnessLevel = entityModel.FitnessLevel
             };
 
@@ -44,7 +44,7 @@ namespace FitTrack.DataAccess.Mappers
                 BirthDay = domainEntity.BirthDay,
                 Gender = domainEntity.Gender,
                 WeightKg = domainEntity.WeightKg,
-                ProfilePictureUrl = domainEntity.ProfilePictureUrl,
+                ProfilePictureFilename = domainEntity.ProfilePictureUrl,
                 FitnessLevel = domainEntity.FitnessLevel
 
             };

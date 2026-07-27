@@ -29,6 +29,7 @@ namespace FitTrack.Services.Implementations
         private readonly IEmailService _emailService;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly ClientSettings _clientSettings;
+        private readonly FileStorageSettings _fileStorageSettings;
 
         public AuthService(
             ILogger<AuthService> logger,
@@ -37,7 +38,8 @@ namespace FitTrack.Services.Implementations
             AbstractValidator<LoginUserRequest> loginValidator,
             IEmailService emailService,
             IOptions<ClientSettings> clientSettings,
-            IJwtTokenGenerator jwtTokenGenerator
+            IJwtTokenGenerator jwtTokenGenerator,
+            IOptions<FileStorageSettings> fileStorageSettings
             )
         {
             _logger = logger;
@@ -47,6 +49,7 @@ namespace FitTrack.Services.Implementations
             _emailService = emailService;
             _clientSettings = clientSettings.Value;
             _jwtTokenGenerator = jwtTokenGenerator;
+            _fileStorageSettings = fileStorageSettings.Value;
         }
 
         public async Task<LoginResponse> RegisterUserAsync(RegisterUserRequest request)
@@ -156,7 +159,7 @@ namespace FitTrack.Services.Implementations
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
                 FitnessLevel = user.FitnessLevel,
-                ProfilePictureUrl = user.ProfilePictureUrl
+                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}"
             };
 
             var result = new LoginResponse 

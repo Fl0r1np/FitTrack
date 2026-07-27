@@ -47,7 +47,7 @@ namespace FitTrack.Services.Implementations
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
                 FitnessLevel = user.FitnessLevel,
-                ProfilePictureUrl = user.ProfilePictureUrl
+                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}"
             };
 
             _logger.LogInformation("User's profile information fetched successfully for the user with id = {UserId}", userId);
@@ -78,7 +78,7 @@ namespace FitTrack.Services.Implementations
                 Gender = updatedUser.Gender.ToString(),
                 WeightKg = updatedUser.WeightKg,
                 FitnessLevel = updatedUser.FitnessLevel,
-                ProfilePictureUrl = updatedUser.ProfilePictureUrl
+                ProfilePictureUrl = string.IsNullOrEmpty(updatedUser.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{updatedUser.ProfilePictureUrl}"
             };
 
             _logger.LogInformation("User's profile updated successfully for the user with id = {UserId}", userId);
@@ -114,16 +114,15 @@ namespace FitTrack.Services.Implementations
                 await fileStream.CopyToAsync(stream);
             }
 
-            // We generate the relative URL to be saved in DB and served by Web API
-            var relativeUrl = $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{uniqueFileName}";
-            
-            user.ProfilePictureUrl = relativeUrl;
+            // We save only the unique file name to the DB
+            user.ProfilePictureUrl = uniqueFileName;
 
             await _userRepository.UpdateUserAsync(user);
 
             _logger.LogInformation("User's profile picture uploaded successfully for the user with id = {UserId}", userId);
 
-            return relativeUrl;
+            // Return the fully constructed relative URL to the caller so they can use it immediately
+            return $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{uniqueFileName}";
         }
     }
 }

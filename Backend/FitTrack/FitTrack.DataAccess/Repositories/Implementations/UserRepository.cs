@@ -63,7 +63,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             userModel.Gender = user.Gender;
             userModel.WeightKg = user.WeightKg;
             userModel.FitnessLevel = user.FitnessLevel;
-            userModel.ProfilePictureUrl = user.ProfilePictureUrl;
+            userModel.ProfilePictureFilename = user.ProfilePictureUrl;
 
             var result = await _userManager.UpdateAsync(userModel);
 
