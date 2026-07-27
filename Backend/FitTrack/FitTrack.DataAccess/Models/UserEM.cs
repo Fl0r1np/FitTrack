@@ -19,7 +19,7 @@ namespace FitTrack.DataAccess.Models
 
         public float WeightKg { get; set; }
 
-        public string ProfilePictureUrl { get; set; }
+        public string ProfilePictureFilename { get; set; }
 
         public int FitnessLevel { get; set; }
 
