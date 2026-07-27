@@ -93,11 +93,11 @@
         <span class="setting-subtitle">Fitness Level</span>
         @if (editingField === 'fitnessLevel') {
           <select class="setting-input custom-select" [(ngModel)]="user.fitnessLevel" (ngModelChange)="onFieldChange()">
-            <option [value]="1">Beginner (Just starting out)</option>
-            <option [value]="2">Novice (Some experience)</option>
-            <option [value]="3">Intermediate (Consistent routine)</option>
-            <option [value]="4">Advanced (High performance)</option>
-            <option [value]="5">Elite (Professional/Competitive)</option>
+            <option [value]="FitnessLevel.Beginner">Beginner</option>
+            <option [value]="FitnessLevel.Novice">Novice</option>
+            <option [value]="FitnessLevel.Intermediate">Intermediate</option>
+            <option [value]="FitnessLevel.Advanced">Advanced</option>
+            <option [value]="FitnessLevel.Expert">Expert</option>
           </select>
         } @else {
           <span class="setting-value">{{ getFitnessLevelText(user.fitnessLevel) }}</span>

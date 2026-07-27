@@ -2,7 +2,7 @@ import { Component, OnInit, inject, OnDestroy } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-import { UserInfo } from '../auth/auth.models';
+import { UserInfo, FitnessLevel } from '../auth/auth.models';
 import { Subscription, switchMap, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
@@ -26,8 +26,11 @@ export class Settings implements OnInit, OnDestroy {
     fullName: '',
     gender: '',
     birthDay: '',
-    fitnessLevel: 3
+    fitnessLevel: FitnessLevel.Beginner
   };
+
+  // Expose Enum to template
+  FitnessLevel = FitnessLevel;
 
   // Backup for cancel
   private originalUser: UserInfo | null = null;
@@ -120,7 +123,7 @@ export class Settings implements OnInit, OnDestroy {
       fullName: this.user.fullName,
       birthDay: new Date(this.user.birthDay).toISOString(),
       gender: this.user.gender,
-      fitnessLevel: Number(this.user.fitnessLevel)
+      fitnessLevel: Number(this.user.fitnessLevel) as FitnessLevel
     };
 
     // First update the profile
@@ -155,15 +158,20 @@ export class Settings implements OnInit, OnDestroy {
     }
   }
 
-  getFitnessLevelText(level: number): string {
-    switch (Number(level)) {
-      case 1: return 'Beginner (Just starting out)';
-      case 2: return 'Novice (Some experience)';
-      case 3: return 'Intermediate (Consistent routine)';
-      case 4: return 'Advanced (High performance)';
-      case 5: return 'Elite (Professional/Competitive)';
-      default: return 'Unknown';
+  getFitnessLevelText(level: any): string {
+    const numLevel = Number(level);
+    
+    // If it's a valid enum number (1-5), TypeScript can reverse-map it directly to the string name
+    if (!isNaN(numLevel) && FitnessLevel[numLevel]) {
+      return FitnessLevel[numLevel];
     }
+    
+    // Fallback: If your backend JSON serializer is returning the string name directly (e.g. "Beginner")
+    if (typeof level === 'string' && isNaN(numLevel)) {
+      return level; 
+    }
+    
+    return 'Unknown';
   }
 
   getProfilePictureUrl(): string {
