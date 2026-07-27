@@ -15,8 +15,6 @@ namespace FitTrack.Business.DTOs.Requests
 
         public Gender Gender { get; set; }
 
-        public float WeightKg { get; set; }
-
         public int FitnessLevel { get; set; }
     }
 }

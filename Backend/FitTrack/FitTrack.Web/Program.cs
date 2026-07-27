@@ -1,4 +1,4 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
@@ -33,7 +33,6 @@ try
 
     var builder = WebApplication.CreateBuilder(args);
 
-    // Replace the default ASP.NET Core logging with Serilog.
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services)
@@ -42,19 +41,23 @@ try
 
     // Register the mappers
     builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
+    builder.Services.AddScoped<IEntityMapper<UserBodyWeight, UserBodyWeightEM>, UserBodyWeightMapper>();
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
     builder.Services.AddScoped<IUserRepository, UserRepository>();
+    builder.Services.AddScoped<IUserWeightRepository, UserWeightRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<IUserWeightService, UserWeightService>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<UpdateUserRequest>, UpdateUserRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<AddUserWeightRequest>, AddUserWeightRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));

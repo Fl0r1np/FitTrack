@@ -64,7 +64,6 @@ namespace FitTrack.Services.Implementations
             user.FullName = request.FullName;
             user.BirthDay = request.BirthDay;
             user.Gender = request.Gender;
-            user.WeightKg = request.WeightKg;
             user.FitnessLevel = request.FitnessLevel;
 
             var updatedUser = await _userRepository.UpdateUserAsync(user);
