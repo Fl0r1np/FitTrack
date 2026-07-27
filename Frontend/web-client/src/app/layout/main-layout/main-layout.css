@@ -56,19 +56,19 @@
 .side-nav {
   position: fixed;
   top: 0;
-  right: -300px; /* Hidden by default */
+  left: -300px; /* Hidden by default on left */
   width: 250px;
   height: 100vh;
   background-color: var(--card-bg, #1a1f2e);
-  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
   z-index: 100;
-  transition: right 0.3s ease-in-out;
+  transition: left 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
 }
 
 .side-nav.open {
-  right: 0;
+  left: 0;
 }
 
 .nav-header {
@@ -148,4 +148,41 @@
   flex: 1;
   overflow-y: auto;
   position: relative;
+}
+
+
+/* Desktop Layout */
+@media (min-width: 768px) {
+  .menu-toggle-btn, .close-btn, .menu-backdrop {
+    display: none !important;
+  }
+
+  .side-nav {
+    left: 0;
+    box-shadow: none;
+    border-right: 1px solid var(--border-color, #374151);
+  }
+
+  .top-header {
+    display: none; /* Hide top header completely on desktop since sidebar handles nav */
+  }
+
+  .content-area {
+    margin-left: 250px;
+    padding-top: 2rem; /* Add some space since top-header is hidden */
+  }
+
+  .desktop-logo {
+    display: flex;
+  }
+
+  .mobile-nav-title {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktop-logo {
+    display: none;
+  }
 }

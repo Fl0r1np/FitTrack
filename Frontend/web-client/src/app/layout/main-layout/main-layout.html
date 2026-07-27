@@ -22,7 +22,10 @@
   <!-- Side Navigation Drawer -->
   <nav class="side-nav" [class.open]="isMenuOpen">
     <div class="nav-header">
-      <h2>Menu</h2>
+      <div class="logo-container desktop-logo" routerLink="/dashboard" (click)="closeMenu()">
+        <img src="assets/logo.png" alt="FitTrack Logo" class="logo-img" />
+      </div>
+      <h2 class="mobile-nav-title">Menu</h2>
       <button class="close-btn" (click)="closeMenu()">&times;</button>
     </div>
     <ul class="nav-list">
