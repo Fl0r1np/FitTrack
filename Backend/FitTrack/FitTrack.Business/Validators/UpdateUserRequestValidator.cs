@@ -20,10 +20,6 @@ namespace FitTrack.Business.Validators
                 .NotEmpty().WithMessage("Birthday is required.")
                 .LessThan(DateTime.UtcNow).WithMessage("Birthday cannot be in the future.");
 
-            RuleFor(x => x.WeightKg)
-                .GreaterThan(0).WithMessage("Weight must be greater than 0.")
-                .LessThan(500).WithMessage("Weight must be a valid value.");
-
             RuleFor(x => x.FitnessLevel)
                 .InclusiveBetween(1, 5).WithMessage("Fitness Level must be between 1 and 5.");
                 

@@ -10,6 +10,12 @@ namespace FitTrack.Common.Exceptions
     {
         public IEnumerable<string> Errors { get; }
 
+        protected CustomException(string message)
+            : base(message)
+        {
+            Errors = Array.Empty<string>();
+        }
+
         protected CustomException(string message, IEnumerable<string> errors = null)
             : base(message)
         {

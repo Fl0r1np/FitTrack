@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
 namespace FitTrack.Web.Controllers
@@ -15,10 +16,15 @@ namespace FitTrack.Web.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IUserWeightService _userWeightService;
 
-        public UsersController(IUserService userService)
+        public UsersController(
+            IUserService userService, 
+            IUserWeightService userWeightService
+            )
         {
             _userService = userService;
+            _userWeightService = userWeightService;
         }
 
         [HttpGet("{id}")]
@@ -91,6 +97,33 @@ namespace FitTrack.Web.Controllers
             catch (UserRepositoryException ex)
             {
                 return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
+        }
+
+        [HttpPost("{id}/weights")]
+        public async Task<IActionResult> RecordWeight(Guid id, [FromBody] AddUserWeightRequest request)
+        {
+            if (!IsUserAuthorizedForAction(id))
+            {
+                return Forbid();
+            }
+
+            try
+            {
+                var response = await _userWeightService.RecordWeightAsync(id, request);
+                return Ok(response);
+            }
+            catch (CustomValidationException ex)
+            {
+                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
+            catch (UserWeightRepositoryException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An unexpected error occurred." });
             }
         }
 
