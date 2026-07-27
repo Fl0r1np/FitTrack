@@ -2,7 +2,9 @@ using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.DTOs.Responses;
 using FitTrack.Common.Exceptions;
 using FitTrack.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
 
@@ -10,6 +12,8 @@ namespace FitTrack.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [AllowAnonymous]
+    [EnableRateLimiting("AuthPolicy")]
     public class AuthController : ControllerBase
     {
 
@@ -45,7 +49,8 @@ namespace FitTrack.Web.Controllers
                 // Send the confirmation email
                 await _authService.SendConfirmationEmailAsync(request.Email, result.User.FullName, confirmationLink);
 
-                return Ok(result);
+                // Return 201 Created and location of the new User resource
+                return CreatedAtAction("GetProfile", "Users", new { id = result.User.Id }, result);
             }
             catch (CustomValidationException ex)
             {
@@ -79,7 +84,8 @@ namespace FitTrack.Web.Controllers
             }
             catch (AuthRepositoryException ex)
             {
-                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+                // Standard HTTP for authentication failure is 401 Unauthorized
+                return Unauthorized(new { message = ex.Message, errors = ex.Errors });
             }
           
 

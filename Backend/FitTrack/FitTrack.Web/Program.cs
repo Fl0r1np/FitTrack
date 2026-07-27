@@ -1,4 +1,4 @@
-using FitTrack.Business.DTOs.Requests;
+ï»¿using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
@@ -17,6 +17,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 
 
 // Bootstrap logger
@@ -142,7 +144,7 @@ try
     });
 
     // CORS
-    // Read allowed origins from config — different per environment (dev vs production)
+    // Read allowed origins from config â€” different per environment (dev vs production)
     var allowedOrigins = builder.Configuration
         .GetSection("Cors:AllowedOrigins")
         .Get<string[]>() ?? [];
@@ -192,6 +194,18 @@ try
         };
     });
 
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.AddFixedWindowLimiter("AuthPolicy", opt =>
+        {
+            opt.PermitLimit = 5;
+            opt.Window = TimeSpan.FromMinutes(1);
+            opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            opt.QueueLimit = 2;
+        });
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    });
+
     var app = builder.Build();
 
     // Global Exception Handler 
@@ -226,6 +240,8 @@ try
 
     app.UseHttpsRedirection();
 
+    app.UseRateLimiter();
+
     app.UseAuthentication();
 
     app.UseAuthorization();
@@ -240,7 +256,7 @@ try
 catch (HostAbortedException)
 {
     // Intentionally thrown by EF Core tools during design-time host discovery.
-    // Not a real failure — swallow silently so Serilog doesn't log a false fatal error.
+    // Not a real failure â€” swallow silently so Serilog doesn't log a false fatal error.
 }
 catch (Exception ex)
 {
