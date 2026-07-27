@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './services/auth.guard';
 
 export const routes: Routes = [
   {
@@ -18,8 +19,27 @@ export const routes: Routes = [
     loadComponent: () => import('./domain/auth/reset-password/reset-password').then(c => c.ResetPassword)
   },
   {
-    path: 'dashboard',
-    loadComponent: () => import('./domain/dashboard/dashboard').then(c => c.Dashboard)
+    path: '',
+    loadComponent: () => import('./layout/main-layout/main-layout').then(c => c.MainLayout),
+    canActivate: [authGuard],
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./domain/dashboard/dashboard').then(c => c.Dashboard)
+      },
+      {
+        path: 'settings',
+        loadComponent: () => import('./domain/settings/settings').then(c => c.Settings)
+      },
+      {
+        path: 'workouts',
+        loadComponent: () => import('./domain/workouts/workouts').then(c => c.Workouts)
+      },
+      {
+        path: 'progress',
+        loadComponent: () => import('./domain/progress/progress').then(c => c.Progress)
+      }
+    ]
   },
   {
     path: '',

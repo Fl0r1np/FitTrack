@@ -1,0 +1,151 @@
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-color, #0e1421);
+  color: #fff;
+}
+
+/* Header Styles */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: var(--card-bg, #1a1f2e);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+.menu-toggle-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Side Navigation Styles */
+.menu-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+}
+
+.side-nav {
+  position: fixed;
+  top: 0;
+  right: -300px; /* Hidden by default */
+  width: 250px;
+  height: 100vh;
+  background-color: var(--card-bg, #1a1f2e);
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  transition: right 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-nav.open {
+  right: 0;
+}
+
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--input-bg, #242b3d);
+}
+
+.nav-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.nav-list li {
+  border-bottom: 1px solid var(--input-bg, #242b3d);
+}
+
+.nav-list a {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-list a:hover {
+  background-color: var(--input-bg, #242b3d);
+}
+
+.nav-list a.active {
+  color: var(--primary-accent, #2dce89);
+  border-left: 4px solid var(--primary-accent, #2dce89);
+  background-color: rgba(45, 206, 137, 0.1);
+}
+
+.nav-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--input-bg, #242b3d);
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: transparent;
+  color: #ff4d4f;
+  border: 1px solid #ff4d4f;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 77, 79, 0.1);
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, map, tap, throwError } from 'rxjs';
-import { ApiError, LoginRequest, UserInfo } from '../domain/auth/auth.models';
+import { ApiError, LoginRequest, UserInfo, AuthResponse } from '../domain/auth/auth.models';
 import { ConfigService } from './ConfigService';
 
 @Injectable({
@@ -23,11 +23,13 @@ export class AuthService {
    * Performs the login API request
    */
   login(credentials: LoginRequest): Observable<UserInfo> {
-    return this.http.post<UserInfo>(`${this.apiUrl}/login`, credentials).pipe(
-      tap(user => {
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        this.currentUserSubject.next(user);
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
+      tap(response => {
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('currentUser', JSON.stringify(response.user));
+        this.currentUserSubject.next(response.user);
       }),
+      map(response => response.user),
       catchError(this.handleError)
     );
   }
@@ -36,12 +38,13 @@ export class AuthService {
    * Performs the registration API request
    */
   register(credentials: any): Observable<UserInfo> {
-    return this.http.post<UserInfo>(`${this.apiUrl}/register`, credentials).pipe(
-      tap(user => {
-        // Since backend logs user in automatically and returns UserInfo, we do exactly what login does
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        this.currentUserSubject.next(user);
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, credentials).pipe(
+      tap(response => {
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('currentUser', JSON.stringify(response.user));
+        this.currentUserSubject.next(response.user);
       }),
+      map(response => response.user),
       catchError(this.handleError)
     );
   }
@@ -68,8 +71,43 @@ export class AuthService {
    * Logs out the user by clearing local storage and emitting null
    */
   logout() {
+    localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
     this.currentUserSubject.next(null);
+  }
+
+  /**
+   * Updates the user profile details
+   */
+  updateProfile(userId: string, payload: any): Observable<UserInfo> {
+    const usersApiUrl = `${this.configService.apiUrl}/Users/${userId}`;
+    return this.http.put<UserInfo>(usersApiUrl, payload).pipe(
+      tap(user => {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        this.currentUserSubject.next(user);
+      }),
+      catchError(this.handleError)
+    );
+  }
+
+  /**
+   * Uploads a new profile picture
+   */
+  uploadProfilePicture(userId: string, file: File): Observable<{ profilePictureUrl: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const usersApiUrl = `${this.configService.apiUrl}/Users/${userId}/profile-picture`;
+    return this.http.post<{ profilePictureUrl: string }>(usersApiUrl, formData).pipe(
+      tap(res => {
+        const currentUser = this.currentUserSubject.value;
+        if (currentUser) {
+          currentUser.profilePictureUrl = res.profilePictureUrl;
+          localStorage.setItem('currentUser', JSON.stringify(currentUser));
+          this.currentUserSubject.next(currentUser);
+        }
+      }),
+      catchError(this.handleError)
+    );
   }
 
   /**

@@ -3,6 +3,11 @@ export interface LoginRequest {
   password?: string;
 }
 
+export interface AuthResponse {
+  token: string;
+  user: UserInfo;
+}
+
 export interface RegisterRequest {
   email: string;
   password?: string;
@@ -21,6 +26,7 @@ export interface UserInfo {
   gender: string;
   weightKg: number;
   fitnessLevel: number;
+  profilePictureUrl?: string;
 }
 
 export interface ApiError {
