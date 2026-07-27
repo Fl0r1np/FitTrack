@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.Business.DTOs.Requests
 {
@@ -15,6 +16,6 @@ namespace FitTrack.Business.DTOs.Requests
 
         public Gender Gender { get; set; }
 
-        public int FitnessLevel { get; set; }
+        public FitnessLevel FitnessLevel { get; set; }
     }
 }

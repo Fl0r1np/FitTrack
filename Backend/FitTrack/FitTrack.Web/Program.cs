@@ -84,7 +84,11 @@ try
     builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
     builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
 
-    builder.Services.AddControllers();
+    builder.Services.AddControllers()
+        .AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+        });
 
 
     // Model Binding Error Handling 

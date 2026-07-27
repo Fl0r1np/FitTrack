@@ -1,4 +1,4 @@
-﻿using FitTrack.DataAccess.Models;
+using FitTrack.DataAccess.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -38,7 +38,8 @@ namespace FitTrack.DataAccess.Configurations
                 .HasMaxLength(255);
 
             builder.Property(u => u.FitnessLevel)
-                .IsRequired();
+                .IsRequired()
+                .HasConversion<string>();
 
             // Relationships
 

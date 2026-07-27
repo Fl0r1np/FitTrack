@@ -21,11 +21,10 @@ namespace FitTrack.Business.Validators
                 .LessThan(DateTime.UtcNow).WithMessage("Birthday cannot be in the future.");
 
             RuleFor(x => x.FitnessLevel)
-                .InclusiveBetween(1, 5).WithMessage("Fitness Level must be between 1 and 5.");
+                .IsInEnum().WithMessage("Invalid fitness level.");
                 
             RuleFor(x => x.Gender)
                 .IsInEnum().WithMessage("Gender must be one of the following values: Male, Female, Other.");
         }
     }
 }
- 

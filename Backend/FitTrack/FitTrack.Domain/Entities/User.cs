@@ -1,9 +1,11 @@
-﻿using FitTrack.Domain.Enums;
+using FitTrack.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.Domain.Entities
 {
@@ -24,7 +26,7 @@ namespace FitTrack.Domain.Entities
 
         public string ProfilePictureUrl { get; set; } = string.Empty;
 
-        public int FitnessLevel { get; set; } = 0;
+        public FitnessLevel FitnessLevel { get; set; } = FitnessLevel.Beginner;
 
     }
 }

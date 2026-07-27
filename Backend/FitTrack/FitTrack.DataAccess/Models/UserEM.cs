@@ -1,10 +1,12 @@
-﻿using FitTrack.Domain.Enums;
+using FitTrack.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.DataAccess.Models
 {
@@ -21,7 +23,7 @@ namespace FitTrack.DataAccess.Models
 
         public string ProfilePictureFilename { get; set; }
 
-        public int FitnessLevel { get; set; }
+        public FitnessLevel FitnessLevel { get; set; }
 
         // Navigation properties
         public ICollection<ExerciseEM> CreatedExercises { get; set; } // One-to-many
