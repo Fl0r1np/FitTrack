@@ -42,7 +42,6 @@ namespace FitTrack.Web.Controllers
                 // Build the full confirmation URL pointing to Identity's built-in /confirmEmail endpoint
                 var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.Id}&code={encodedToken}";
 
-                // Send the confirmation email
                 await _authService.SendConfirmationEmailAsync(request.Email, result.FullName, confirmationLink);
 
                 return Ok(new UserResponse

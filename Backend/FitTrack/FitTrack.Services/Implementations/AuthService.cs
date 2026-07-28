@@ -47,10 +47,8 @@ namespace FitTrack.Services.Implementations
         public async Task<User> RegisterUserAsync(RegisterUserRequest request)
         {
 
-            // Log the attempt to register
             _logger.LogInformation("Attempting to register user with email: {Email}", request.Email);
 
-            // Validate the request data
             var valResult = _registerValidator.Validate(request);
             if (!valResult.IsValid)
             {
@@ -77,10 +75,8 @@ namespace FitTrack.Services.Implementations
 
             var result = await _authRepository.RegisterUserAsync(newUser, request.Password);
 
-            // Log the successful validation
             _logger.LogInformation("User registered successfully. UserId: {UserId}, Email: {Email}", result.Id, result.Email);
 
-            // Call the repository method to register the user
             return result;
 
         }
@@ -88,13 +84,10 @@ namespace FitTrack.Services.Implementations
         public async Task<User> LoginUserAsync(LoginUserRequest request)
         {
 
-            // Log the attempt to login
             _logger.LogInformation("Attempting to login user with email: {Email}", request.Email);
 
-            // Validate the request data
             var valResult = _loginValidator.Validate(request);
 
-            // If validation fails, throw a CustomValidationException with the validation errors
             if (!valResult.IsValid)
             {
                 // Warning
@@ -107,10 +100,8 @@ namespace FitTrack.Services.Implementations
                 throw new CustomValidationException("Validation failed", errors);
             }
 
-            // Call the repository method to login the user
             var result = await _authRepository.LoginUserAsync(request.Email, request.Password);
 
-            // Log the successful validation
             _logger.LogInformation("User logged in successfully. UserId: {UserId}, Email: {Email}", result.Id, result.Email);
 
             return result;
@@ -118,12 +109,10 @@ namespace FitTrack.Services.Implementations
 
         public async Task<string> GenerateEmailConfirmationTokenAsync(string email)
         {
-            // Log the attempt to generate an email confirmation token
             _logger.LogInformation("Attempting to generate email confirmation token for email: {Email}", email);
 
             var result = await _authRepository.GenerateEmailConfirmationTokenAsync(email);
 
-            // Log the successful generation of the token
             _logger.LogInformation("Email confirmation token generated successfully for email: {Email}", email);
 
             return result;
@@ -131,12 +120,10 @@ namespace FitTrack.Services.Implementations
 
         public async Task SendConfirmationEmailAsync(string email, string fullName, string confirmationLink)
         {
-            // Log the attempt to send a confirmation email
             _logger.LogInformation("Attempting to send confirmation email to: {Email}", email);
 
             await _emailService.SendConfirmationEmailAsync(email, fullName, confirmationLink);
 
-            // Log the successful sending of the confirmation email
             _logger.LogInformation("Confirmation email sent successfully to: {Email}", email);
 
         }
@@ -149,10 +136,8 @@ namespace FitTrack.Services.Implementations
             {
                 var token = await _authRepository.GeneratePasswordResetTokenAsync(email);
                 
-                // Encode token for safe URL transport
                 var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
-                // Reset link pointing to your Angular frontend
                 var resetLink = $"{_clientSettings.BaseUrl}{_clientSettings.ResetPasswordPath}" + $"?email={Uri.EscapeDataString(email)}&code={encodedToken}";
                 
                 await _emailService.SendPasswordResetEmailAsync(email, email, resetLink);
@@ -161,7 +146,6 @@ namespace FitTrack.Services.Implementations
             }
             catch (AuthRepositoryException)
             {
-                // Silently swallow — never reveal if email is registered (account enumeration prevention)
                 _logger.LogWarning("Password reset requested for unknown email {Email}. Returning silently.", email);
             }
         }

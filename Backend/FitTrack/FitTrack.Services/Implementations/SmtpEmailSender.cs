@@ -31,7 +31,6 @@ namespace FitTrack.Services.Implementations
             _emailSettings = emailSettings.Value;
         }
 
-        // IEmailSender<UserEM> — called automatically by Identity
         public async Task SendConfirmationLinkAsync(UserEM user, string email, string confirmationLink)
            => await SendConfirmationEmailAsync(email, user.FullName, confirmationLink);
         public async Task SendPasswordResetLinkAsync(UserEM user, string email, string resetLink)
@@ -43,29 +42,24 @@ namespace FitTrack.Services.Implementations
             => Task.CompletedTask; // OTP-style reset — not used
 
 
-        // IEmailService — called by custom endpoints
         public async Task SendConfirmationEmailAsync(string toEmail, string userName, string confirmationLink)
         {
 
-            // Log the email sending attempt
             _logger.LogInformation("Sending confirmation email to {Email} for user {UserName}", toEmail, userName);
 
             var template = EmailTemplates.ConfirmationEmail(userName, confirmationLink);
             await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
 
-            // Log the successful email sending
             _logger.LogInformation("Confirmation email sent successfully to {Email} for user {UserName}", toEmail, userName);
         }
 
         public async Task SendPasswordResetEmailAsync(string toEmail, string userName, string resetLink)
         {
-            // Log the email sending attempt
             _logger.LogInformation("Sending password reset email to {Email} for user {UserName}", toEmail, userName);
 
             var template = EmailTemplates.PasswordResetEmail(userName, resetLink);
             await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
 
-            // Log the successful email sending
             _logger.LogInformation("Password reset email sent successfully to {Email} for user {UserName}", toEmail, userName);
 
         }
@@ -95,7 +89,6 @@ namespace FitTrack.Services.Implementations
 
                 using var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
                 {
-                    // Network Credential
                     Credentials = new NetworkCredential(_emailSettings.SenderEmail, _emailSettings.Password),
                     // EnableSsl = true tells SmtpClient to use STARTTLS (required by Gmail on port 587)
                     EnableSsl = _emailSettings.EnableSsl

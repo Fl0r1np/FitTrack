@@ -1,4 +1,4 @@
-using FitTrack.Business.DTOs.Requests;
+ï»¿using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
@@ -94,9 +94,12 @@ try
                     var isBindingError = error.Exception is not null
                                       || kvp.Key.StartsWith("$.")
                                       || kvp.Key == "request";
-                    return isBindingError
-                        ? BuildFieldErrorMessage(kvp.Key)
-                        : error.ErrorMessage;
+                    if (!isBindingError)
+                        return error.ErrorMessage;
+                    var fieldName = kvp.Key.StartsWith("$.") ? kvp.Key[2..] : kvp.Key;
+                    return fieldName is "$" or "request" or ""
+                        ? "The request body contains invalid or malformed data."
+                        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
                 }))
                 .Where(msg => !string.IsNullOrWhiteSpace(msg))
                 .ToList();
@@ -112,7 +115,7 @@ try
     builder.Services.AddOpenApi();
 
     // CORS
-    // Read allowed origins from config — different per environment (dev vs production)
+    // Read allowed origins from config â€” different per environment (dev vs production)
     var allowedOrigins = builder.Configuration
         .GetSection("Cors:AllowedOrigins")
         .Get<string[]>() ?? [];
@@ -172,7 +175,7 @@ try
 catch (HostAbortedException)
 {
     // Intentionally thrown by EF Core tools during design-time host discovery.
-    // Not a real failure — swallow silently so Serilog doesn't log a false fatal error.
+    // Not a real failure â€” swallow silently so Serilog doesn't log a false fatal error.
 }
 catch (Exception ex)
 {
@@ -181,17 +184,4 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
-}
-
-static string BuildFieldErrorMessage(string modelStateKey)
-{
-    var genericKeys = new[] { "$", "request", "" };
-
-    var fieldName = modelStateKey.StartsWith("$.")
-        ? modelStateKey[2..] 
-        : modelStateKey;
-
-    return genericKeys.Contains(fieldName)
-        ? "The request body contains invalid or malformed data."
-        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
 }
