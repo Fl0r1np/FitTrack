@@ -4,6 +4,7 @@ using FitTrack.DataAccess.Models;
 using FitTrack.Services.Interfaces;
 using FitTrack.Services.Templates;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
@@ -18,10 +19,15 @@ namespace FitTrack.Services.Implementations
     public class SmtpEmailSender : IEmailSender<UserEM>, IEmailService
     {
 
+        private readonly ILogger<SmtpEmailSender> _logger;
         private readonly EmailSettings _emailSettings;
 
-        public SmtpEmailSender(IOptions<EmailSettings> emailSettings)
+        public SmtpEmailSender(
+            ILogger<SmtpEmailSender> logger,
+            IOptions<EmailSettings> emailSettings
+            )
         {
+            _logger = logger;
             _emailSettings = emailSettings.Value;
         }
 
@@ -37,14 +43,28 @@ namespace FitTrack.Services.Implementations
         // IEmailService — called by custom endpoints
         public async Task SendConfirmationEmailAsync(string toEmail, string userName, string confirmationLink)
         {
+
+            // Log the email sending attempt
+            _logger.LogInformation("Sending confirmation email to {Email} for user {UserName}", toEmail, userName);
+
             var template = EmailTemplates.ConfirmationEmail(userName, confirmationLink);
             await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
+
+            // Log the successful email sending
+            _logger.LogInformation("Confirmation email sent successfully to {Email} for user {UserName}", toEmail, userName);
         }
 
         public async Task SendPasswordResetEmailAsync(string toEmail, string userName, string resetLink)
         {
+            // Log the email sending attempt
+            _logger.LogInformation("Sending password reset email to {Email} for user {UserName}", toEmail, userName);
+
             var template = EmailTemplates.PasswordResetEmail(userName, resetLink);
             await SendEmailAsync(toEmail, template.Subject, template.HtmlBody, template.PlainTextBody);
+
+            // Log the successful email sending
+            _logger.LogInformation("Password reset email sent successfully to {Email} for user {UserName}", toEmail, userName);
+
         }
 
         /// <summary>
@@ -98,17 +118,16 @@ namespace FitTrack.Services.Implementations
                 mailMessage.To.Add(toEmail);
 
                 await smtpClient.SendMailAsync(mailMessage);
-
             }
 
             catch (SmtpFailedRecipientException ex)
             {
-                // Log the error: $"Failed to deliver to {ex.FailedRecipient}. Error: {ex.Message}"
+                _logger.LogWarning(ex, "Failed to deliver email to {Recipient}. Error: {ErrorMessage}", ex.FailedRecipient, ex.Message);
                 throw new SmtpEmailSenderException("The email could not be delivered to the recipient!");
             }
             catch (Exception ex)
             {
-                // Log the error
+                _logger.LogWarning(ex, "An error occurred while sending the email to {Recipient}. Error: {ErrorMessage}", toEmail, ex.Message);
                 throw new SmtpEmailSenderException("An error occurred while sending the email!");
             }
 
