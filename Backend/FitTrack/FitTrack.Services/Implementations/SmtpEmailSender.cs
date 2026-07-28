@@ -1,4 +1,5 @@
-﻿using FitTrack.Common.Settings;
+﻿using FitTrack.Common.Exceptions;
+using FitTrack.Common.Settings;
 using FitTrack.DataAccess.Models;
 using FitTrack.Services.Interfaces;
 using FitTrack.Services.Templates;
@@ -66,36 +67,52 @@ namespace FitTrack.Services.Implementations
         /// </returns>
         private async Task SendEmailAsync(string toEmail, string subject, string htmlBody, string plainTextBody)
         {
-
-            using var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
+            try
             {
-                // Network Credential
-                Credentials = new NetworkCredential(_emailSettings.SenderEmail, _emailSettings.Password),
-                // EnableSsl = true tells SmtpClient to use STARTTLS (required by Gmail on port 587)
-                EnableSsl = _emailSettings.EnableSsl
-            };
 
-            // Plain Text Main version
-            using var mailMessage = new MailMessage
+                using var smtpClient = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
+                {
+                    // Network Credential
+                    Credentials = new NetworkCredential(_emailSettings.SenderEmail, _emailSettings.Password),
+                    // EnableSsl = true tells SmtpClient to use STARTTLS (required by Gmail on port 587)
+                    EnableSsl = _emailSettings.EnableSsl
+                };
+
+                // Plain Text Main version
+                using var mailMessage = new MailMessage
+                {
+                    From = new MailAddress(_emailSettings.SenderEmail, _emailSettings.SenderName),
+                    Subject = subject,
+                    Body = plainTextBody,
+                    IsBodyHtml = false
+                };
+
+                // HTML Alternate version
+                var htmlView = AlternateView.CreateAlternateViewFromString(
+                    htmlBody,
+                    null,
+                    "text/html"
+                );
+
+                mailMessage.AlternateViews.Add(htmlView);
+                mailMessage.To.Add(toEmail);
+
+                await smtpClient.SendMailAsync(mailMessage);
+
+            }
+
+            catch (SmtpFailedRecipientException ex)
             {
-                From = new MailAddress(_emailSettings.SenderEmail, _emailSettings.SenderName),
-                Subject = subject,
-                Body = plainTextBody,
-                IsBodyHtml = false
-            };
-
-            // HTML Alternate version
-            var htmlView = AlternateView.CreateAlternateViewFromString(
-                htmlBody,
-                null,
-                "text/html"
-            );
-
-            mailMessage.AlternateViews.Add(htmlView);
-            mailMessage.To.Add(toEmail);
-
-            await smtpClient.SendMailAsync(mailMessage);
+                // Log the error: $"Failed to deliver to {ex.FailedRecipient}. Error: {ex.Message}"
+                throw new SmtpEmailSenderException("The email could not be delivered to the recipient!");
+            }
+            catch (Exception ex)
+            {
+                // Log the error
+                throw new SmtpEmailSenderException("An error occurred while sending the email!");
+            }
 
         }
+
     }
 }
