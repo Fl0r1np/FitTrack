@@ -131,6 +131,7 @@ namespace FitTrack.Services.Implementations
                 throw new SmtpEmailSenderException("An error occurred while sending the email!");
             }
 
+
         }
 
     }

@@ -78,7 +78,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                     // Warning: Log the failed login attempt for debugging purposes
                     _logger.LogWarning("Login attempt failed for email {Email}. User not found.", email);
 
-                    throw new AuthRepositoryException("User not found.");
+                    throw new AuthRepositoryException("Invalid email or password.");
                 }
 
                 // Check if the provided password is valid for the found user
@@ -88,7 +88,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                     // Warning: Log the failed login attempt for debugging purposes
                     _logger.LogWarning("Login attempt failed for email {Email}. Invalid password.", email);
 
-                    throw new AuthRepositoryException("Invalid password.");
+                    throw new AuthRepositoryException("Invalid email or password.");
                 }
 
                 // If the user is found and the password is valid, return the mapped domain User entity
