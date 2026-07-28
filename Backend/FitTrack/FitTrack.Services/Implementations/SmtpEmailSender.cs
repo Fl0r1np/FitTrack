@@ -118,17 +118,16 @@ namespace FitTrack.Services.Implementations
                 mailMessage.To.Add(toEmail);
 
                 await smtpClient.SendMailAsync(mailMessage);
-
             }
 
             catch (SmtpFailedRecipientException ex)
             {
-                // Log the error: $"Failed to deliver to {ex.FailedRecipient}. Error: {ex.Message}"
+                _logger.LogWarning(ex, "Failed to deliver email to {Recipient}. Error: {ErrorMessage}", ex.FailedRecipient, ex.Message);
                 throw new SmtpEmailSenderException("The email could not be delivered to the recipient!");
             }
             catch (Exception ex)
             {
-                // Log the error
+                _logger.LogWarning(ex, "An error occurred while sending the email to {Recipient}. Error: {ErrorMessage}", toEmail, ex.Message);
                 throw new SmtpEmailSenderException("An error occurred while sending the email!");
             }
 
