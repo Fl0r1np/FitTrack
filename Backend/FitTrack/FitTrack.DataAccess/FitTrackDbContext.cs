@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess
 {
-    public class FitTrackDbContext(DbContextOptions<FitTrackDbContext> options) : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
+    public class FitTrackDbContext(DbContextOptions<FitTrackDbContext> options) : IdentityDbContext<UserEM, IdentityRole<Guid>, Guid>(options)
     {
 
         protected override void OnModelCreating(ModelBuilder builder)

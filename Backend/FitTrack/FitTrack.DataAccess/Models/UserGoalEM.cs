@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Models
 {
-    public class UserGoal
+    public class UserGoalEM
     {
 
         public int Id { get; set; }
@@ -29,7 +29,7 @@ namespace FitTrack.DataAccess.Models
 
 
         // Navigation property to the User entity
-        public User User { get; set; } // Many-to-one
+        public UserEM User { get; set; } // Many-to-one
 
     }
 }

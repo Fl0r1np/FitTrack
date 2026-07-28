@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Configurations
 {
-    public class UserGoalConfiguration : IEntityTypeConfiguration<UserGoal>
+    public class UserGoalConfiguration : IEntityTypeConfiguration<UserGoalEM>
     {
-        public void Configure(EntityTypeBuilder<UserGoal> builder)
+        public void Configure(EntityTypeBuilder<UserGoalEM> builder)
         {
             
             // Table name

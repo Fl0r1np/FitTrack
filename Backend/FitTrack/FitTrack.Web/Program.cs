@@ -1,10 +1,30 @@
+using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.Validators;
 using FitTrack.DataAccess;
+using FitTrack.DataAccess.Mappers;
 using FitTrack.DataAccess.Models;
+using FitTrack.DataAccess.Repositories.Implementations;
+using FitTrack.DataAccess.Repositories.Interfaces;
+using FitTrack.Domain.Entities;
+using FitTrack.Services.Implementations;
+using FitTrack.Services.Interfaces;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Register the mappers
+builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
+
+// Register the repositories
+builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+
+// Register the services
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+// Register the validators
+builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
+
 
 // Add DbContext
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -19,10 +39,10 @@ builder.Services.AddDbContext<FitTrackDbContext>(options =>
 // Add Identity API Endpoints
 
 builder.Services.AddAuthorization();
-builder.Services.AddIdentityApiEndpoints<User>().AddEntityFrameworkStores<FitTrackDbContext>();
+builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -31,10 +51,14 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "FitTrack API");
+    });
 }
 
 // Map Identity API Endpoints
-app.MapIdentityApi<User>();
+app.MapIdentityApi<UserEM>();
 
 app.UseHttpsRedirection();
 

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Models
 {
-    public class User : IdentityUser<Guid>
+    public class UserEM : IdentityUser<Guid>
     {
 
         public string FullName { get; set; }
@@ -24,17 +24,17 @@ namespace FitTrack.DataAccess.Models
         public int FitnessLevel { get; set; }
 
         // Navigation properties
-        public ICollection<Exercise> CreatedExercises { get; set; } // One-to-many
+        public ICollection<ExerciseEM> CreatedExercises { get; set; } // One-to-many
 
-        public ICollection<WorkoutPlan> CreatedWorkoutPlans { get; set; } // One-to-many
+        public ICollection<WorkoutPlanEM> CreatedWorkoutPlans { get; set; } // One-to-many
 
-        public ICollection<UserGoal> UserGoals { get; set; } // One-to-many
+        public ICollection<UserGoalEM> UserGoals { get; set; } // One-to-many
 
-        public ICollection<UserBodyWeight> BodyWeights { get; set; } // One-to-many
+        public ICollection<UserBodyWeightEM> BodyWeights { get; set; } // One-to-many
 
-        public ICollection<WorkoutSession> WorkoutSessions { get; set; } // One-to-many
+        public ICollection<WorkoutSessionEM> WorkoutSessions { get; set; } // One-to-many
 
-        public ICollection<UserWorkoutPlans> WorkoutPlans { get; set; } // Junction
+        public ICollection<UserWorkoutPlansEM> WorkoutPlans { get; set; } // Junction
 
     }
 }

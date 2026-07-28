@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Models
 {
-    public class UserWorkoutPlans
+    public class UserWorkoutPlansEM
     {
 
         public Guid UserId { get; set; }
@@ -17,8 +17,8 @@ namespace FitTrack.DataAccess.Models
         public bool IsDeleted { get; set; }
 
         // Navigation properties
-        public User User { get; set; } // Many-to-one
-        public WorkoutPlan WorkoutPlan { get; set; } // Many-to-one
+        public UserEM User { get; set; } // Many-to-one
+        public WorkoutPlanEM WorkoutPlan { get; set; } // Many-to-one
 
     }
 }

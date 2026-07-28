@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Models
 {
-    public class Exercise
+    public class ExerciseEM
     {
 
         public int Id { get; set; }
@@ -29,11 +29,11 @@ namespace FitTrack.DataAccess.Models
         public bool IsPublic { get; set; }
 
         // Navigation property to the User entity
-        public User Author { get; set; } // Many-to-one
+        public UserEM Author { get; set; } // Many-to-one
 
-        public ICollection<WorkoutDayExercises> WorkoutDays { get; set; } // Junction
+        public ICollection<WorkoutDayExercisesEM> WorkoutDays { get; set; } // Junction
 
-        public ICollection<WorkoutSessionExercises> WorkoutSessionExercises { get; set; } // Junction
+        public ICollection<WorkoutSessionExercisesEM> WorkoutSessionExercises { get; set; } // Junction
 
     }
 }

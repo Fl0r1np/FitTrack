@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Configurations
 {
-    public class WorkoutSessionConfiguration : IEntityTypeConfiguration<WorkoutSession>
+    public class WorkoutSessionConfiguration : IEntityTypeConfiguration<WorkoutSessionEM>
     {
-        public void Configure(EntityTypeBuilder<WorkoutSession> builder)
+        public void Configure(EntityTypeBuilder<WorkoutSessionEM> builder)
         {
 
             // Table name

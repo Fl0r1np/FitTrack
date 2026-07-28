@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FitTrack.DataAccess.Models
 {
-    public class WorkoutDay
+    public class WorkoutDayEM
     {
         public int Id { get; set; }
 
@@ -19,9 +19,9 @@ namespace FitTrack.DataAccess.Models
 
         // Navigation properties
 
-        public WorkoutPlan WorkoutPlan { get; set; } // Many-to-one
+        public WorkoutPlanEM WorkoutPlan { get; set; } // Many-to-one
 
-        public ICollection<WorkoutDayExercises> WorkoutExercises { get; set; } // Junction
+        public ICollection<WorkoutDayExercisesEM> WorkoutExercises { get; set; } // Junction
 
 
 
