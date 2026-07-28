@@ -21,5 +21,15 @@ namespace FitTrack.Services.Interfaces
         /// </returns>
         Task<User> RegisterUserAsync(RegisterUserRequest request);
 
+        /// <summary>
+        /// Logs in a user based on the provided credentials in the request.
+        /// </summary>
+        /// <param name="request">
+        /// A <see cref="LoginUserRequest"/> object containing the user's login credentials, such as email and password.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task{User}"/> if the login is successful, containing the authenticated user entity. If the login fails, it returns null.
+        /// </returns>
+        Task<User> LoginUserAsync(LoginUserRequest request);
     }
 }

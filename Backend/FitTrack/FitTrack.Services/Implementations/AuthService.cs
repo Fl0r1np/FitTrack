@@ -17,19 +17,25 @@ namespace FitTrack.Services.Implementations
     {
 
         private readonly IAuthRepository _authRepository;
-        private readonly AbstractValidator<RegisterUserRequest> _validator;
+        private readonly AbstractValidator<RegisterUserRequest> _registerValidator;
+        private readonly AbstractValidator<LoginUserRequest> _loginValidator;
 
-        public AuthService(IAuthRepository authRepository, AbstractValidator<RegisterUserRequest> validator)
+        public AuthService(
+            IAuthRepository authRepository,
+            AbstractValidator<RegisterUserRequest> registerValidator,
+            AbstractValidator<LoginUserRequest> loginValidator
+            )
         {
             _authRepository = authRepository;
-            _validator = validator;
+            _registerValidator = registerValidator;
+            _loginValidator = loginValidator;
         }
 
         public async Task<User> RegisterUserAsync(RegisterUserRequest request)
         {
             
             // Validate the request data
-            var valResult = _validator.Validate(request);
+            var valResult = _registerValidator.Validate(request);
             if (!valResult.IsValid)
             {
                 var errors = valResult.Errors.Select(e => e.ErrorMessage).ToList();
@@ -50,5 +56,24 @@ namespace FitTrack.Services.Implementations
             return await _authRepository.RegisterUserAsync(newUser, request.Password);
 
         }
+
+        public async Task<User> LoginUserAsync(LoginUserRequest request)
+        {
+
+            // Validate the request data
+            var valResult = _loginValidator.Validate(request);
+
+            // If validation fails, throw a CustomValidationException with the validation errors
+            if (!valResult.IsValid)
+            {
+                var errors = valResult.Errors.Select(e => e.ErrorMessage).ToList();
+                throw new CustomValidationException("Validation failed", errors);
+            }
+
+            // Call the repository method to login the user
+            return await _authRepository.LoginUserAsync(request.Email, request.Password);
+
+        }
+
     }
 }

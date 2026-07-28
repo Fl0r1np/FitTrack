@@ -24,6 +24,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 // Register the validators
 builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
+builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
 
 
 // Add DbContext

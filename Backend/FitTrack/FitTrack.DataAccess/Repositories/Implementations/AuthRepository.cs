@@ -53,5 +53,34 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             }
 
         }
+
+        public async Task<User> LoginUserAsync(string email, string password)
+        {
+            try
+            {
+                // Attempt to find the user by email
+                var userEM = _userManager.FindByEmailAsync(email).Result;
+                if (userEM == null)
+                {
+                    throw new AuthRepositoryException("User not found.");
+                }
+
+                // Check if the provided password is valid for the found user
+                var passwordValid = _userManager.CheckPasswordAsync(userEM, password).Result;
+                if (!passwordValid)
+                {
+                    throw new AuthRepositoryException("Invalid password.");
+                }
+
+                // If the user is found and the password is valid, return the mapped domain User entity
+                return _userMapper.ToDomain(userEM);
+
+            }
+            catch (Exception ex) when (ex is not AuthRepositoryException)
+            {
+                throw new AuthRepositoryException("An unexpected database error occurred during user login.", ex);
+            }
+        }
+
     }
 }
