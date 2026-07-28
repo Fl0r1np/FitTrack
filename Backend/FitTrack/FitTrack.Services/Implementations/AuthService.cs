@@ -19,16 +19,19 @@ namespace FitTrack.Services.Implementations
         private readonly IAuthRepository _authRepository;
         private readonly AbstractValidator<RegisterUserRequest> _registerValidator;
         private readonly AbstractValidator<LoginUserRequest> _loginValidator;
+        private readonly IEmailService _emailService;
 
         public AuthService(
             IAuthRepository authRepository,
             AbstractValidator<RegisterUserRequest> registerValidator,
-            AbstractValidator<LoginUserRequest> loginValidator
+            AbstractValidator<LoginUserRequest> loginValidator,
+            IEmailService emailService
             )
         {
             _authRepository = authRepository;
             _registerValidator = registerValidator;
             _loginValidator = loginValidator;
+            _emailService = emailService;
         }
 
         public async Task<User> RegisterUserAsync(RegisterUserRequest request)
@@ -75,5 +78,14 @@ namespace FitTrack.Services.Implementations
 
         }
 
+        public async Task<string> GenerateEmailConfirmationTokenAsync(string email)
+        {
+            return await _authRepository.GenerateEmailConfirmationTokenAsync(email);
+        }
+
+        public async Task SendConfirmationEmailAsync(string email, string fullName, string confirmationLink)
+        {
+            await _emailService.SendConfirmationEmailAsync(email, fullName, confirmationLink);
+        }
     }
 }

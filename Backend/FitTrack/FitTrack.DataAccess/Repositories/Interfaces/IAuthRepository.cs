@@ -37,5 +37,16 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// </returns>
         Task<User> LoginUserAsync(string email, string password);
 
+        /// <summary>
+        /// Generates an email confirmation token for the user with the specified email address.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the email address of the user for whom the email confirmation token is to be generated.
+        /// </param>
+        /// <returns>
+        /// Returns a <see cref="Task{String}"/> representing the asynchronous operation, with the generated email confirmation token as the result.
+        /// </returns>
+        Task<string> GenerateEmailConfirmationTokenAsync(string email);
+
     }
 }

@@ -40,7 +40,7 @@ namespace FitTrack.Business.Validators
             // Gender Rules
             RuleFor(x => x.Gender)
                 .NotEmpty().WithMessage(" Gender is required.")
-                .IsEnumName(typeof(Gender)).WithMessage("Gender must be one of the following values: Male, Female, Other.");
+                .IsEnumName(typeof(Gender), false).WithMessage("Gender must be one of the following values: Male, Female, Other.");
 
             // Weight Rules
             RuleFor(x => x.WeightKg)
