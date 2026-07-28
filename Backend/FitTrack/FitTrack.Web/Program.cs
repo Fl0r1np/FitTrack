@@ -2,6 +2,7 @@
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
+using FitTrack.DataAccess.Identity;
 using FitTrack.DataAccess.Mappers;
 using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Implementations;
@@ -66,7 +67,9 @@ try
     // Add Identity API Endpoints
 
     builder.Services.AddAuthorization();
-    builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
+    builder.Services.AddIdentityApiEndpoints<UserEM>()
+        .AddEntityFrameworkStores<FitTrackDbContext>()
+        .AddErrorDescriber<CustomIdentityErrorDescriber>();
 
     // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
     // Identity will automatically call it during registration, forgot password, etc.

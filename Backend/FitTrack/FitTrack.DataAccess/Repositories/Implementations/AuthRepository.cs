@@ -21,11 +21,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         private readonly UserManager<UserEM> _userManager;
         private readonly IEntityMapper<User, UserEM> _userMapper;
 
-        public AuthRepository(
-            ILogger<AuthRepository> logger,
-            UserManager<UserEM> userManager,
-            IEntityMapper<User, UserEM> userMapper
-            )
+        public AuthRepository(ILogger<AuthRepository> logger, UserManager<UserEM> userManager, IEntityMapper<User, UserEM> userMapper)
         {
             _logger = logger;
             _userManager = userManager;
@@ -48,7 +44,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                 {
                     // Map each Identity error code to a user-friendly message
                     var errors = result.Errors
-                        .Select(IdentityErrorMapper.ToUserFriendlyMessage)
+                        .Select(err => err.Description)
                         .ToList();
 
                     // Warning: Log the errors for debugging purposes
@@ -157,7 +153,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             if (!result.Succeeded)
             {
                 var errors = result.Errors
-                    .Select(IdentityErrorMapper.ToUserFriendlyMessage)
+                    .Select(err => err.Description)
                     .ToList();
                 _logger.LogWarning("Password reset failed for {Email}. Errors: {Errors}", email, errors);
                 throw new AuthRepositoryException("Password reset failed.", errors);
