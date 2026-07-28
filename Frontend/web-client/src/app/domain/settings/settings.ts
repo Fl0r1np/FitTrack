@@ -150,6 +150,16 @@ export class Settings implements OnInit, OnDestroy {
       }
     });
   }
+
+  confirmEmail() {
+    console.log('Confirm email triggered');
+    // TODO: Implement backend integration
+  }
+
+  changePassword() {
+    console.log('Change password triggered');
+    // TODO: Implement backend integration
+  }
   
   private cleanupLocalUrl() {
     if (this.localProfilePictureUrl) {

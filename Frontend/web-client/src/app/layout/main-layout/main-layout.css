@@ -56,19 +56,20 @@
 .side-nav {
   position: fixed;
   top: 0;
-  left: -300px; /* Hidden by default on left */
+  right: -300px; /* Hidden by default */
+  left: auto;
   width: 250px;
   height: 100vh;
   background-color: var(--card-bg, #1a1f2e);
-  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
   z-index: 100;
-  transition: left 0.3s ease-in-out;
+  transition: right 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
 }
 
 .side-nav.open {
-  left: 0;
+  right: 0;
 }
 
 .nav-header {
@@ -159,6 +160,7 @@
 
   .side-nav {
     left: 0;
+    right: auto;
     box-shadow: none;
     border-right: 1px solid var(--border-color, #374151);
   }
