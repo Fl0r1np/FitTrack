@@ -4,6 +4,7 @@ using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Interfaces;
 using FitTrack.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -20,11 +21,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         private readonly UserManager<UserEM> _userManager;
         private readonly IEntityMapper<User, UserEM> _userMapper;
 
-        public AuthRepository(
-            ILogger<AuthRepository> logger,
-            UserManager<UserEM> userManager,
-            IEntityMapper<User, UserEM> userMapper
-            )
+        public AuthRepository(ILogger<AuthRepository> logger, UserManager<UserEM> userManager, IEntityMapper<User, UserEM> userMapper)
         {
             _logger = logger;
             _userManager = userManager;
@@ -45,14 +42,18 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
                 if (!result.Succeeded)
                 {
+                    // Map each Identity error code to a user-friendly message
+                    var errors = result.Errors
+                        .Select(err => err.Description)
+                        .ToList();
+
                     // Warning: Log the errors for debugging purposes
                     _logger.LogWarning("User registration failed for email {Email}. Errors: {Errors}",
                         user.Email,
-                        result.Errors.Select(e => e.Description)
+                        errors
                         );
 
                     // If the creation failed, throw an exception with the error details
-                    var errors = result.Errors.Select(e => e.Description).ToList();
                     throw new AuthRepositoryException("User registration failed.", errors);
                 }
 
@@ -116,6 +117,48 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             // UserManager generates a cryptographically secure token tied to this user.
             // Identity will validate this token when the user clicks the confirmation link.
             return await _userManager.GenerateEmailConfirmationTokenAsync(userEM);
+        }
+
+        public async Task<string> GeneratePasswordResetTokenAsync(string email)
+        {
+            var userEM = await _userManager.FindByEmailAsync(email);
+
+
+            if (userEM == null)
+            {
+                _logger.LogWarning("Password reset token generation failed for {Email}. User not found.", email);
+                throw new AuthRepositoryException("User not found.");
+            }
+
+
+            return await _userManager.GeneratePasswordResetTokenAsync(userEM);
+        }
+
+        public async Task ResetPasswordAsync(string email, string resetCode, string newPassword)
+        {
+
+            var userEM = await _userManager.FindByEmailAsync(email);
+            
+            if (userEM == null)
+            {
+                _logger.LogWarning("Password reset failed for {Email}. User not found.", email);
+                throw new AuthRepositoryException("User not found.");
+            }
+
+            // Decode the Base64Url token
+            var decodedCode = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(resetCode));
+            
+            var result = await _userManager.ResetPasswordAsync(userEM, decodedCode, newPassword);
+            
+            if (!result.Succeeded)
+            {
+                var errors = result.Errors
+                    .Select(err => err.Description)
+                    .ToList();
+                _logger.LogWarning("Password reset failed for {Email}. Errors: {Errors}", email, errors);
+                throw new AuthRepositoryException("Password reset failed.", errors);
+            }
+
         }
     }
 }

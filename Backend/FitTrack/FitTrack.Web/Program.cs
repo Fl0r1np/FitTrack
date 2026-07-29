@@ -1,7 +1,8 @@
-using FitTrack.Business.DTOs.Requests;
+﻿using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
+using FitTrack.DataAccess.Identity;
 using FitTrack.DataAccess.Mappers;
 using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Implementations;
@@ -12,6 +13,7 @@ using FitTrack.Services.Interfaces;
 using FitTrack.Web.Middleware;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -48,13 +50,9 @@ try
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
 
-    // Bind the EmailSettings section from appsettings.json + User Secrets into a typed object
+    // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-
-    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
-    // Identity will automatically call it during registration, forgot password, etc.
-    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
-    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
+    builder.Services.Configure<ClientSettings>(builder.Configuration.GetSection("ClientSettings"));
 
     // Add DbContext
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -69,14 +67,58 @@ try
     // Add Identity API Endpoints
 
     builder.Services.AddAuthorization();
-    builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
+    builder.Services.AddIdentityApiEndpoints<UserEM>()
+        .AddEntityFrameworkStores<FitTrackDbContext>()
+        .AddErrorDescriber<CustomIdentityErrorDescriber>();
+
+    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
+    // Identity will automatically call it during registration, forgot password, etc.
+    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
+    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
 
     builder.Services.AddControllers();
+
+
+    // Model Binding Error Handling 
+    // By default, [ApiController] returns ASP.NET Core's raw ValidationProblemDetails
+    // when JSON deserialization fails (wrong types, malformed values, etc.).
+    // This overrides that behavior to match our existing error response format
+    // and replaces technical JSON parsing messages with clean user-friendly ones.
+    builder.Services.Configure<ApiBehaviorOptions>(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errors = context.ModelState
+                .Where(kvp => kvp.Value?.Errors.Count > 0)
+                .SelectMany(kvp => kvp.Value!.Errors.Select(error =>
+                {
+                    // Detect if this is a model binding error (JSON deserialization failure)
+                    // vs a validation error (FluentValidation / DataAnnotations).
+                    var isBindingError = error.Exception is not null
+                                      || kvp.Key.StartsWith("$.")
+                                      || kvp.Key == "request";
+                    if (!isBindingError)
+                        return error.ErrorMessage;
+                    var fieldName = kvp.Key.StartsWith("$.") ? kvp.Key[2..] : kvp.Key;
+                    return fieldName is "$" or "request" or ""
+                        ? "The request body contains invalid or malformed data."
+                        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
+                }))
+                .Where(msg => !string.IsNullOrWhiteSpace(msg))
+                .ToList();
+
+            return new BadRequestObjectResult(new
+            {
+                message = "Validation failed",
+                errors
+            });
+        };
+    });
 
     builder.Services.AddOpenApi();
 
     // CORS
-    // Read allowed origins from config � different per environment (dev vs production)
+    // Read allowed origins from config — different per environment (dev vs production)
     var allowedOrigins = builder.Configuration
         .GetSection("Cors:AllowedOrigins")
         .Get<string[]>() ?? [];
@@ -132,6 +174,11 @@ try
 
     app.Run();
 
+}
+catch (HostAbortedException)
+{
+    // Intentionally thrown by EF Core tools during design-time host discovery.
+    // Not a real failure — swallow silently so Serilog doesn't log a false fatal error.
 }
 catch (Exception ex)
 {

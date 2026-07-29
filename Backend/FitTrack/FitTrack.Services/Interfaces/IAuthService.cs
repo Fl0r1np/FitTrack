@@ -59,5 +59,34 @@ namespace FitTrack.Services.Interfaces
         /// Completes the asynchronous operation of sending the confirmation email.
         /// </returns>
         Task SendConfirmationEmailAsync(string email, string fullName, string confirmationLink);
+
+        /// <summary>
+        /// Sends a password reset email to the specified email address with the provided full name and reset link.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the recipient's email address to which the password reset email will be sent.
+        /// </param>
+        /// <returns>
+        /// Completes the asynchronous operation of sending the password reset email.
+        /// </returns>
+        Task ForgotPasswordAsync(string email);
+
+        /// <summary>
+        /// Resets the password for the user with the specified email address using the provided reset code and new password.
+        /// </summary>
+        /// <param name="email">
+        /// A string representing the email address of the user whose password is to be reset.
+        /// </param>
+        /// <param name="resetCode">
+        /// A string representing the password reset code/token that was generated for the user.
+        /// </param>
+        /// <param name="newPassword">
+        /// A string representing the new password that the user wants to set for their account.
+        /// </param>
+        /// <returns>
+        /// Completes the asynchronous operation of resetting the user's password. If the reset is successful, the user's password will be updated; otherwise, an exception may be thrown indicating the failure reason.
+        /// </returns>
+        Task ResetPasswordAsync(string email, string resetCode, string newPassword);
+
     }
 }

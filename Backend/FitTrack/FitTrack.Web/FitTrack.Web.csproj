@@ -34,10 +34,12 @@
     <ProjectReference Include="..\FitTrack.Domain\FitTrack.Domain.csproj" />
     <ProjectReference Include="..\FitTrack.DataAccess\FitTrack.DataAccess.csproj" />
     <ProjectReference Include="..\FitTrack.Services\FitTrack.Services.csproj" />
+    <ProjectReference Include="..\FitTrack.Common\FitTrack.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="logs\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 </Project>
