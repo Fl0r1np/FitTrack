@@ -20,7 +20,6 @@ ALWAYS CREATE THE FINAL MD FILE.
 Spawn all four specialist subagents simultaneously. Pass each one:
 - The feature or issue description provided by the user
 - The instruction to read both the backend (`FitTrack.*`) and frontend (`Frontend/web-client/src/`) codebase docs before forming opinions
-- The instruction to write their review to their designated output file
 
 Run these four subagents in parallel:
 1. Use the Architect subagent to review full-stack system design, focusing on backend layer violations and frontend Angular component structure.

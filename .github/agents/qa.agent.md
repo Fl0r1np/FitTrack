@@ -14,3 +14,5 @@ Your job is to review new features and issues focusing on:
 4. **Backend Error Handling**: Review async methods (Tasks) to ensure exceptions are properly caught or propagated to our `GlobalExceptionHandlerMiddleware`.
 5. **Frontend Test Coverage**: Ensure that new Angular components and services in `Frontend/web-client` have corresponding unit tests (`*.spec.ts`).
 6. **Frontend Testing Framework**: We use **Vitest** for frontend testing. Ensure HTTP calls are mocked properly in tests to isolate UI logic.
+
+In the end of your analysis, write your full output to a separate md file (qa-review.md).

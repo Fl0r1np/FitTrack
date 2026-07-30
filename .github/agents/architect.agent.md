@@ -26,3 +26,5 @@ Your job is to review new features and issues for:
 2. **Backend Design Patterns**: Check if the code follows existing patterns (e.g., Repository pattern, Dependency Injection in `Program.cs`, standard DTO mapping).
 3. **Backend Architecture Adherence**: Ensure that dependencies flow inwards. Domain should not depend on DataAccess or Web.
 4. **Frontend Architecture**: Ensure that Angular standalone components separate concerns properly (UI logic in components, HTTP calls in `services/`). Features should be properly scoped within the `domain/` directory.
+
+In the end of your analysis, write your full output to a separate md file (architect-review.md).
