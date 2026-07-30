@@ -1,4 +1,4 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
@@ -15,7 +15,11 @@ using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using Serilog;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 
 
 // Bootstrap logger
@@ -30,7 +34,6 @@ try
 
     var builder = WebApplication.CreateBuilder(args);
 
-    // Replace the default ASP.NET Core logging with Serilog.
     builder.Host.UseSerilog((context, services, configuration) => configuration
         .ReadFrom.Configuration(context.Configuration)
         .ReadFrom.Services(services)
@@ -39,20 +42,28 @@ try
 
     // Register the mappers
     builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
+    builder.Services.AddScoped<IEntityMapper<UserBodyWeight, UserBodyWeightEM>, UserBodyWeightMapper>();
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+    builder.Services.AddScoped<IUserRepository, UserRepository>();
+    builder.Services.AddScoped<IUserWeightRepository, UserWeightRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
+    builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<IUserWeightService, UserWeightService>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateUserRequest>, UpdateUserRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<AddUserWeightRequest>, AddUserWeightRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
     builder.Services.Configure<ClientSettings>(builder.Configuration.GetSection("ClientSettings"));
+    builder.Services.Configure<FileStorageSettings>(builder.Configuration.GetSection("FileStorageSettings"));
 
     // Add DbContext
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -115,7 +126,31 @@ try
         };
     });
 
-    builder.Services.AddOpenApi();
+    builder.Services.AddOpenApi(options =>
+    {
+        options.AddDocumentTransformer((document, context, cancellationToken) =>
+        {
+            document.Components ??= new OpenApiComponents();
+            document.Components.SecuritySchemes.Add("Bearer", new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer", // Must be lower case
+                BearerFormat = "JWT",
+                Description = "JWT Authorization header using the Bearer scheme."
+            });
+            document.SecurityRequirements.Add(new OpenApiSecurityRequirement
+        {
+            {
+                new OpenApiSecurityScheme
+                {
+                    Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+                },
+                Array.Empty<string>()
+            }
+        });
+            return Task.CompletedTask;
+        });
+    });
 
     // CORS
     // Read allowed origins from config — different per environment (dev vs production)
@@ -134,10 +169,58 @@ try
         });
     });
 
+
+    // JWT Authentication Configuration
+    
+    // Bind JwtSettings for DI
+    builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+    
+    // Register our custom JWT Generator
+    builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+
+    // Configure JWT Bearer Authentication
+    var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? new JwtSettings();
+    var key = System.Text.Encoding.UTF8.GetBytes(jwtSettings.Secret);
+
+    builder.Services.AddAuthentication(options =>
+    {
+        // Override the default Identity scheme to use JWT instead of Cookies for our API
+        options.DefaultAuthenticateScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(key),
+            ValidateIssuer = true,
+            ValidIssuer = jwtSettings.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwtSettings.Audience,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.AddFixedWindowLimiter("AuthPolicy", opt =>
+        {
+            opt.PermitLimit = 5;
+            opt.Window = TimeSpan.FromMinutes(1);
+            opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            opt.QueueLimit = 2;
+        });
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    });
+
     var app = builder.Build();
 
     // Global Exception Handler 
     app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+
+    app.UseStaticFiles();
 
     // HTTP Request Logging 
     // Automatically logs every incoming request with method, path, status code
@@ -165,6 +248,10 @@ try
     app.MapIdentityApi<UserEM>();
 
     app.UseHttpsRedirection();
+
+    app.UseRateLimiter();
+
+    app.UseAuthentication();
 
     app.UseAuthorization();
 

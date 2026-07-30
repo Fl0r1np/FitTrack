@@ -1,4 +1,5 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Responses;
 using FitTrack.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -17,20 +18,20 @@ namespace FitTrack.Services.Interfaces
         /// A <see cref="RegisterUserRequest"/> object containing the user's registration details, such as email, password, full name, birthday, gender, weight, and fitness level.
         /// </param>
         /// <returns>
-        /// Returns a <see cref="Task{User}"/> if the registration is successful, containing the newly created user entity. If the registration fails, it returns null.
+        /// Returns a <see cref="Task{LoginResponse}"/> representing the asynchronous operation, with the newly registered user and their JWT token.
         /// </returns>
-        Task<User> RegisterUserAsync(RegisterUserRequest request);
+        Task<LoginResponse> RegisterUserAsync(RegisterUserRequest request);
 
         /// <summary>
         /// Logs in a user based on the provided credentials in the request.
         /// </summary>
         /// <param name="request">
-        /// A <see cref="LoginUserRequest"/> object containing the user's login credentials, such as email and password.
+        /// A <see cref="LoginUserRequest"/> containing the user's email and password.
         /// </param>
         /// <returns>
-        /// Returns a <see cref="Task{User}"/> if the login is successful, containing the authenticated user entity. If the login fails, it returns null.
+        /// Returns a <see cref="Task{LoginResponse}"/> representing the asynchronous operation, with a response containing the JWT and User info if successful; otherwise, returns null.
         /// </returns>
-        Task<User> LoginUserAsync(LoginUserRequest request);
+        Task<LoginResponse> LoginUserAsync(LoginUserRequest request);
 
         /// <summary>
         /// Generates an email confirmation token for the user with the specified email address.

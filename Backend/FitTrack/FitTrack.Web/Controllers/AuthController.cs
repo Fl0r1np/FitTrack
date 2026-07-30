@@ -1,8 +1,10 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.DTOs.Responses;
 using FitTrack.Common.Exceptions;
 using FitTrack.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
 
@@ -10,6 +12,8 @@ namespace FitTrack.Web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [AllowAnonymous]
+    [EnableRateLimiting("AuthPolicy")]
     public class AuthController : ControllerBase
     {
 
@@ -40,21 +44,12 @@ namespace FitTrack.Web.Controllers
                 var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
                 // Build the full confirmation URL pointing to Identity's built-in /confirmEmail endpoint
-                var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.Id}&code={encodedToken}";
+                var confirmationLink = $"{Request.Scheme}://{Request.Host}/confirmEmail?userId={result.User.Id}&code={encodedToken}";
 
-                await _authService.SendConfirmationEmailAsync(request.Email, result.FullName, confirmationLink);
+                await _authService.SendConfirmationEmailAsync(request.Email, request.FullName, confirmationLink);
 
-                return Ok(new UserResponse
-                {
-                    Id = result.Id,
-                    Email = result.Email,
-                    FullName = result.FullName,
-                    BirthDay = result.BirthDay,
-                    Gender = result.Gender.ToString(),
-                    WeightKg = result.WeightKg,
-                    FitnessLevel = result.FitnessLevel
-
-                });
+                // Return 201 Created and location of the new User resource
+                return CreatedAtAction("GetProfile", "Users", new { id = result.User.Id }, result);
             }
             catch (CustomValidationException ex)
             {
@@ -79,17 +74,8 @@ namespace FitTrack.Web.Controllers
                 {
                     return BadRequest(new { message = "Login failed." });
                 }
-                return Ok(new UserResponse
-                {
-                    Id = result.Id,
-                    Email = result.Email,
-                    FullName = result.FullName,
-                    BirthDay = result.BirthDay,
-                    Gender = result.Gender.ToString(),
-                    WeightKg = result.WeightKg,
-                    FitnessLevel = result.FitnessLevel
-                });
-
+                
+                return Ok(result);
             }
             catch (CustomValidationException ex)
             {
@@ -97,7 +83,8 @@ namespace FitTrack.Web.Controllers
             }
             catch (AuthRepositoryException ex)
             {
-                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+                // Standard HTTP for authentication failure is 401 Unauthorized
+                return Unauthorized(new { message = ex.Message, errors = ex.Errors });
             }
           
 

@@ -22,7 +22,7 @@ namespace FitTrack.DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.Exercise", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.ExerciseEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -70,7 +70,37 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("Exercises", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.User", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserBodyWeightEM", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("RecordedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<float>("WeightKg")
+                        .HasColumnType("real");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserBodyWeights", (string)null);
+                });
+
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserEM", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -128,7 +158,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<string>("ProfilePictureUrl")
+                    b.Property<string>("ProfilePictureFilename")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
@@ -158,37 +188,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserBodyWeight", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Notes")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<DateTime>("RecordedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<float>("WeightKg")
-                        .HasColumnType("real");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("UserBodyWeights", (string)null);
-                });
-
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserGoal", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserGoalEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -228,7 +228,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("UserGoals", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserWorkoutPlans", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserWorkoutPlansEM", b =>
                 {
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
@@ -253,7 +253,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("UserWorkoutPlans", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDay", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -279,7 +279,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("WorkoutDays", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayExercises", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayExercisesEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -311,7 +311,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("WorkoutDayExercises", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlan", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlanEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -361,7 +361,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("WorkoutPlans", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSession", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -404,7 +404,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("WorkoutSessions", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionExercises", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionExercisesEM", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -587,9 +587,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.Exercise", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.ExerciseEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", "Author")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "Author")
                         .WithMany("CreatedExercises")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -598,9 +598,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserBodyWeight", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserBodyWeightEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", "User")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
                         .WithMany("BodyWeights")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -609,9 +609,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserGoal", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserGoalEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", "User")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
                         .WithMany("UserGoals")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -620,15 +620,15 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.UserWorkoutPlans", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserWorkoutPlansEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", "User")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
                         .WithMany("WorkoutPlans")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlan", "WorkoutPlan")
+                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlanEM", "WorkoutPlan")
                         .WithMany("UserWorkoutPlans")
                         .HasForeignKey("WorkoutPlanId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -639,9 +639,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("WorkoutPlan");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDay", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlan", "WorkoutPlan")
+                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlanEM", "WorkoutPlan")
                         .WithMany("WorkoutDays")
                         .HasForeignKey("WorkoutPlanId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -650,15 +650,15 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("WorkoutPlan");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayExercises", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayExercisesEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.Exercise", "Exercise")
+                    b.HasOne("FitTrack.DataAccess.Models.ExerciseEM", "Exercise")
                         .WithMany("WorkoutDays")
                         .HasForeignKey("ExerciseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FitTrack.DataAccess.Models.WorkoutDay", "WorkoutDay")
+                    b.HasOne("FitTrack.DataAccess.Models.WorkoutDayEM", "WorkoutDay")
                         .WithMany("WorkoutExercises")
                         .HasForeignKey("WorkoutDayId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -669,9 +669,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("WorkoutDay");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlan", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlanEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", "Author")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "Author")
                         .WithMany("CreatedWorkoutPlans")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -680,14 +680,14 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("Author");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSession", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlan", "RefferenceWorkoutPlan")
+                    b.HasOne("FitTrack.DataAccess.Models.WorkoutPlanEM", "RefferenceWorkoutPlan")
                         .WithMany("WorkoutSessions")
                         .HasForeignKey("RefferenceWorkoutPlanId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("FitTrack.DataAccess.Models.User", "User")
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
                         .WithMany("WorkoutSessions")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -698,15 +698,15 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionExercises", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionExercisesEM", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.Exercise", "Exercise")
+                    b.HasOne("FitTrack.DataAccess.Models.ExerciseEM", "Exercise")
                         .WithMany("WorkoutSessionExercises")
                         .HasForeignKey("ExerciseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FitTrack.DataAccess.Models.WorkoutSession", "WorkoutSession")
+                    b.HasOne("FitTrack.DataAccess.Models.WorkoutSessionEM", "WorkoutSession")
                         .WithMany("WorkoutSessionExercises")
                         .HasForeignKey("WorkoutSessionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -728,7 +728,7 @@ namespace FitTrack.DataAccess.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", null)
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -737,7 +737,7 @@ namespace FitTrack.DataAccess.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", null)
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -752,7 +752,7 @@ namespace FitTrack.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("FitTrack.DataAccess.Models.User", null)
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -761,21 +761,21 @@ namespace FitTrack.DataAccess.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("FitTrack.DataAccess.Models.User", null)
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.Exercise", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.ExerciseEM", b =>
                 {
                     b.Navigation("WorkoutDays");
 
                     b.Navigation("WorkoutSessionExercises");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.User", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserEM", b =>
                 {
                     b.Navigation("BodyWeights");
 
@@ -790,12 +790,12 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("WorkoutSessions");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDay", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutDayEM", b =>
                 {
                     b.Navigation("WorkoutExercises");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlan", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutPlanEM", b =>
                 {
                     b.Navigation("UserWorkoutPlans");
 
@@ -804,7 +804,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("WorkoutSessions");
                 });
 
-            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSession", b =>
+            modelBuilder.Entity("FitTrack.DataAccess.Models.WorkoutSessionEM", b =>
                 {
                     b.Navigation("WorkoutSessionExercises");
                 });

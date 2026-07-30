@@ -1,4 +1,4 @@
-﻿using FitTrack.Business.DTOs.Requests;
+using FitTrack.Business.DTOs.Requests;
 using FitTrack.Domain.Enums;
 using FluentValidation;
 using System;
@@ -30,22 +30,22 @@ namespace FitTrack.Business.Validators
             // Full Name Rules
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Full name is required.")
-                .MaximumLength(100).WithMessage("Full name cannot exceed 100 characters.");
+                .MaximumLength(100).WithMessage("Full Name must not exceed 100 characters.");
 
             // Birthday Rules
             RuleFor(x => x.BirthDay)
                 .NotEmpty().WithMessage("Birthday is required.")
-                .LessThan(DateTime.Now).WithMessage("Birthday must be in the past.");
+                .LessThan(DateTime.Now).WithMessage("Birthday cannot be in the future.");
 
             // Gender Rules
             RuleFor(x => x.Gender)
-                .NotEmpty().WithMessage(" Gender is required.")
-                .IsEnumName(typeof(Gender), false).WithMessage("Gender must be one of the following values: Male, Female, Other.");
+                .IsInEnum().WithMessage("Gender must be one of the following values: Male, Female, Other.");
 
             // Weight Rules
             RuleFor(x => x.WeightKg)
                 .NotEmpty().WithMessage("Weight is required.")
-                .GreaterThan(0).WithMessage("Weight must be greater than 0 kg.");
+                .GreaterThan(0).WithMessage("Weight must be greater than 0 kg.")
+                .LessThan(500).WithMessage("Weight must be a valid value.");
 
 
             // Fitness Level Rules
