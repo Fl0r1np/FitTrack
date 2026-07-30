@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
@@ -18,6 +18,7 @@ export class Settings implements OnInit, OnDestroy {
   // ... (keep the rest identical until the save() method)
   private authService = inject(AuthService);
   private datePipe = inject(DatePipe);
+  private cdr = inject(ChangeDetectorRef);
 
   // The form state
   user: any = {
@@ -111,6 +112,7 @@ export class Settings implements OnInit, OnDestroy {
         this.user.birthDay = this.datePipe.transform(this.user.birthDay, 'yyyy-MM-dd') || '';
       }
     }
+    this.cdr.detectChanges();
   }
 
   save() {
@@ -143,10 +145,13 @@ export class Settings implements OnInit, OnDestroy {
         this.selectedProfilePicture = null;
         this.cleanupLocalUrl();
         console.log('Changes saved successfully');
+        this.cdr.detectChanges();
+        
       },
       error: (err) => {
         this.isSaving = false;
         console.error('Failed to save profile', err);
+        this.cdr.detectChanges();
       }
     });
   }
@@ -165,6 +170,7 @@ export class Settings implements OnInit, OnDestroy {
     if (this.localProfilePictureUrl) {
       URL.revokeObjectURL(this.localProfilePictureUrl);
       this.localProfilePictureUrl = null;
+      this.cdr.detectChanges();
     }
   }
 
