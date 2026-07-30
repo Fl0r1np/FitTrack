@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
@@ -17,14 +18,17 @@ namespace FitTrack.Web.Controllers
     {
         private readonly IUserService _userService;
         private readonly IUserWeightService _userWeightService;
+        private readonly IAuthService _authService;
 
         public UsersController(
             IUserService userService, 
-            IUserWeightService userWeightService
+            IUserWeightService userWeightService,
+            IAuthService authService
             )
         {
             _userService = userService;
             _userWeightService = userWeightService;
+            _authService = authService;
         }
 
         [HttpGet("{id}")]
@@ -138,6 +142,55 @@ namespace FitTrack.Web.Controllers
             }
 
             return loggedInUserId.Equals(requestedId.ToString(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Helper to get the authenticated user's ID from JWT claims
+        private string? GetCurrentUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        [HttpPost("me/change-password")]
+        [EnableRateLimiting("AuthPolicy")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(new { message = "User identity could not be determined." });
+            }
+
+            try
+            {
+                await _authService.ChangePasswordAsync(userId, request.CurrentPassword, request.NewPassword);
+                return Ok(new { message = "Password changed successfully." });
+            }
+            catch (CustomValidationException ex)
+            {
+                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
+            catch (AuthRepositoryException ex)
+            {
+                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
+        }
+
+        [HttpPost("me/resend-confirmation")]
+        [EnableRateLimiting("AuthPolicy")]
+        public async Task<IActionResult> ResendConfirmationEmail()
+        {
+            var userId = GetCurrentUserId();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(new { message = "User identity could not be determined." });
+            }
+
+            try
+            {
+                await _authService.ResendConfirmationEmailAsync(userId);
+                return Ok(new { message = "Confirmation email sent successfully." });
+            }
+            catch (AuthRepositoryException ex)
+            {
+                return BadRequest(new { message = ex.Message, errors = ex.Errors });
+            }
         }
     }
 }

@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./domain/auth/forgot-password/forgot-password').then(c => c.ForgotPassword)
   },
   {
+    path: 'confirmEmail',
+    loadComponent: () => import('./domain/auth/confirm-email/confirm-email').then(c => c.ConfirmEmail)
+  },
+  {
     path: 'reset-password',
     loadComponent: () => import('./domain/auth/reset-password/reset-password').then(c => c.ResetPassword)
   },

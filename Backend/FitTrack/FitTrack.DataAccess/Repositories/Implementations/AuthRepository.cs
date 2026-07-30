@@ -1,4 +1,4 @@
-﻿using FitTrack.Common.Exceptions;
+using FitTrack.Common.Exceptions;
 using FitTrack.DataAccess.Mappers;
 using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Interfaces;
@@ -159,6 +159,87 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                 throw new AuthRepositoryException("Password reset failed.", errors);
             }
 
+        }
+
+        public async Task ChangePasswordAsync(string userId, string currentPassword, string newPassword)
+        {
+            try
+            {
+                var userEM = await _userManager.FindByIdAsync(userId);
+                if (userEM == null)
+                {
+                    _logger.LogWarning("Change password failed. User with id {UserId} not found.", userId);
+                    throw new AuthRepositoryException("User not found.");
+                }
+
+                var passwordValid = await _userManager.CheckPasswordAsync(userEM, currentPassword);
+                if (!passwordValid)
+                {
+                    _logger.LogWarning("Change password failed for user {UserId}. Current password is incorrect.", userId);
+                    throw new AuthRepositoryException("Incorrect current password.", new List<string> { "The current password you entered is incorrect." });
+                }
+
+                var result = await _userManager.ChangePasswordAsync(userEM, currentPassword, newPassword);
+                if (!result.Succeeded)
+                {
+                    var errors = result.Errors.Select(err => err.Description).ToList();
+                    _logger.LogWarning("Change password failed for user {UserId}. Errors: {Errors}", userId, errors);
+                    throw new AuthRepositoryException("Password change failed.", errors);
+                }
+
+                _logger.LogInformation("Password changed successfully for user {UserId}.", userId);
+            }
+            catch (Exception ex) when (ex is not AuthRepositoryException)
+            {
+                throw new AuthRepositoryException("An unexpected database error occurred during password change.", ex);
+            }
+        }
+
+        public async Task ResendConfirmationEmailAsync(string userId)
+        {
+            try
+            {
+                var userEM = await _userManager.FindByIdAsync(userId);
+                if (userEM == null)
+                {
+                    _logger.LogWarning("Resend confirmation email failed. User with id {UserId} not found.", userId);
+                    throw new AuthRepositoryException("User not found.");
+                }
+
+                if (await _userManager.IsEmailConfirmedAsync(userEM))
+                {
+                    _logger.LogWarning("Resend confirmation email skipped for user {UserId}. Email is already confirmed.", userId);
+                    throw new AuthRepositoryException("Email is already confirmed.");
+                }
+
+                _logger.LogInformation("Resend confirmation email validation passed for user {UserId}.", userId);
+                // Actual token generation + email sending is handled by the service layer
+            }
+            catch (Exception ex) when (ex is not AuthRepositoryException)
+            {
+                throw new AuthRepositoryException("An unexpected database error occurred during confirmation email resend.", ex);
+            }
+        }
+
+        public async Task<bool> IsEmailConfirmedAsync(string userId)
+        {
+            var userEM = await _userManager.FindByIdAsync(userId);
+            if (userEM == null)
+            {
+                throw new AuthRepositoryException("User not found.");
+            }
+            return await _userManager.IsEmailConfirmedAsync(userEM);
+        }
+
+        public async Task<string> GetUserEmailByIdAsync(string userId)
+        {
+            var userEM = await _userManager.FindByIdAsync(userId);
+            if (userEM == null)
+            {
+                _logger.LogWarning("GetUserEmailByIdAsync failed. User with id {UserId} not found.", userId);
+                throw new AuthRepositoryException("User not found.");
+            }
+            return userEM.Email ?? string.Empty;
         }
     }
 }

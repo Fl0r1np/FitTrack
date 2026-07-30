@@ -35,6 +35,7 @@ export interface UserInfo {
   weightKg: number;
   fitnessLevel: FitnessLevel;
   profilePictureUrl?: string;
+  emailConfirmed: boolean;
 }
 
 export interface ApiError {

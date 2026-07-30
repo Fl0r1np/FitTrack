@@ -60,6 +60,7 @@ try
     builder.Services.AddScoped<AbstractValidator<LoginUserRequest>, LoginUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<UpdateUserRequest>, UpdateUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<AddUserWeightRequest>, AddUserWeightRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<ChangePasswordRequest>, ChangePasswordRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
@@ -271,3 +272,5 @@ finally
 {
     Log.CloseAndFlush();
 }
+public partial class Program { }
+

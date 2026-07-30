@@ -19,16 +19,19 @@ namespace FitTrack.Services.Implementations
     {
         private readonly ILogger<UserService> _logger;
         private readonly IUserRepository _userRepository;
+        private readonly IAuthRepository _authRepository;
         private readonly FileStorageSettings _fileStorageSettings;
 
         public UserService(
             ILogger<UserService> logger,
             IUserRepository userRepository,
+            IAuthRepository authRepository,
             IOptions<FileStorageSettings> fileStorageSettings
             )
         {
             _logger = logger;
             _userRepository = userRepository;
+            _authRepository = authRepository;
             _fileStorageSettings = fileStorageSettings.Value;
         }
 
@@ -47,7 +50,8 @@ namespace FitTrack.Services.Implementations
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
                 FitnessLevel = user.FitnessLevel,
-                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}"
+                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}",
+                EmailConfirmed = await _authRepository.IsEmailConfirmedAsync(userId.ToString())
             };
 
             _logger.LogInformation("User's profile information fetched successfully for the user with id = {UserId}", userId);
