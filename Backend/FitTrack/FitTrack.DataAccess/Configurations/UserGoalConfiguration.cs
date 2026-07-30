@@ -17,8 +17,6 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("UserGoals");
 
-            // Primary key
-
             // Column configurations
 
             builder.Property(ug => ug.UserId)
@@ -38,7 +36,7 @@ namespace FitTrack.DataAccess.Configurations
             builder.Property(ug => ug.TargetDate)
                 .IsRequired();
 
-            builder.Property(ug => ug.AchivedAt)
+            builder.Property(ug => ug.AchievedAt)
                 .IsRequired(false);
 
             builder.Property(ug => ug.Notes)

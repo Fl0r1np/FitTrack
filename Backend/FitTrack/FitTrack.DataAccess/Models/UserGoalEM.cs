@@ -9,24 +9,14 @@ namespace FitTrack.DataAccess.Models
 {
     public class UserGoalEM
     {
-
         public int Id { get; set; }
-
         public Guid UserId { get; set; }
-
         public UserGoalType GoalType { get; set; }
-
         public float TargetWeightKg { get; set; }
-
         public DateTime SetAt { get; set; }
-
         public DateTime TargetDate { get; set; }
-        
-        public DateTime? AchivedAt { get; set; }
-
-        public string Notes { get; set; }
-
-
+        public DateTime? AchievedAt { get; set; }
+        public string? Notes { get; set; }
 
         // Navigation property to the User entity
         public UserEM User { get; set; } // Many-to-one

@@ -197,7 +197,7 @@ namespace FitTrack.DataAccess.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("AchivedAt")
+                    b.Property<DateTime?>("AchievedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("GoalType")
