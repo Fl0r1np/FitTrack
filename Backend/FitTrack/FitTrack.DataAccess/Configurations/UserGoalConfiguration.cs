@@ -1,4 +1,4 @@
-﻿using FitTrack.DataAccess.Models;
+using FitTrack.DataAccess.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.DataAccess.Configurations
 {
@@ -42,6 +43,11 @@ namespace FitTrack.DataAccess.Configurations
             builder.Property(ug => ug.Notes)
                 .IsRequired(false)
                 .HasMaxLength(500);
+
+            builder.Property(ug => ug.Status)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasDefaultValue(UserGoalStatus.Active);
 
             // Relationships
 

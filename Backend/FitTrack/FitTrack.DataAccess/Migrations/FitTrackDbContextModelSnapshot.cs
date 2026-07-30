@@ -213,6 +213,12 @@ namespace FitTrack.DataAccess.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GETDATE()");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("Active");
+
                     b.Property<DateTime>("TargetDate")
                         .HasColumnType("datetime2");
 
