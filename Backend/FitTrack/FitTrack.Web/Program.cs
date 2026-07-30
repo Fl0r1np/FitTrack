@@ -2,6 +2,7 @@ using FitTrack.Business.DTOs.Requests;
 using FitTrack.Business.Validators;
 using FitTrack.Common.Settings;
 using FitTrack.DataAccess;
+using FitTrack.DataAccess.Identity;
 using FitTrack.DataAccess.Mappers;
 using FitTrack.DataAccess.Models;
 using FitTrack.DataAccess.Repositories.Implementations;
@@ -77,18 +78,11 @@ try
     // Add Identity API Endpoints
 
     builder.Services.AddAuthorization();
-    builder.Services.AddIdentityApiEndpoints<UserEM>().AddEntityFrameworkStores<FitTrackDbContext>();
+    builder.Services.AddIdentityApiEndpoints<UserEM>()
+        .AddEntityFrameworkStores<FitTrackDbContext>()
+        .AddErrorDescriber<CustomIdentityErrorDescriber>();
 
-    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
-    // Identity will automatically call it during registration, forgot password, etc.
-    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
-    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
-
-    builder.Services.AddControllers()
-        .AddJsonOptions(options =>
-        {
-            options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
-        });
+builder.Services.AddControllers();
 
 
     // Model Binding Error Handling 
@@ -109,9 +103,12 @@ try
                     var isBindingError = error.Exception is not null
                                       || kvp.Key.StartsWith("$.")
                                       || kvp.Key == "request";
-                    return isBindingError
-                        ? BuildFieldErrorMessage(kvp.Key)
-                        : error.ErrorMessage;
+                    if (!isBindingError)
+                        return error.ErrorMessage;
+                    var fieldName = kvp.Key.StartsWith("$.") ? kvp.Key[2..] : kvp.Key;
+                    return fieldName is "$" or "request" or ""
+                        ? "The request body contains invalid or malformed data."
+                        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
                 }))
                 .Where(msg => !string.IsNullOrWhiteSpace(msg))
                 .ToList();
@@ -272,17 +269,4 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
-}
-
-static string BuildFieldErrorMessage(string modelStateKey)
-{
-    var genericKeys = new[] { "$", "request", "" };
-
-    var fieldName = modelStateKey.StartsWith("$.")
-        ? modelStateKey[2..] 
-        : modelStateKey;
-
-    return genericKeys.Contains(fieldName)
-        ? "The request body contains invalid or malformed data."
-        : $"The value provided for '{fieldName}' is invalid or has an incorrect format.";
 }

@@ -70,7 +70,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             if (!result.Succeeded)
             {
                 var errors = result.Errors
-                       .Select(IdentityErrorMapper.ToUserFriendlyMessage)
+                       .Select(err => err.Description)
                        .ToList();
 
                 _logger.LogError("Failed to update user with ID {UserId}. Errors: {Errors}", 
