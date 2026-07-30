@@ -40,11 +40,7 @@
 
   <ItemGroup>
     <Folder Include="logs\" />
-    <Folder Include="wwwroot\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="logs\" />
+    <Folder Include="wwwroot\uploads\profile-pictures\" />
   </ItemGroup>
 
     <ItemGroup>

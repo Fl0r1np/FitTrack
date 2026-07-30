@@ -123,8 +123,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
-                    b.Property<int>("FitnessLevel")
-                        .HasColumnType("int");
+                    b.Property<string>("FitnessLevel")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
                         .IsRequired()

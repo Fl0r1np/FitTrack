@@ -53,6 +53,7 @@ try
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IUserService, UserService>();
     builder.Services.AddScoped<IUserWeightService, UserWeightService>();
+    builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
@@ -82,12 +83,7 @@ try
         .AddEntityFrameworkStores<FitTrackDbContext>()
         .AddErrorDescriber<CustomIdentityErrorDescriber>();
 
-    // Register SmtpEmailSender as the implementation of IEmailSender<UserEM>
-    // Identity will automatically call it during registration, forgot password, etc.
-    builder.Services.AddTransient<IEmailSender<UserEM>, SmtpEmailSender>();
-    builder.Services.AddTransient<IEmailService, SmtpEmailSender>();
-
-    builder.Services.AddControllers();
+builder.Services.AddControllers();
 
 
     // Model Binding Error Handling 

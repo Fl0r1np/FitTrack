@@ -429,4 +429,8 @@ FodyWeavers.xsd
 *.msp
 
 http-client.env.json.user
-.github/
+
+council/
+Backend/FitTrack/.github/
+
+Backend/FitTrack/FitTrack.Web/wwwroot/uploads/profile-pictures/

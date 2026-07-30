@@ -3,6 +3,19 @@ export interface LoginRequest {
   password?: string;
 }
 
+export interface AuthResponse {
+  token: string;
+  user: UserInfo;
+}
+
+export enum FitnessLevel {
+  Beginner = 1,
+  Novice = 2,
+  Intermediate = 3,
+  Advanced = 4,
+  Expert = 5
+}
+
 export interface RegisterRequest {
   email: string;
   password?: string;
@@ -10,7 +23,7 @@ export interface RegisterRequest {
   birthDay: string;
   gender: string;
   weightKg: number;
-  fitnessLevel: number;
+  fitnessLevel: FitnessLevel;
 }
 
 export interface UserInfo {
@@ -20,7 +33,8 @@ export interface UserInfo {
   birthDay: string;
   gender: string;
   weightKg: number;
-  fitnessLevel: number;
+  fitnessLevel: FitnessLevel;
+  profilePictureUrl?: string;
 }
 
 export interface ApiError {

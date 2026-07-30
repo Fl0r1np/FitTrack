@@ -77,7 +77,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                     user.Id, 
                     errors);
 
-                throw new Exception($"Failed to update user: {errors}");
+                throw new UserRepositoryException($"Failed to update user: {errors}");
             }
 
             return _userMapper.ToDomain(userModel);

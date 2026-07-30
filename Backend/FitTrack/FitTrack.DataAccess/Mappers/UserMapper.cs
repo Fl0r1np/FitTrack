@@ -34,8 +34,6 @@ namespace FitTrack.DataAccess.Mappers
 
             if (domainEntity == null) return null;
 
-
-
             var entity = new UserEM
             {
                 UserName = domainEntity.Email,

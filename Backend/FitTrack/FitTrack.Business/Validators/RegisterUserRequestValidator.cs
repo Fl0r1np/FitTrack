@@ -50,8 +50,7 @@ namespace FitTrack.Business.Validators
 
             // Fitness Level Rules
             RuleFor(x => x.FitnessLevel)
-                .NotEmpty().WithMessage("Fitness level is required.")
-                .InclusiveBetween(1, 5).WithMessage("Fitness level must be between 1 and 5.");
+                .IsInEnum().WithMessage("Invalid fitness level.");
 
         }
     }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.Business.DTOs.Responses
 {
@@ -14,8 +15,7 @@ namespace FitTrack.Business.DTOs.Responses
         public DateTime BirthDay { get; set; }
         public string Gender { get; set; } = string.Empty;
         public float WeightKg { get; set; }
-        public int FitnessLevel { get; set; }
-
+        public FitnessLevel FitnessLevel { get; set; }
         public string ProfilePictureUrl { get; set; } = string.Empty;
     }
 }

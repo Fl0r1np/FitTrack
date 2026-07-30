@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.Business.DTOs.Requests
 {
@@ -20,7 +22,7 @@ namespace FitTrack.Business.DTOs.Requests
 
         public float WeightKg { get; set; }
 
-        public int FitnessLevel { get; set; }
+        public FitnessLevel FitnessLevel { get; set; }
 
     }
 }
