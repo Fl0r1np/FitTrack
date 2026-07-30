@@ -429,3 +429,5 @@ FodyWeavers.xsd
 *.msp
 
 http-client.env.json.user
+
+council/
