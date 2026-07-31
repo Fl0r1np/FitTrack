@@ -25,6 +25,12 @@
       border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 16px;
     }
+    .weight-page-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding-bottom: 80px;
+    }
     .mock-weight-page {
       padding: 3rem 1.5rem;
       text-align: center;
