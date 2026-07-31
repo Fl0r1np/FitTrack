@@ -39,7 +39,7 @@ namespace FitTrack.Web.Controllers
 
         [HttpPost]
         public async Task<IActionResult> CreateGoal(Guid userId, [FromBody] CreateUserGoalRequest request)
-        {
+            {
             if (!IsUserAuthorizedForAction(userId)) return Forbid();
 
             var valResult = _createValidator.Validate(request);

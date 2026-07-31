@@ -103,7 +103,6 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--green), var(--green));
       color: white;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
       min-width: 100px;
       display: flex;
       justify-content: center;
@@ -111,12 +110,10 @@
     }
     .btn-primary:hover:not([disabled]) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
     }
     .btn-primary[disabled] {
       opacity: 0.6;
       cursor: not-allowed;
-      box-shadow: none;
     }
     .spinner {
       width: 20px;

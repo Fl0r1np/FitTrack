@@ -31,7 +31,7 @@ export class UserGoalService {
 
   private get baseUrl(): string {
     const userId = this.authService.getUserId();
-    return `${this.configService.apiUrl}/api/users/${userId}/goals`;
+    return `${this.configService.apiUrl}/users/${userId}/goals`;
   }
 
   public loadActiveGoal(): Observable<UserGoal | null> {
@@ -63,7 +63,7 @@ export class UserGoalService {
   public loadCompletedGoals(skip = 0, take = 10): Observable<UserGoal[]> {
     return this.http.get<UserGoal[]>(this.baseUrl, {
       params: new HttpParams()
-        .set('status', 'completed')
+        .set('status', 'achieved')
         .set('skip', skip.toString())
         .set('take', take.toString())
     }).pipe(

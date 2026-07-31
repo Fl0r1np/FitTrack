@@ -30,14 +30,14 @@
               Mark as Achieved 🚀
             </button>
           </div>
-
-          <app-achieve-goal-modal 
-            *ngIf="showAchieveModal" 
-            [goalId]="activeGoal.id" 
-            (close)="showAchieveModal = false">
-          </app-achieve-goal-modal>
         </div>
         
+        <app-achieve-goal-modal 
+          *ngIf="showAchieveModal && (userGoalService.activeGoal$ | async) as activeGoal" 
+          [goalId]="activeGoal.id" 
+          (close)="showAchieveModal = false">
+        </app-achieve-goal-modal>
+
         <ng-template #noActiveGoal>
           <div class="empty-state glassmorphism">
             <div class="empty-icon">🎯</div>
