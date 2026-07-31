@@ -105,6 +105,7 @@ namespace FitTrack.Web.Controllers
         }
 
         [HttpPost("{id}/weights")]
+        [EnableRateLimiting("AuthPolicy")]
         public async Task<IActionResult> RecordWeight(Guid id, [FromBody] AddUserWeightRequest request)
         {
             if (!IsUserAuthorizedForAction(id))
@@ -125,10 +126,30 @@ namespace FitTrack.Web.Controllers
             {
                 return NotFound(new { message = ex.Message });
             }
-            catch (Exception ex)
+        }
+
+        [HttpGet("{id}/weights")]
+        public async Task<IActionResult> GetWeightHistory(Guid id)
+        {
+            if (!IsUserAuthorizedForAction(id))
             {
-                return StatusCode(500, new { message = "An unexpected error occurred." });
+                return Forbid();
             }
+
+            var response = await _userWeightService.GetWeightHistoryAsync(id);
+            return Ok(response);
+        }
+
+        [HttpGet("{id}/weights/stats")]
+        public async Task<IActionResult> GetWeightStats(Guid id)
+        {
+            if (!IsUserAuthorizedForAction(id))
+            {
+                return Forbid();
+            }
+
+            var response = await _userWeightService.GetWeightStatsAsync(id);
+            return Ok(response);
         }
 
         // Helper method to ensure the logged-in user is only accessing their own data

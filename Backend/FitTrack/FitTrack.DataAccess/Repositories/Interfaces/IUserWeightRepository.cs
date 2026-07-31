@@ -26,5 +26,12 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// <param name="userId"></param>
         /// <returns></returns>
         Task<UserBodyWeight> GetLastWeightRecordAsync(Guid userId);
+
+        /// <summary>
+        /// Retrieves the history of weight records for a user.
+        /// </summary>
+        /// <param name="userId">The user ID.</param>
+        /// <returns>A list of UserBodyWeight records.</returns>
+        Task<IEnumerable<UserBodyWeight>> GetWeightHistoryAsync(Guid userId);
     }
 }

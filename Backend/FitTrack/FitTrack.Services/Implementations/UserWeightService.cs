@@ -46,11 +46,13 @@ namespace FitTrack.Services.Implementations
                 throw new CustomValidationException("Validation failed", errors);
             }
 
+            var recordedAt = DateTime.UtcNow;
+
             // Validate RecordedAt logic against database
             var lastRecord = await _userWeightRepository.GetLastWeightRecordAsync(userId);
-            if (lastRecord != null && request.RecordedAt <= lastRecord.RecordedAt)
+            if (lastRecord != null && recordedAt <= lastRecord.RecordedAt)
             {
-                _logger.LogWarning("RecordedAt validation failed. Request date {ReqDate} is not strictly greater than last record date {LastDate}", request.RecordedAt, lastRecord.RecordedAt);
+                _logger.LogWarning("RecordedAt validation failed. Request date {ReqDate} is not strictly greater than last record date {LastDate}", recordedAt, lastRecord.RecordedAt);
                 throw new CustomValidationException("Validation failed", new List<string> 
                 { 
                     $"The recorded date must be strictly after the most recent recorded date ({lastRecord.RecordedAt:O})." 
@@ -62,7 +64,7 @@ namespace FitTrack.Services.Implementations
             {
                 UserId = userId,
                 WeightKg = request.WeightKg,
-                RecordedAt = request.RecordedAt,
+                RecordedAt = recordedAt,
                 Notes = string.IsNullOrWhiteSpace(request.Notes) ? "None" : request.Notes
             };
 
@@ -75,7 +77,50 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Successfully recorded weight for user {UserId}", userId);
 
             return result;
+        }
 
+        public async Task<IEnumerable<BodyWeightResponse>> GetWeightHistoryAsync(Guid userId)
+        {
+            _logger.LogInformation("Attempting to retrieve weight history for user {UserId}", userId);
+
+            var history = await _userWeightRepository.GetWeightHistoryAsync(userId);
+            var result = history.Select(h => new BodyWeightResponse
+            {
+                WeightKg = h.WeightKg,
+                RecordedAt = h.RecordedAt,
+                Notes = h.Notes
+            });
+
+            _logger.LogInformation("Successfully retrieved weight history for user {UserId}", userId);
+
+            return result;
+        }
+
+        public async Task<BodyWeightStatsResponse> GetWeightStatsAsync(Guid userId)
+        {
+            _logger.LogInformation("Attempting to retrieve weight stats for user {UserId}", userId);
+
+            var history = await _userWeightRepository.GetWeightHistoryAsync(userId);
+            var historyList = history.ToList();
+
+            if (!historyList.Any())
+            {
+                _logger.LogInformation("No weight records found for user {UserId}", userId);
+                return new BodyWeightStatsResponse
+                {
+                    LowestWeightKg = null,
+                    HighestWeightKg = null
+                };
+            }
+
+            var result = new BodyWeightStatsResponse
+            {
+                LowestWeightKg = historyList.Min(w => w.WeightKg),
+                HighestWeightKg = historyList.Max(w => w.WeightKg)
+            };
+
+            _logger.LogInformation("Successfully retrieved weight stats for user {UserId}", userId);
+            return result;
         }
     }
 }

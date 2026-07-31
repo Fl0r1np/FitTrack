@@ -16,10 +16,6 @@ namespace FitTrack.Business.Validators
                 .GreaterThan(0).WithMessage("Weight must be greater than 0.")
                 .LessThan(500).WithMessage("Weight must be a valid value.");
 
-            RuleFor(x => x.RecordedAt)
-                .NotEmpty().WithMessage("Recorded date is required.")
-                .LessThanOrEqualTo(DateTime.UtcNow).WithMessage("Recorded date cannot be in the future.");
-
             RuleFor(x => x.Notes)
                 .MaximumLength(500).WithMessage("Notes must not exceed 500 characters.");
         }
