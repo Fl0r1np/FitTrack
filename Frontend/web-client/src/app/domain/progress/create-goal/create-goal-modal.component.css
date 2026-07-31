@@ -1,0 +1,138 @@
+.modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--input-bg);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .glassmorphism {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .modal-card {
+      width: 90%;
+      max-width: 450px;
+      border-radius: 20px;
+      padding: 2rem;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    .slide-up {
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .gradient-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 0 1.5rem 0;
+      background: linear-gradient(135deg, var(--green), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .premium-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    .premium-input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .select-wrapper {
+      position: relative;
+    }
+    .error-message {
+      color: #ef4444;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+    .global-error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .button-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    button {
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-cancel {
+      background: transparent;
+      color: #94a3b8;
+    }
+    .btn-cancel:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green));
+      color: white;
+      min-width: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn-primary:hover:not([disabled]) {
+      transform: translateY(-2px);
+    }
+    .btn-primary[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }

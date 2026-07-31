@@ -43,16 +43,19 @@ try
     // Register the mappers
     builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
     builder.Services.AddScoped<IEntityMapper<UserBodyWeight, UserBodyWeightEM>, UserBodyWeightMapper>();
+    builder.Services.AddScoped<IEntityMapper<UserGoal, UserGoalEM>, UserGoalMapper>();
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
     builder.Services.AddScoped<IUserRepository, UserRepository>();
     builder.Services.AddScoped<IUserWeightRepository, UserWeightRepository>();
+    builder.Services.AddScoped<IUserGoalRepository, UserGoalRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IUserService, UserService>();
     builder.Services.AddScoped<IUserWeightService, UserWeightService>();
+    builder.Services.AddScoped<IUserGoalService, UserGoalService>();
     builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
 
     // Register the validators
@@ -61,6 +64,8 @@ try
     builder.Services.AddScoped<AbstractValidator<UpdateUserRequest>, UpdateUserRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<AddUserWeightRequest>, AddUserWeightRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<ChangePasswordRequest>, ChangePasswordRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<CreateUserGoalRequest>, CreateUserGoalRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateUserGoalStatusRequest>, UpdateUserGoalStatusRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
@@ -272,5 +277,3 @@ finally
 {
     Log.CloseAndFlush();
 }
-public partial class Program { }
-

@@ -28,6 +28,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
         path: 'dashboard',
         loadComponent: () => import('./domain/dashboard/dashboard').then(c => c.Dashboard)
       },
@@ -41,7 +46,7 @@ export const routes: Routes = [
       },
       {
         path: 'progress',
-        loadComponent: () => import('./domain/progress/progress').then(c => c.Progress)
+        loadComponent: () => import('./domain/progress/progress.component').then(c => c.Progress)
       }
     ]
   },

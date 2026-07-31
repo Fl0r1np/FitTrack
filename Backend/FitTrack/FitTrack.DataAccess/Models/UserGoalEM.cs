@@ -1,4 +1,4 @@
-﻿using FitTrack.Domain.Enums;
+using FitTrack.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +17,7 @@ namespace FitTrack.DataAccess.Models
         public DateTime TargetDate { get; set; }
         public DateTime? AchievedAt { get; set; }
         public string? Notes { get; set; }
+        public UserGoalStatus Status { get; set; }
 
         // Navigation property to the User entity
         public UserEM User { get; set; } // Many-to-one
