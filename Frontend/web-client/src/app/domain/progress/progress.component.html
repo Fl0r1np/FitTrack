@@ -1,0 +1,56 @@
+<div class="progress-page">
+      <header class="page-header desktop-only">
+        <h1 class="page-title">Progress & Goals</h1>
+        <nav class="desktop-tabs">
+          <button class="tab-btn" [class.active]="activeTab === 'goals'" (click)="activeTab = 'goals'">🎯 Goals</button>
+          <button class="tab-btn" [class.active]="activeTab === 'weight'" (click)="activeTab = 'weight'">⚖️ Weight</button>
+          
+          <button class="add-btn-desktop" 
+            *ngIf="activeTab === 'goals'"
+            [disabled]="hasActiveGoal$ | async"
+            [class.disabled]="hasActiveGoal$ | async"
+            (click)="showAddGoalModal = true">
+            + Add Goal
+          </button>
+          <!-- Weights button will be implemented later -->
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <ng-container *ngIf="activeTab === 'goals'">
+          <app-user-goals-panel></app-user-goals-panel>
+        </ng-container>
+        <ng-container *ngIf="activeTab === 'weight'">
+          <div class="mock-weight-page glassmorphism">
+            <h2>Weight Tracking (Coming Soon)</h2>
+            <p>This feature will be implemented in the next phase.</p>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="mobile-bottom-nav">
+        <div class="nav-item" [class.active]="activeTab === 'goals'" (click)="activeTab = 'goals'">
+          <div class="nav-icon">🎯</div>
+          <span class="nav-label">Goals</span>
+        </div>
+        
+        <div class="nav-fab-container">
+          <button class="fab-btn" 
+            [class.disabled]="(activeTab === 'goals' && (hasActiveGoal$ | async))"
+            (click)="onAddFabClicked()">
+            +
+          </button>
+        </div>
+
+        <div class="nav-item" [class.active]="activeTab === 'weight'" (click)="activeTab = 'weight'">
+          <div class="nav-icon">⚖️</div>
+          <span class="nav-label">Weight</span>
+        </div>
+      </nav>
+
+      <app-create-goal-modal 
+        *ngIf="showAddGoalModal" 
+        (close)="showAddGoalModal = false">
+      </app-create-goal-modal>
+    </div>

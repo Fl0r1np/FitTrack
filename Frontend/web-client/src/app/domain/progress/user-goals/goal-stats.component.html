@@ -1,0 +1,40 @@
+<div class="stats-container" *ngIf="stats">
+      <div class="stat-card glassmorphism">
+        <div class="stat-icon progress-icon">📈</div>
+        <div class="stat-content">
+          <span class="stat-label">Total Goals</span>
+          <span class="stat-value">{{ stats.totalGoals }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card glassmorphism">
+        <div class="stat-icon success-icon">🏆</div>
+        <div class="stat-content">
+          <span class="stat-label">On-Time Completion</span>
+          <span class="stat-value">{{ stats.onTimeCompletionRate | number:'1.0-1' }}%</span>
+        </div>
+      </div>
+
+      <div class="stat-card glassmorphism">
+        <div class="stat-icon active-icon">⏳</div>
+        <div class="stat-content">
+          <span class="stat-label">In Progress</span>
+          <span class="stat-value">{{ stats.inProgress }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card glassmorphism full-width" *ngIf="stats.totalGoals > 0">
+        <div class="stat-content">
+          <span class="stat-label">Goal Types Breakdown</span>
+          <div class="breakdown-container">
+            <div *ngFor="let item of stats.goalTypeBreakdown | keyvalue" class="breakdown-item">
+              <span class="type-name">{{ item.key }}</span>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" [style.width.%]="(item.value / stats.totalGoals) * 100"></div>
+              </div>
+              <span class="type-count">{{ item.value }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

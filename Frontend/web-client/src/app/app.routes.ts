@@ -41,7 +41,7 @@ export const routes: Routes = [
       },
       {
         path: 'progress',
-        loadComponent: () => import('./domain/progress/progress').then(c => c.Progress)
+        loadComponent: () => import('./domain/progress/progress.component').then(c => c.Progress)
       }
     ]
   },

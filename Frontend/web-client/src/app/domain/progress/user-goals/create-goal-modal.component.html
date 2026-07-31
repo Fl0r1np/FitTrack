@@ -1,0 +1,45 @@
+<div class="modal-backdrop">
+      <div class="modal-card glassmorphism slide-up">
+        <div class="modal-header">
+          <h2 class="gradient-text">Add Goal</h2>
+        </div>
+        
+        <form [formGroup]="goalForm" (ngSubmit)="onSubmit()" class="form-container">
+          <div class="form-group">
+            <label for="goalType">Goal Type</label>
+            <div class="select-wrapper">
+              <select id="goalType" formControlName="goalType" class="premium-input">
+                <option *ngFor="let type of goalTypes" [value]="type">{{ type.replace('([A-Z])', ' $1').trim() }}</option>
+              </select>
+            </div>
+            <div class="error-message" *ngIf="goalForm.get('goalType')?.touched && goalForm.get('goalType')?.invalid">
+              Goal Type is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="targetDate">Target Date</label>
+            <input type="date" id="targetDate" formControlName="targetDate" class="premium-input" />
+            <div class="error-message" *ngIf="goalForm.get('targetDate')?.touched && goalForm.get('targetDate')?.invalid">
+              Please select a valid future date
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="targetWeightKg">Target Weight (kg)</label>
+            <input type="number" step="0.1" id="targetWeightKg" formControlName="targetWeightKg" class="premium-input" placeholder="e.g. 75.5" />
+            <div class="error-message" *ngIf="goalForm.get('targetWeightKg')?.touched && goalForm.get('targetWeightKg')?.invalid">
+              Weight must be between 0 and 500
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="isLoading">Cancel</button>
+            <button type="submit" class="btn-primary" [disabled]="goalForm.invalid || isLoading">
+              <span *ngIf="!isLoading">Add</span>
+              <span *ngIf="isLoading" class="spinner"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

@@ -19,6 +19,10 @@ export class AuthService {
 
   constructor() { }
 
+  public getUserId(): string {
+    return this.currentUserSubject.value?.id || '';
+  }
+
   /**
    * Performs the login API request
    */
