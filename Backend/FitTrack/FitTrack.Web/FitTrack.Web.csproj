@@ -47,4 +47,7 @@
 	    <Watch Remove="wwwroot\uploads\**\*" />
     </ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="FitTrack.Tests.Integration" />
+	</ItemGroup>
 </Project>
