@@ -26,13 +26,16 @@
       <div class="stat-card glassmorphism full-width" *ngIf="stats.totalGoals > 0">
         <div class="stat-content">
           <span class="stat-label">Goal Types Breakdown</span>
-          <div class="breakdown-container">
-            <div *ngFor="let item of stats.goalTypeBreakdown | keyvalue" class="breakdown-item">
-              <span class="type-name">{{ item.key }}</span>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" [style.width.%]="(item.value / stats.totalGoals) * 100"></div>
+          <div class="breakdown-container pie-layout">
+            <div class="pie-chart-wrapper">
+              <div class="pie-chart" [style.background]="pieChartGradient"></div>
+            </div>
+            <div class="pie-legend">
+              <div *ngFor="let item of pieChartLegend" class="legend-item">
+                <div class="legend-color" [style.background]="item.color"></div>
+                <span class="legend-name">{{ item.type }}</span>
+                <span class="legend-value">{{ item.percentage }}% ({{ item.count }})</span>
               </div>
-              <span class="type-count">{{ item.value }}</span>
             </div>
           </div>
         </div>

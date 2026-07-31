@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, catchError, map, of, tap } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, map, of, tap, switchMap } from 'rxjs';
 import { AuthService } from './auth.service';
 import { ConfigService } from './ConfigService';
 import { 
@@ -9,6 +9,7 @@ import {
   UserGoal, 
   UserGoalStats 
 } from '../domain/progress/progress.models';
+import { forkJoin } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -83,19 +84,21 @@ export class UserGoalService {
 
   public createGoal(request: CreateGoalRequest): Observable<UserGoal> {
     return this.http.post<UserGoal>(this.baseUrl, request).pipe(
-      tap(goal => {
+      switchMap(goal => {
         this.activeGoalSubject.next(goal);
-        this.loadStats().subscribe(); // Refresh stats
+        return this.loadStats().pipe(map(() => goal));
       })
     );
   }
 
   public updateGoalStatus(goalId: number, request: UpdateGoalStatusRequest): Observable<UserGoal> {
     return this.http.patch<UserGoal>(`${this.baseUrl}/${goalId}`, request).pipe(
-      tap(goal => {
+      switchMap(goal => {
         this.activeGoalSubject.next(null); // Active goal is now complete or abandoned
-        this.loadStats().subscribe();
-        this.loadCompletedGoals().subscribe();
+        return forkJoin([
+          this.loadStats(),
+          this.loadCompletedGoals()
+        ]).pipe(map(() => goal));
       })
     );
   }
