@@ -154,7 +154,8 @@ namespace FitTrack.Services.Implementations
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
                 FitnessLevel = user.FitnessLevel,
-                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}"
+                ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}",
+                EmailConfirmed = await _authRepository.IsEmailConfirmedAsync(user.Id.ToString())
             };
 
             var result = new LoginResponse 
@@ -222,6 +223,42 @@ namespace FitTrack.Services.Implementations
             
             _logger.LogInformation("Password reset successfully for {Email}", email);
             
+        }
+
+        public async Task ChangePasswordAsync(string userId, string currentPassword, string newPassword)
+        {
+            _logger.LogInformation("Password change attempt for user {UserId}", userId);
+
+            await _authRepository.ChangePasswordAsync(userId, currentPassword, newPassword);
+
+            _logger.LogInformation("Password changed successfully for user {UserId}", userId);
+        }
+
+        public async Task ResendConfirmationEmailAsync(string userId)
+        {
+            _logger.LogInformation("Resend confirmation email attempt for user {UserId}", userId);
+
+            // Validate: user must exist and email must not already be confirmed
+            await _authRepository.ResendConfirmationEmailAsync(userId);
+
+            // Get the user's email address and send the confirmation email
+            var email = await _authRepository.GetUserEmailByIdAsync(userId);
+
+            var token = await _authRepository.GenerateEmailConfirmationTokenAsync(email);
+
+            var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+
+            // Build confirmation link pointing to Identity's built-in /confirmEmail endpoint
+            var confirmationLink = $"{_clientSettings.BaseUrl}/confirmEmail?userId={userId}&code={encodedToken}";
+
+            await _emailService.SendConfirmationEmailAsync(email, email, confirmationLink);
+
+            _logger.LogInformation("Confirmation email resent successfully to {Email} for user {UserId}", email, userId);
+        }
+
+        public async Task<bool> IsEmailConfirmedAsync(string userId)
+        {
+            return await _authRepository.IsEmailConfirmedAsync(userId);
         }
     }
 }

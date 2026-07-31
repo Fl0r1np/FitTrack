@@ -1,50 +1,113 @@
-import { Component, OnInit, inject, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, inject, OnDestroy, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { UserService } from '../../services/user.service';
 import { UserInfo, FitnessLevel } from '../auth/auth.models';
 import { Subscription, switchMap, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
+function passwordStrengthValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (!value) return null;
+
+    const hasUpperCase = /[A-Z]/.test(value);
+    const hasLowerCase = /[a-z]/.test(value);
+    const hasSpecial = /[^A-Za-z0-9]/.test(value);
+
+    if (!hasUpperCase || !hasLowerCase || !hasSpecial) {
+      return { passwordStrength: true };
+    }
+    return null;
+  };
+}
+
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   providers: [DatePipe],
   templateUrl: './settings.html',
   styleUrl: './settings.css'
 })
 export class Settings implements OnInit, OnDestroy {
-  // ... (keep the rest identical until the save() method)
   private authService = inject(AuthService);
+  private userService = inject(UserService);
   private datePipe = inject(DatePipe);
   private cdr = inject(ChangeDetectorRef);
+  private router = inject(Router);
 
-  // The form state
   user: any = {
     id: '',
     profilePictureUrl: '',
     fullName: '',
     gender: '',
     birthDay: '',
-    fitnessLevel: FitnessLevel.Beginner
+    fitnessLevel: FitnessLevel.Beginner,
+    email: '',
+    emailConfirmed: false
   };
 
-  // Expose Enum to template
   FitnessLevel = FitnessLevel;
 
-  // Backup for cancel
   private originalUser: UserInfo | null = null;
   private userSub!: Subscription;
 
-  // State to track which field is in edit mode
   editingField: string | null = null;
   hasChanges = false;
   isSaving = false;
-  
-  // Local profile picture states
+
   selectedProfilePicture: File | null = null;
   localProfilePictureUrl: string | null = null;
+
+  // Email confirmation state
+  isResendingEmail = false;
+  resendSuccess = false;
+  resendError: string | null = null;
+  resendCooldownSeconds = 0;
+  private cooldownInterval: any = null;
+
+  // Change password state
+  showPasswordForm = false;
+  
+  // Visibility toggles
+  showCurrentPassword = false;
+  showNewPassword = false;
+  showConfirmPassword = false;
+
+  passwordForm = new FormGroup({
+    currentPassword: new FormControl('', [Validators.required]),
+    newPassword: new FormControl('', [Validators.required, Validators.minLength(8), passwordStrengthValidator()]),
+    confirmNewPassword: new FormControl('', [Validators.required])
+  }, { validators: this.passwordMatchValidator });
+
+  isChangingPassword = false;
+  passwordError: string | null = null;
+  passwordErrors: string[] = [];
+  passwordSuccess = false;
+
+  private passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const newPassword = control.get('newPassword')?.value;
+    const confirmNewPassword = control.get('confirmNewPassword')?.value;
+    if (newPassword && confirmNewPassword && newPassword !== confirmNewPassword) {
+      return { mismatch: true };
+    }
+    return null;
+  }
+
+  toggleCurrentPasswordVisibility() {
+    this.showCurrentPassword = !this.showCurrentPassword;
+  }
+
+  toggleNewPasswordVisibility() {
+    this.showNewPassword = !this.showNewPassword;
+  }
+
+  toggleConfirmPasswordVisibility() {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
 
   ngOnInit() {
     this.userSub = this.authService.currentUser$.subscribe(currentUser => {
@@ -52,12 +115,10 @@ export class Settings implements OnInit, OnDestroy {
         if (!this.editingField) {
           this.originalUser = JSON.parse(JSON.stringify(currentUser));
           this.user = { ...this.originalUser };
-          // Format the date for the date input (YYYY-MM-DD)
           if (this.user.birthDay) {
-             this.user.birthDay = this.datePipe.transform(this.user.birthDay, 'yyyy-MM-dd') || '';
+            this.user.birthDay = this.datePipe.transform(this.user.birthDay, 'yyyy-MM-dd') || '';
           }
         } else {
-          // If we are currently editing, only silently update the profile picture
           if (this.originalUser) {
             this.originalUser.profilePictureUrl = currentUser.profilePictureUrl;
           }
@@ -68,18 +129,21 @@ export class Settings implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.userSub) {
-      this.userSub.unsubscribe();
-    }
+    if (this.userSub) this.userSub.unsubscribe();
     this.cleanupLocalUrl();
+    if (this.cooldownInterval) clearInterval(this.cooldownInterval);
+  }
+
+  /** Re-fetch profile when user returns to tab (handles out-of-band email confirmation) */
+  @HostListener('window:focus')
+  onWindowFocus() {
+    if (this.user?.id && !this.user.emailConfirmed) {
+      this.authService.fetchProfile(this.user.id).subscribe({ error: () => {} });
+    }
   }
 
   toggleEdit(field: string) {
-    if (this.editingField === field) {
-      this.editingField = null;
-    } else {
-      this.editingField = field;
-    }
+    this.editingField = this.editingField === field ? null : field;
   }
 
   onFieldChange() {
@@ -105,7 +169,6 @@ export class Settings implements OnInit, OnDestroy {
     this.hasChanges = false;
     this.selectedProfilePicture = null;
     this.cleanupLocalUrl();
-    
     if (this.originalUser) {
       this.user = { ...this.originalUser };
       if (this.user.birthDay) {
@@ -117,10 +180,8 @@ export class Settings implements OnInit, OnDestroy {
 
   save() {
     if (!this.user.id || this.isSaving) return;
-
     this.isSaving = true;
-    
-    // Prepare the payload according to backend specs
+
     const payload = {
       fullName: this.user.fullName,
       birthDay: new Date(this.user.birthDay).toISOString(),
@@ -128,9 +189,7 @@ export class Settings implements OnInit, OnDestroy {
       fitnessLevel: Number(this.user.fitnessLevel) as FitnessLevel
     };
 
-    // First update the profile
     this.authService.updateProfile(this.user.id, payload).pipe(
-      // If we have a profile picture selected, upload it sequentially AFTER the profile update succeeds
       switchMap(() => {
         if (this.selectedProfilePicture) {
           return this.authService.uploadProfilePicture(this.user.id, this.selectedProfilePicture);
@@ -144,9 +203,7 @@ export class Settings implements OnInit, OnDestroy {
         this.hasChanges = false;
         this.selectedProfilePicture = null;
         this.cleanupLocalUrl();
-        console.log('Changes saved successfully');
         this.cdr.detectChanges();
-        
       },
       error: (err) => {
         this.isSaving = false;
@@ -156,16 +213,102 @@ export class Settings implements OnInit, OnDestroy {
     });
   }
 
+  // --- Email Confirmation ---
+
   confirmEmail() {
-    console.log('Confirm email triggered');
-    // TODO: Implement backend integration
+    if (this.isResendingEmail || this.resendCooldownSeconds > 0 || this.user.emailConfirmed) return;
+    this.isResendingEmail = true;
+    this.resendSuccess = false;
+    this.resendError = null;
+
+    this.userService.resendConfirmationEmail().subscribe({
+      next: () => {
+        this.isResendingEmail = false;
+        this.resendSuccess = true;
+        this.startResendCooldown();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.isResendingEmail = false;
+        this.resendError = err?.message || 'Failed to send confirmation email. Please try again.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
-  changePassword() {
-    console.log('Change password triggered');
-    // TODO: Implement backend integration
+  private startResendCooldown() {
+    this.resendCooldownSeconds = 60;
+    this.cooldownInterval = setInterval(() => {
+      this.resendCooldownSeconds--;
+      this.cdr.detectChanges();
+      if (this.resendCooldownSeconds <= 0) {
+        clearInterval(this.cooldownInterval);
+        this.cooldownInterval = null;
+      }
+    }, 1000);
   }
-  
+
+  // --- Change Password ---
+
+  togglePasswordForm() {
+    this.showPasswordForm = !this.showPasswordForm;
+    if (!this.showPasswordForm) this.resetPasswordForm();
+  }
+
+  cancelPasswordChange() {
+    this.showPasswordForm = false;
+    this.resetPasswordForm();
+  }
+
+  savePasswordChange() {
+    if (this.passwordForm.invalid || this.isChangingPassword) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+    
+    this.isChangingPassword = true;
+    this.passwordError = null;
+    this.passwordErrors = [];
+    this.passwordSuccess = false;
+
+    const currentPassword = this.passwordForm.get('currentPassword')?.value || '';
+    const newPassword = this.passwordForm.get('newPassword')?.value || '';
+
+    this.userService.changePassword({
+      currentPassword,
+      newPassword
+    }).subscribe({
+      next: () => {
+        this.isChangingPassword = false;
+        this.passwordSuccess = true;
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.authService.logout();
+          this.router.navigate(['/login'], {
+            queryParams: { message: 'Password changed successfully. Please log in again.' }
+          });
+        }, 2000);
+      },
+      error: (err) => {
+        this.isChangingPassword = false;
+        this.passwordError = err?.message || 'Failed to change password. Please try again.';
+        this.passwordErrors = err?.errors || [];
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private resetPasswordForm() {
+    this.passwordForm.reset();
+    this.showCurrentPassword = false;
+    this.showNewPassword = false;
+    this.showConfirmPassword = false;
+    this.passwordError = null;
+    this.passwordErrors = [];
+    this.passwordSuccess = false;
+    this.isChangingPassword = false;
+  }
+
   private cleanupLocalUrl() {
     if (this.localProfilePictureUrl) {
       URL.revokeObjectURL(this.localProfilePictureUrl);
@@ -176,27 +319,15 @@ export class Settings implements OnInit, OnDestroy {
 
   getFitnessLevelText(level: any): string {
     const numLevel = Number(level);
-    
-    // If it's a valid enum number (1-5), TypeScript can reverse-map it directly to the string name
-    if (!isNaN(numLevel) && FitnessLevel[numLevel]) {
-      return FitnessLevel[numLevel];
-    }
-    
-    // Fallback: If your backend JSON serializer is returning the string name directly (e.g. "Beginner")
-    if (typeof level === 'string' && isNaN(numLevel)) {
-      return level; 
-    }
-    
+    if (!isNaN(numLevel) && FitnessLevel[numLevel]) return FitnessLevel[numLevel];
+    if (typeof level === 'string' && isNaN(numLevel)) return level;
     return 'Unknown';
   }
 
   getProfilePictureUrl(): string {
     if (this.localProfilePictureUrl) return this.localProfilePictureUrl;
-    
     if (!this.user.profilePictureUrl) return '';
-    if (this.user.profilePictureUrl.startsWith('http')) {
-      return this.user.profilePictureUrl;
-    }
+    if (this.user.profilePictureUrl.startsWith('http')) return this.user.profilePictureUrl;
     return `${environment.serverUrl}${this.user.profilePictureUrl}`;
   }
 }

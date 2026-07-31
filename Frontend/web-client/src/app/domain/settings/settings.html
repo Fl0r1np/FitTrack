@@ -1,4 +1,19 @@
 <div class="settings-container">
+
+  <!-- Email Unconfirmed Banner -->
+  @if (!user.emailConfirmed) {
+    <div class="email-unconfirmed-banner" role="alert">
+      <div class="banner-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <span>Your email address is not confirmed. Please check your inbox or resend the confirmation email.</span>
+    </div>
+  }
+
   <div class="settings-header">
     <h1>User Info</h1>
   </div>
@@ -17,7 +32,7 @@
         }
         <!-- Hidden file input for upload -->
         <input type="file" id="profilePicInput" style="display: none;" (change)="onFileSelected($event)" accept="image/*">
-        
+
         <!-- Small edit badge on the avatar itself -->
         <div class="avatar-edit-badge">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -114,26 +129,167 @@
     <h1>Security</h1>
   </div>
   <div class="settings-list">
+
     <!-- Confirm Email Row -->
     <div class="setting-row">
       <div class="setting-content">
         <span class="setting-subtitle">Email Address</span>
         <span class="setting-value">{{ user.email }}</span>
+        @if (resendSuccess) {
+          <span class="resend-success-text">Confirmation email sent! Check your inbox.</span>
+        }
+        @if (resendError) {
+          <span class="resend-error-text">{{ resendError }}</span>
+        }
       </div>
-      <button class="security-action-btn" (click)="confirmEmail()">Confirm Email</button>
+
+      @if (user.emailConfirmed) {
+        <!-- Confirmed state: disabled button replaced by green badge -->
+        <div class="email-confirmed-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Email confirmed
+        </div>
+      } @else {
+        <!-- Unconfirmed state: active resend button -->
+        <button
+          class="security-action-btn"
+          id="resend-confirmation-btn"
+          (click)="confirmEmail()"
+          [disabled]="isResendingEmail || resendCooldownSeconds > 0">
+          @if (isResendingEmail) {
+            <span class="btn-spinner"></span>
+          } @else if (resendCooldownSeconds > 0) {
+            Resend in {{ resendCooldownSeconds }}s
+          } @else {
+            Confirm Email
+          }
+        </button>
+      }
     </div>
 
     <!-- Change Password Row -->
-    <div class="setting-row">
-      <div class="setting-content">
-        <span class="setting-subtitle">Password</span>
-        <span class="setting-value">••••••••</span>
+    <div class="setting-row" [class.setting-row--expanded]="showPasswordForm">
+      <div class="setting-content" style="width: 100%;">
+        <div class="password-row-header">
+          <div class="setting-content">
+            <span class="setting-subtitle">Password</span>
+            @if (!showPasswordForm) {
+              <span class="setting-value">••••••••</span>
+            }
+          </div>
+          @if (!showPasswordForm) {
+            <button class="security-action-btn" id="change-password-btn" (click)="togglePasswordForm()">Change Password</button>
+          }
+        </div>
+
+        @if (showPasswordForm) {
+          <form [formGroup]="passwordForm" (ngSubmit)="savePasswordChange()" class="password-form" id="password-change-form">
+
+            @if (passwordSuccess) {
+              <div class="password-success-msg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Password changed! Redirecting to login...
+              </div>
+            }
+
+            @if (passwordErrors.length > 0) {
+              <ul class="password-error-list">
+                @for (err of passwordErrors; track err) {
+                  <li>{{ err }}</li>
+                }
+              </ul>
+            } @else if (passwordError) {
+              <div class="password-error-msg">{{ passwordError }}</div>
+            }
+
+              <!-- Current Password -->
+              <div class="form-field">
+                <label class="password-label">Current Password</label>
+                <div class="input-group" [class.has-error]="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched">
+                  <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </div>
+                  <input [type]="showCurrentPassword ? 'text' : 'password'" formControlName="currentPassword" placeholder="Current Password" />
+                  <button type="button" class="eye-toggle" (click)="toggleCurrentPasswordVisibility()">
+                    <ng-container *ngIf="showCurrentPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </ng-container>
+                    <ng-container *ngIf="!showCurrentPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </ng-container>
+                  </button>
+                </div>
+                <div *ngIf="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched" class="validation-error">
+                  <span *ngIf="passwordForm.get('currentPassword')?.errors?.['required']">Current password is required.</span>
+                </div>
+              </div>
+
+              <!-- New Password -->
+              <div class="form-field">
+                <label class="password-label">New Password</label>
+                <div class="input-group" [class.has-error]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+                  <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </div>
+                  <input [type]="showNewPassword ? 'text' : 'password'" formControlName="newPassword" placeholder="New Password" />
+                  <button type="button" class="eye-toggle" (click)="toggleNewPasswordVisibility()">
+                    <ng-container *ngIf="showNewPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </ng-container>
+                    <ng-container *ngIf="!showNewPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </ng-container>
+                  </button>
+                </div>
+                <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched" class="validation-error">
+                  <span *ngIf="passwordForm.get('newPassword')?.errors?.['required']">New password is required.</span>
+                  <span *ngIf="passwordForm.get('newPassword')?.errors?.['minlength']">Password must be at least 8 characters.</span>
+                  <span *ngIf="passwordForm.get('newPassword')?.errors?.['passwordStrength']">Needs uppercase, lowercase, and a special character.</span>
+                </div>
+              </div>
+
+              <!-- Confirm New Password -->
+              <div class="form-field">
+                <label class="password-label">Rewrite new password</label>
+                <div class="input-group" [class.has-error]="(passwordForm.get('confirmNewPassword')?.invalid || passwordForm.errors?.['mismatch']) && passwordForm.get('confirmNewPassword')?.touched">
+                  <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </div>
+                  <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmNewPassword" placeholder="Confirm New Password" />
+                  <button type="button" class="eye-toggle" (click)="toggleConfirmPasswordVisibility()">
+                    <ng-container *ngIf="showConfirmPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </ng-container>
+                    <ng-container *ngIf="!showConfirmPassword">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </ng-container>
+                  </button>
+                </div>
+                <div *ngIf="(passwordForm.get('confirmNewPassword')?.invalid || passwordForm.errors?.['mismatch']) && passwordForm.get('confirmNewPassword')?.touched" class="validation-error">
+                  <span *ngIf="passwordForm.get('confirmNewPassword')?.errors?.['required']">Please confirm your new password.</span>
+                  <span *ngIf="passwordForm.errors?.['mismatch'] && !passwordForm.get('confirmNewPassword')?.errors?.['required']">Passwords do not match.</span>
+                </div>
+              </div>
+
+              <div class="password-form-actions">
+                <button class="btn-cancel" type="button" (click)="cancelPasswordChange()">Cancel</button>
+                <button class="btn-save" type="submit" [disabled]="isChangingPassword || passwordForm.invalid">
+                  <span *ngIf="isChangingPassword" class="btn-spinner"></span>
+                  <span *ngIf="!isChangingPassword">Save Password</span>
+                </button>
+              </div>
+            </form>
+        }
       </div>
-      <button class="security-action-btn" (click)="changePassword()">Change Password</button>
     </div>
+
   </div>
 
-  <!-- Action Bar -->
+  <!-- Action Bar (for profile edits) -->
   <div class="action-footer">
     <button class="btn-cancel" (click)="cancel()">Cancel</button>
     <button class="btn-save" [disabled]="!hasChanges" (click)="save()">Save</button>

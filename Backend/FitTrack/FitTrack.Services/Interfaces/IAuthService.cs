@@ -89,5 +89,34 @@ namespace FitTrack.Services.Interfaces
         /// </returns>
         Task ResetPasswordAsync(string email, string resetCode, string newPassword);
 
+        /// <summary>
+        /// Changes the password for the authenticated user, validating the current password first.
+        /// </summary>
+        /// <param name="userId">A string representing the unique identifier of the authenticated user.</param>
+        /// <param name="currentPassword">A string representing the current password for verification.</param>
+        /// <param name="newPassword">A string representing the new password for the user.</param>
+        /// <returns>
+        /// Completes the asynchronous operation of changing the user's password. If the current password is valid, the user's password will be updated to the new password; otherwise, an exception may be thrown indicating the failure reason.
+        /// </returns>  
+        Task ChangePasswordAsync(string userId, string currentPassword, string newPassword);
+
+        /// <summary>
+        /// Resends the email confirmation link to the authenticated user.
+        /// Throws if the user does not exist or if the email is already confirmed.
+        /// </summary>
+        /// <param name="userId">A string representing the unique identifier of the authenticated user.</param>
+        /// <returns>
+        /// Completes the asynchronous operation of resending the email confirmation link. If the user exists and their email is not confirmed, a new confirmation email will be sent; otherwise, an exception may be thrown indicating the failure reason.
+        /// </returns>  
+        Task ResendConfirmationEmailAsync(string userId);
+
+        /// <summary>
+        /// Returns whether the email of the user with the specified ID is confirmed.
+        /// </summary>
+        /// <param name="userId">A string representing the unique identifier of the user.</param>
+        /// <returns>
+        /// Returns a <see cref="Task{bool}"/> representing the asynchronous operation, with a boolean result indicating whether the user's email is confirmed (true) or not (false).
+        /// </returns>
+        Task<bool> IsEmailConfirmedAsync(string userId);
     }
 }

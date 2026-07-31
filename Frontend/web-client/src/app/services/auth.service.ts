@@ -68,12 +68,37 @@ export class AuthService {
   }
 
   /**
+   * Confirms the user's email address by forwarding the code to the Identity API.
+   * Identity maps this endpoint to the root, not /api/Auth.
+   */
+  confirmEmail(userId: string, code: string): Observable<any> {
+    const serverUrl = this.configService.apiUrl.replace('/api', '');
+    return this.http.get(`${serverUrl}/confirmEmail?userId=${encodeURIComponent(userId)}&code=${encodeURIComponent(code)}`, { responseType: 'text' }).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  /**
    * Logs out the user by clearing local storage and emitting null
    */
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
     this.currentUserSubject.next(null);
+  }
+
+  /**
+   * Fetches the user profile details and updates the local state
+   */
+  fetchProfile(userId: string): Observable<UserInfo> {
+    const usersApiUrl = `${this.configService.apiUrl}/Users/${userId}`;
+    return this.http.get<UserInfo>(usersApiUrl).pipe(
+      tap(user => {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        this.currentUserSubject.next(user);
+      }),
+      catchError(this.handleError)
+    );
   }
 
   /**
