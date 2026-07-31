@@ -1,24 +1,30 @@
-<div class="stat-card glassmorphism slide-up">
-  <div class="stat-header">
-    <h3 class="gradient-text">Current Body Weight</h3>
-    <div class="icon">⚖️</div>
-  </div>
+<section class="active-goal-section">
+  <h2 class="section-title">Current Body Weight</h2>
   
-  <div class="stat-content" *ngIf="currentWeight; else noWeight">
-    <div class="weight-row">
-      <span class="weight-value">{{ currentWeight.weightKg }} <span class="unit">kg</span></span>
-      <span class="recorded-date">Recorded on: {{ currentWeight.recordedAt | date:'mediumDate' }}</span>
+  <div class="active-goal-card glassmorphism slide-up" *ngIf="currentWeight; else noWeight">
+    <div class="goal-header">
+      <span class="goal-type">{{ currentWeight.weightKg }} kg</span>
+      <div class="status-badge pulse">Latest</div>
     </div>
     
-    <div class="notes-container" *ngIf="currentWeight.notes && currentWeight.notes !== 'None'">
-      <h4>Notes:</h4>
-      <p class="notes-text">{{ currentWeight.notes }}</p>
+    <div class="goal-details">
+      <div class="detail-item">
+        <span class="detail-label">Recorded On</span>
+        <span class="detail-value">{{ currentWeight.recordedAt | date:'mediumDate' }}</span>
+      </div>
+      <div class="detail-item" *ngIf="currentWeight.notes && currentWeight.notes !== 'None'">
+        <span class="detail-label">Notes</span>
+        <span class="detail-value notes-value">"{{ currentWeight.notes }}"</span>
+      </div>
     </div>
   </div>
 
   <ng-template #noWeight>
-    <div class="empty-state">
-      <p>No weight recorded yet.</p>
+    <div class="empty-state glassmorphism">
+      <div class="empty-icon">⚖️</div>
+      <h3>No Weight Recorded</h3>
+      <p>Log your body weight to track your fitness journey.</p>
+      <p class="hint">Use the '+' button below to get started.</p>
     </div>
   </ng-template>
-</div>
+</section>

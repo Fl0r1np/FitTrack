@@ -1,116 +1,134 @@
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1.2rem;
+  background: linear-gradient(to bottom, var(--green), var(--green));
+  border-radius: 4px;
+}
 .glassmorphism {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
 }
-
-.analysis-container {
+.active-goal-card {
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.goal-type {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+}
+.status-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.color-up {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.color-down {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+.goal-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.detail-item {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
-
+.detail-value {
+  font-size: 1.1rem;
+  color: #f8fafc;
+  font-weight: 500;
+}
+.stat-giant {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--green);
+}
 .stats-row {
   display: flex;
   gap: 1.5rem;
 }
-
+.mini-card {
+  flex: 1;
+}
 @media (max-width: 768px) {
   .stats-row {
     flex-direction: column;
   }
 }
-
-.mini-stat-card {
-  flex: 1;
-  border-radius: 16px;
-  padding: 1.5rem;
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-}
-
-.mini-stat-card:hover {
-  transform: translateY(-3px);
-}
-
-.stat-label {
-  font-size: 0.95rem;
-  color: #94a3b8;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: white;
-}
-
-.unit {
-  font-size: 1rem;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.icon-down, .icon-up {
-  position: absolute;
-  right: 1.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 2rem;
-  opacity: 0.2;
-}
-
-.icon-down {
-  color: #4ade80;
-}
-
-.icon-up {
-  color: #ef4444;
-}
-
-.chart-card {
-  border-radius: 16px;
-  padding: 1.5rem;
-  color: #f8fafc;
-}
-
-.chart-card h3 {
-  margin: 0 0 1.5rem 0;
-  font-size: 1.2rem;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--green), #4ade80);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .chart-wrapper {
   position: relative;
   height: 300px;
   width: 100%;
 }
-
-.empty-chart {
+.empty-state {
+  padding: 3rem 1.5rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  height: 200px;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+}
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+.empty-state h3 {
+  color: white;
+  margin: 0 0 0.5rem 0;
+}
+.empty-state p {
   color: #94a3b8;
-  font-style: italic;
+  margin: 0;
+  font-size: 0.95rem;
 }
-
 .slide-up {
-  animation: slideUp 0.5s ease-out forwards;
+  animation: slideUp 0.4s ease-out forwards;
 }
-
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
