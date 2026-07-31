@@ -1,0 +1,24 @@
+<div class="stat-card glassmorphism slide-up">
+  <div class="stat-header">
+    <h3 class="gradient-text">Current Body Weight</h3>
+    <div class="icon">⚖️</div>
+  </div>
+  
+  <div class="stat-content" *ngIf="currentWeight; else noWeight">
+    <div class="weight-row">
+      <span class="weight-value">{{ currentWeight.weightKg }} <span class="unit">kg</span></span>
+      <span class="recorded-date">Recorded on: {{ currentWeight.recordedAt | date:'mediumDate' }}</span>
+    </div>
+    
+    <div class="notes-container" *ngIf="currentWeight.notes && currentWeight.notes !== 'None'">
+      <h4>Notes:</h4>
+      <p class="notes-text">{{ currentWeight.notes }}</p>
+    </div>
+  </div>
+
+  <ng-template #noWeight>
+    <div class="empty-state">
+      <p>No weight recorded yet.</p>
+    </div>
+  </ng-template>
+</div>

@@ -42,3 +42,19 @@ export interface UserGoalStats {
   goalTypeBreakdown: Record<string, number>;
   estimatedCompletionProgress: number;
 }
+
+export interface AddUserWeightRequest {
+  weightKg: number;
+  notes?: string;
+}
+
+export interface BodyWeightRecord {
+  weightKg: number;
+  recordedAt: string; // ISO string
+  notes?: string;
+}
+
+export interface BodyWeightStats {
+  lowestWeightKg?: number;
+  highestWeightKg?: number;
+}
