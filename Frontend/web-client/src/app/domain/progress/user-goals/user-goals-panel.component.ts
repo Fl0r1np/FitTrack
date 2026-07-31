@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { UserGoalService } from '../../../services/user-goal.service';
-import { GoalStatsComponent } from './goal-stats.component';
-import { AchieveGoalModalComponent } from './achieve-goal-modal.component';
+import { GoalStatsComponent } from '../goal-stats/goal-stats.component';
+import { AchieveGoalModalComponent } from '../achieve-goal/achieve-goal-modal.component';
 import { Subscription } from 'rxjs';
 
 @Component({

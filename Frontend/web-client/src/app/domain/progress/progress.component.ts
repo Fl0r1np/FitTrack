@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserGoalsPanelComponent } from './user-goals/user-goals-panel.component';
-import { CreateGoalModalComponent } from './user-goals/create-goal-modal.component';
+import { CreateGoalModalComponent } from './create-goal/create-goal-modal.component';
 import { UserGoalService } from '../../services/user-goal.service';
 import { Observable, map } from 'rxjs';
 
