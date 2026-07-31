@@ -8,6 +8,7 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using FluentValidation;
+using FitTrack.Domain.Enums;
 
 namespace FitTrack.Web.Controllers
 {
@@ -64,18 +65,18 @@ namespace FitTrack.Web.Controllers
         {
             if (!IsUserAuthorizedForAction(userId)) return Forbid();
 
-            if (status.Equals("active", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(status, UserGoalStatus.Active.ToString(), StringComparison.OrdinalIgnoreCase))
             {
                 var response = await _userGoalService.GetActiveGoalAsync(userId);
                 return response == null ? NotFound() : Ok(response);
             }
-            else if (status.Equals("completed", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(status, UserGoalStatus.Achieved.ToString(), StringComparison.OrdinalIgnoreCase))
             {
                 var response = await _userGoalService.GetCompletedGoalsAsync(userId, skip, take);
                 return Ok(response);
             }
 
-            return BadRequest("Invalid status query parameter.");
+            return BadRequest(new { message = "Invalid status query parameter. Allowed values are 'active' or 'completed'." });
         }
 
         [HttpPatch("{goalId}")]

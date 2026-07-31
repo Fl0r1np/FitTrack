@@ -48,6 +48,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         public async Task<UserGoal> GetGoalByIdAsync(int id, Guid userId)
         {
             var goalEm = await _context.Set<UserGoalEM>()
+                .AsNoTracking()
                 .FirstOrDefaultAsync(g => g.Id == id && g.UserId == userId);
             
             return _mapper.ToDomain(goalEm);
@@ -56,6 +57,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         public async Task<UserGoal> GetActiveGoalAsync(Guid userId)
         {
             var activeGoalEm = await _context.Set<UserGoalEM>()
+                .AsNoTracking()
                 .FirstOrDefaultAsync(g => g.UserId == userId && g.Status == UserGoalStatus.Active);
             
             return _mapper.ToDomain(activeGoalEm);
@@ -64,6 +66,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         public async Task<List<UserGoal>> GetGoalsByStatusAsync(Guid userId, UserGoalStatus status, int skip, int take)
         {
             var goalsEm = await _context.Set<UserGoalEM>()
+                .AsNoTracking()
                 .Where(g => g.UserId == userId && g.Status == status)
                 .OrderByDescending(g => g.SetAt)
                 .Skip(skip)
@@ -76,6 +79,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         public async Task<List<UserGoal>> GetAllGoalsAsync(Guid userId)
         {
             var goalsEm = await _context.Set<UserGoalEM>()
+                .AsNoTracking()
                 .Where(g => g.UserId == userId)
                 .ToListAsync();
 
