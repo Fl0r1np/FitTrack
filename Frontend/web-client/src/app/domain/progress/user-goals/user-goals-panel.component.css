@@ -35,12 +35,6 @@
       position: relative;
       overflow: hidden;
     }
-    .active-goal-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, var(--green), var(--green), #c084fc);
-    }
     .goal-header {
       display: flex;
       justify-content: space-between;
@@ -100,12 +94,10 @@
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
       transition: all 0.2s;
     }
     .btn-achieve:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
     }
     
     /* Empty State */

@@ -4,6 +4,9 @@
           <h2 class="gradient-text">Achieve Goal</h2>
           <p class="subtitle">Congratulations on hitting your goal! 🚀</p>
         </div>
+        <div class="global-error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
         
         <form [formGroup]="achieveForm" (ngSubmit)="onSubmit()" class="form-container">
           <div class="form-group">
@@ -19,7 +22,7 @@
 
           <div class="button-row">
             <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="isLoading">Cancel</button>
-            <button type="submit" class="btn-primary" [disabled]="achieveForm.invalid || isLoading">
+            <button type="submit" class="btn-primary" [disabled]="isLoading">
               <span *ngIf="!isLoading">Save</span>
               <span *ngIf="isLoading" class="spinner"></span>
             </button>

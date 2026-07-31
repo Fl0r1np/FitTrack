@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, inject, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserGoalType } from '../progress.models';
@@ -18,6 +18,8 @@ export class CreateGoalModalComponent {
   goalForm: FormGroup;
   goalTypes = Object.values(UserGoalType);
   isLoading = false;
+  errorMessage = '';
+  private cdr = inject(ChangeDetectorRef);
 
   constructor(
     private fb: FormBuilder,
@@ -35,6 +37,8 @@ export class CreateGoalModalComponent {
   }
 
   onSubmit() {
+    this.errorMessage = '';
+    
     if (this.goalForm.invalid) {
       this.goalForm.markAllAsTouched();
       return;
@@ -51,9 +55,10 @@ export class CreateGoalModalComponent {
       .subscribe({
         next: () => this.close.emit(),
         error: (err) => {
-          // Toast or error handling could be added here
           console.error(err);
-          alert(err.error?.message || 'Failed to create goal');
+          this.errorMessage = (err.error?.errors ? err.error.errors.join(', ') : 'Failed to create goal') || err.error?.message;
+          this.isLoading = false;
+          this.cdr.detectChanges();
         }
       });
   }

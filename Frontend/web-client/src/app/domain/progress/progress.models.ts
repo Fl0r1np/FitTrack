@@ -1,11 +1,7 @@
 export enum UserGoalType {
   WeightLoss = 'WeightLoss',
   MuscleGain = 'MuscleGain',
-  Maintenance = 'Maintenance',
   Endurance = 'Endurance',
-  Flexibility = 'Flexibility',
-  Strength = 'Strength',
-  GeneralFitness = 'GeneralFitness'
 }
 
 export enum UserGoalStatus {

@@ -18,6 +18,7 @@ export class AchieveGoalModalComponent {
 
   achieveForm: FormGroup;
   isLoading = false;
+  errorMessage = '';
 
   constructor(
     private fb: FormBuilder,
@@ -33,7 +34,10 @@ export class AchieveGoalModalComponent {
   }
 
   onSubmit() {
+    this.errorMessage = '';
+    
     if (this.achieveForm.invalid) {
+      this.achieveForm.markAllAsTouched();
       return;
     }
 
@@ -53,7 +57,7 @@ export class AchieveGoalModalComponent {
         next: () => this.close.emit(),
         error: (err) => {
           console.error(err);
-          alert(err.error?.message || 'Failed to achieve goal');
+          this.errorMessage = err.error?.message || (err.error?.errors ? err.error.errors.join(', ') : 'Failed to achieve goal');
         }
       });
   }
