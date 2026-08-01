@@ -1,0 +1,30 @@
+<section class="active-goal-section">
+  <h2 class="section-title">Current Body Weight</h2>
+  
+  <div class="active-goal-card glassmorphism slide-up" *ngIf="currentWeight; else noWeight">
+    <div class="goal-header">
+      <span class="goal-type">{{ currentWeight.weightKg }} kg</span>
+      <div class="status-badge">Latest</div>
+    </div>
+    
+    <div class="goal-details">
+      <div class="detail-item">
+        <span class="detail-label">Recorded On</span>
+        <span class="detail-value">{{ currentWeight.recordedAt | date:'mediumDate' }}</span>
+      </div>
+      <div class="detail-item" *ngIf="currentWeight.notes && currentWeight.notes !== 'None'">
+        <span class="detail-label">Notes</span>
+        <span class="detail-value notes-value">"{{ currentWeight.notes }}"</span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noWeight>
+    <div class="empty-state glassmorphism">
+      <div class="empty-icon">⚖️</div>
+      <h3>No Weight Recorded</h3>
+      <p>Log your body weight to track your fitness journey.</p>
+      <p class="hint">Use the '+' button below to get started.</p>
+    </div>
+  </ng-template>
+</section>

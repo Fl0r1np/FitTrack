@@ -20,9 +20,9 @@
           <app-user-goals-panel></app-user-goals-panel>
         </ng-container>
         <ng-container *ngIf="activeTab === 'weight'">
-          <div class="mock-weight-page glassmorphism">
-            <h2>Weight Tracking (Coming Soon)</h2>
-            <p>This feature will be implemented in the next phase.</p>
+          <div class="weight-page-container">
+            <app-current-body-weight></app-current-body-weight>
+            <app-body-weight-analysis></app-body-weight-analysis>
           </div>
         </ng-container>
       </div>
@@ -52,4 +52,9 @@
         *ngIf="showAddGoalModal" 
         (close)="showAddGoalModal = false">
       </app-create-goal-modal>
+
+      <app-add-body-weight
+        *ngIf="showAddWeightModal"
+        (close)="showAddWeightModal = false">
+      </app-add-body-weight>
     </div>

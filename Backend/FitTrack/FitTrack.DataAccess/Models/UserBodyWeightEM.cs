@@ -14,7 +14,7 @@ namespace FitTrack.DataAccess.Models
         public float WeightKg { get; set; }
         public DateTime RecordedAt { get; set; }
 
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
         // Navigation property to the User entity
         public UserEM User { get; set; } // Many-to-one

@@ -78,5 +78,15 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
             return lastWeightEm == null ? null : _mapper.ToDomain(lastWeightEm);
         }
+
+        public async Task<IEnumerable<UserBodyWeight>> GetWeightHistoryAsync(Guid userId)
+        {
+            var historyEm = await _context.Set<UserBodyWeightEM>()
+                .Where(w => w.UserId == userId)
+                .OrderBy(w => w.RecordedAt)
+                .ToListAsync();
+
+            return historyEm.Select(w => _mapper.ToDomain(w));
+        }
     }
 }
