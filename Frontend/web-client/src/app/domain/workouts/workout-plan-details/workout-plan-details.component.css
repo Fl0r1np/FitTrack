@@ -171,6 +171,7 @@
 
 .inline-add-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: flex-end;
   background: rgba(255, 255, 255, 0.05);
@@ -194,6 +195,20 @@
 .inline-actions { display: flex; gap: 0.5rem; align-items: center; padding-bottom: 0.2rem; }
 .btn-cancel-sm { background: none; border: none; color: #94a3b8; cursor: pointer; }
 .btn-save-sm { background: var(--green); border: none; color: white; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }
+
+@media (max-width: 600px) {
+  .inline-add-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .input-group-col, .ex-select, .sm-input {
+    width: 100%;
+  }
+  .inline-actions {
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+}
 
 .loading-state {
   text-align: center;

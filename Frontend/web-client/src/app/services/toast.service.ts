@@ -14,6 +14,8 @@ export class ToastService {
   toastState$ = this.toastSubject.asObservable();
 
   show(message: string, type: 'success' | 'error' | 'info' = 'success') {
-    this.toastSubject.next({ message, type });
+    setTimeout(() => {
+      this.toastSubject.next({ message, type });
+    });
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService, ToastMessage } from '../../../services/toast.service';
 import { Subscription } from 'rxjs';
@@ -64,13 +64,17 @@ export class ToastComponent implements OnInit, OnDestroy {
   private sub?: Subscription;
   private timeoutId?: any;
 
-  constructor(private toastService: ToastService) {}
+  constructor(private toastService: ToastService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.sub = this.toastService.toastState$.subscribe(toast => {
       this.toast = toast;
+      this.cdr.detectChanges();
       if (this.timeoutId) clearTimeout(this.timeoutId);
-      this.timeoutId = setTimeout(() => this.close(), 3000);
+      this.timeoutId = setTimeout(() => {
+        this.close();
+        this.cdr.detectChanges();
+      }, 3000);
     });
   }
 
