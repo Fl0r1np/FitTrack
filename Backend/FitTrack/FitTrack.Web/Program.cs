@@ -66,6 +66,7 @@ try
     builder.Services.AddScoped<IUserGoalService, UserGoalService>();
     builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
     builder.Services.AddScoped<IWorkoutPlanService, WorkoutPlanService>();
+    builder.Services.AddScoped<IExerciseService, ExerciseService>();
     builder.Services.AddScoped<DataSeeder>();
 
     // Register the validators
