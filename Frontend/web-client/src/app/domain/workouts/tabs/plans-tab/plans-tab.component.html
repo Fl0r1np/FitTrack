@@ -1,64 +1,71 @@
-<div class="plans-tab">
-  <div class="search-section glassmorphism">
-    <form [formGroup]="searchForm" class="search-form">
-      <div class="form-group search-input-group">
-        <input type="text" formControlName="searchTerm" placeholder="Search plans by name or description..." class="form-control">
+<div class="panel-container">
+  <section class="search-section">
+    <h2 class="section-title">Search Public Plans</h2>
+    <div class="search-form-container glassmorphism">
+      <form [formGroup]="searchForm" class="search-form">
+        <div class="form-group search-input-group">
+          <input type="text" formControlName="searchTerm" placeholder="Search plans by name or description..." class="form-control">
+        </div>
+        
+        <div class="filters-row">
+          <div class="form-group">
+            <select formControlName="category" class="form-control">
+              <option value="">All Categories</option>
+              <option value="0">Hypertrophy</option>
+              <option value="1">Strength</option>
+              <option value="2">Endurance</option>
+              <option value="3">Weight Loss</option>
+              <option value="4">General Fitness</option>
+              <option value="5">Flexibility</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <select formControlName="dayOfWeek" class="form-control">
+              <option value="">Any Day</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+              <option value="0">Sunday</option>
+            </select>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="sortByDifficultyDesc">
+              Highest Difficulty First
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="results-section">
+    <h2 class="section-title">Public Plans</h2>
+    <div class="plans-list">
+      <div *ngIf="loading" class="loading-state">
+        Searching plans...
       </div>
       
-      <div class="filters-row">
-        <div class="form-group">
-          <select formControlName="category" class="form-control">
-            <option value="">All Categories</option>
-            <option value="0">Hypertrophy</option>
-            <option value="1">Strength</option>
-            <option value="2">Endurance</option>
-            <option value="3">Weight Loss</option>
-            <option value="4">General Fitness</option>
-            <option value="5">Flexibility</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <select formControlName="dayOfWeek" class="form-control">
-            <option value="">Any Day</option>
-            <option value="1">Monday</option>
-            <option value="2">Tuesday</option>
-            <option value="3">Wednesday</option>
-            <option value="4">Thursday</option>
-            <option value="5">Friday</option>
-            <option value="6">Saturday</option>
-            <option value="0">Sunday</option>
-          </select>
-        </div>
-
-        <div class="form-group checkbox-group">
-          <label class="checkbox-label">
-            <input type="checkbox" formControlName="sortByDifficultyDesc">
-            Highest Difficulty First
-          </label>
-        </div>
+      <div *ngIf="!loading && plans.length === 0" class="empty-state glassmorphism">
+        <div class="empty-icon">🔍</div>
+        <h3>No plans found</h3>
+        <p>Try adjusting your search filters to see more results.</p>
       </div>
-    </form>
-  </div>
 
-  <div class="plans-list">
-    <div *ngIf="loading" class="loading-state">
-      Searching plans...
+      <app-workout-plan-card 
+        *ngFor="let plan of plans" 
+        [plan]="plan"
+        [showUse]="true"
+        [showFavorite]="true"
+        (onUse)="onUsePlan($event)"
+        (onFavorite)="onFavoritePlan($event)"
+        (onDetails)="onDetails($event)">
+      </app-workout-plan-card>
     </div>
-    
-    <div *ngIf="!loading && plans.length === 0" class="empty-state glassmorphism">
-      <h3>No plans found</h3>
-      <p>Try adjusting your search filters.</p>
-    </div>
-
-    <app-workout-plan-card 
-      *ngFor="let plan of plans" 
-      [plan]="plan"
-      [showUse]="true"
-      [showFavorite]="true"
-      (onUse)="onUsePlan($event)"
-      (onFavorite)="onFavoritePlan($event)"
-      (onDetails)="onDetails($event)">
-    </app-workout-plan-card>
-  </div>
+  </section>
 </div>

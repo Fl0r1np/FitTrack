@@ -1,35 +1,47 @@
-.me-tab {
+.panel-container {
   display: flex;
   flex-direction: column;
   gap: 2rem;
   padding-bottom: 80px;
 }
 .section-title {
-  color: white;
-  margin-top: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f8fafc;
   margin-bottom: 1rem;
-  font-size: 1.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1.2rem;
+  background: linear-gradient(to bottom, var(--green), var(--green));
+  border-radius: 4px;
 }
 .empty-state {
-  text-align: center;
   padding: 3rem 1.5rem;
-  color: #94a3b8;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.2);
 }
 .empty-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
+  opacity: 0.8;
 }
 .empty-state h3 {
   color: white;
   margin: 0 0 0.5rem 0;
 }
 .empty-state p {
+  color: #94a3b8;
   margin: 0;
 }
 .empty-state .hint {
