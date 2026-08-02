@@ -2,7 +2,7 @@ import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../services/auth.service';
-import { ApiError } from '../../auth/auth.models';
+import { ApiError } from '../models/api-error.model';
 
 @Component({
   selector: 'app-login',

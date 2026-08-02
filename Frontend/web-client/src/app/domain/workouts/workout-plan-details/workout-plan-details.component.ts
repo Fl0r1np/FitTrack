@@ -7,7 +7,7 @@ import { ExerciseService } from '../../../services/exercise.service';
 import { AuthService } from '../../../services/auth.service';
 import { ToastService } from '../../../services/toast.service';
 import { ConfirmService } from '../../../services/confirm.service';
-import { WorkoutPlanDetail, Exercise } from '../models/workout.model';
+import { WorkoutPlanDetail, Exercise } from '../models/';
 
 @Component({
   selector: 'app-workout-plan-details',

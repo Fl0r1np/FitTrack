@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { UserService } from './user.service';
 import { ConfigService } from './ConfigService';
-import { ApiError } from '../domain/auth/auth.models';
+import { ApiError } from '../domain/auth/models';
 
 describe('UserService', () => {
   let service: UserService;

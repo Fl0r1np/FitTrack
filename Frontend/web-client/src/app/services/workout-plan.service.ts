@@ -11,7 +11,7 @@ import {
   AddExerciseToDayRequest,
   WorkoutDay,
   WorkoutDayExercise
-} from '../domain/workouts/models/workout.model';
+} from '../domain/workouts/models';
 
 @Injectable({
   providedIn: 'root'

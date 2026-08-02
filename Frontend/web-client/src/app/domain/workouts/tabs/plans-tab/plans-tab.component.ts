@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../../services/workout-plan.service';
 import { ToastService } from '../../../../services/toast.service';
-import { WorkoutPlan } from '../../models/workout.model';
+import { WorkoutPlan } from '../../models';
 import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 

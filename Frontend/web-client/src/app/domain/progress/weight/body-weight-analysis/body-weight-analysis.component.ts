@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartType } from 'chart.js';
 import { BodyWeightService } from '../../../../services/body-weight.service';
-import { BodyWeightStats, BodyWeightRecord } from '../../progress.models';
+import { BodyWeightStats, BodyWeightRecord } from '../../models';
 import { Subscription, combineLatest } from 'rxjs';
 
 @Component({

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
-import { ApiError } from '../domain/auth/auth.models';
+import { ApiError } from '../domain/auth/models';
 import { ConfigService } from './ConfigService';
 
 export interface ChangePasswordPayload {
@@ -31,7 +31,7 @@ export class UserService {
 
   /**
    * Changes the password for the currently authenticated user.
-   * Sends only currentPassword and newPassword — confirmNewPassword is frontend-only.
+   * Sends only currentPassword and newPassword ï¿½ confirmNewPassword is frontend-only.
    */
   changePassword(payload: ChangePasswordPayload): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${this.usersApiUrl}/me/change-password`, payload).pipe(

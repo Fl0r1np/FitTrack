@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserGoal, UserGoalStatus } from '../progress.models';
+import { UserGoal, UserGoalStatus } from '../models/';
 import { UserGoalService } from '../../../services/user-goal.service';
 import { finalize } from 'rxjs';
 

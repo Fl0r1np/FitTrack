@@ -2,7 +2,7 @@ import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { AuthService } from '../../../services/auth.service';
-import { ApiError, FitnessLevel } from '../../auth/auth.models';
+import { ApiError, FitnessLevel } from '../models';
 import { CommonModule } from '@angular/common';
 
 function passwordStrengthValidator(): ValidatorFn {

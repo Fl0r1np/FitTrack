@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../../services/workout-plan.service';
 import { ToastService } from '../../../../services/toast.service';
 import { ConfirmService } from '../../../../services/confirm.service';
-import { WorkoutPlan, WorkoutPlanDetail } from '../../models/workout.model';
+import { WorkoutPlan, WorkoutPlanDetail } from '../../models';
 import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
 import { Observable, forkJoin, of } from 'rxjs';
 import { catchError, defaultIfEmpty } from 'rxjs/operators';

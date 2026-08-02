@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 import { environment } from '../../../environments/environment';
-import { FitnessLevel } from '../auth/auth.models';
+import { FitnessLevel } from '../auth/models';
 
 @Component({
   selector: 'app-dashboard',

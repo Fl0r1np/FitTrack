@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators, A
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { UserService } from '../../services/user.service';
-import { UserInfo, FitnessLevel } from '../auth/auth.models';
+import { UserInfo, FitnessLevel } from '../auth/models/';
 import { Subscription, switchMap, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 

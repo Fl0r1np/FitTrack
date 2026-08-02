@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { WorkoutPlan } from '../../models/workout.model';
+import { WorkoutPlan } from '../../models/';
 
 @Component({
   selector: 'app-workout-plan-card',
