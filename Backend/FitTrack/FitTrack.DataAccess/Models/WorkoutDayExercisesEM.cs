@@ -19,7 +19,7 @@ namespace FitTrack.DataAccess.Models
 
         public int SetOrder { get; set; }
 
-        public int Resp { get; set; }
+        public int Reps { get; set; }
 
         // Navigation properties
 
