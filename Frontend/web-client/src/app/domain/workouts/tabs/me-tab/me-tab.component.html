@@ -1,0 +1,82 @@
+<div class="me-tab" *ngIf="!loading">
+  <!-- Current Plan Section -->
+  <section class="plan-section">
+    <h2 class="section-title">Current Workout Plan</h2>
+    
+    <div *ngIf="currentPlan; else noCurrentPlan">
+      <app-workout-plan-card 
+        [plan]="currentPlan"
+        [showRemove]="true"
+        removeLabel="Unselect"
+        (onRemove)="onUnselectCurrent()"
+        (onDetails)="onDetails($event)">
+      </app-workout-plan-card>
+    </div>
+    
+    <ng-template #noCurrentPlan>
+      <div class="empty-state glassmorphism">
+        <div class="empty-icon">📌</div>
+        <h3>No Current Plan Selected</h3>
+        <p>You haven't selected a plan to follow yet.</p>
+        <p class="hint">Go to the 'Plans' tab or your favorites to select one.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- Favorites Section -->
+  <section class="plan-section">
+    <h2 class="section-title">Favorite Plans</h2>
+    
+    <div *ngIf="favoritePlans.length > 0; else noFavorites">
+      <app-workout-plan-card 
+        *ngFor="let plan of favoritePlans"
+        [plan]="plan"
+        [showRemove]="true"
+        [showSelect]="true"
+        removeLabel="Remove Favorite"
+        (onRemove)="onRemoveFavorite($event)"
+        (onSelect)="onSelectPlan($event)"
+        (onDetails)="onDetails($event)">
+      </app-workout-plan-card>
+    </div>
+    
+    <ng-template #noFavorites>
+      <div class="empty-state glassmorphism">
+        <div class="empty-icon">⭐️</div>
+        <h3>No Favorite Plans</h3>
+        <p>Add some workout plans you like to your favorites.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- Own Plans Section -->
+  <section class="plan-section">
+    <h2 class="section-title">My Created Plans</h2>
+    
+    <div *ngIf="ownPlans.length > 0; else noOwnPlans">
+      <app-workout-plan-card 
+        *ngFor="let plan of ownPlans"
+        [plan]="plan"
+        [showRemove]="true"
+        [showSelect]="true"
+        removeLabel="Delete Plan"
+        (onRemove)="onDeleteOwnPlan($event)"
+        (onSelect)="onSelectPlan($event)"
+        (onDetails)="onDetails($event)">
+      </app-workout-plan-card>
+    </div>
+    
+    <ng-template #noOwnPlans>
+      <div class="empty-state glassmorphism">
+        <div class="empty-icon">✍️</div>
+        <h3>No Created Plans</h3>
+        <p>You haven't created any workout plans yet.</p>
+        <p class="hint">Use the '+' button below to create your first plan.</p>
+      </div>
+    </ng-template>
+  </section>
+</div>
+
+<div *ngIf="loading" class="loading-state">
+  Loading your plans...
+</div>

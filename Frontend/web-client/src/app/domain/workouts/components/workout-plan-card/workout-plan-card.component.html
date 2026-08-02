@@ -1,0 +1,35 @@
+<div class="workout-card glassmorphism">
+  <div class="card-header">
+    <h3 class="plan-name">{{ plan.name }}</h3>
+    <div class="badge difficulty-badge" [attr.data-level]="plan.difficultyLevel">
+      Level {{ plan.difficultyLevel }}
+    </div>
+  </div>
+  
+  <div class="card-body">
+    <p class="plan-desc">{{ plan.description || 'No description provided.' }}</p>
+    <div class="meta-info">
+      <span class="category-tag">{{ getCategoryName(plan.category) }}</span>
+      <span class="public-tag" *ngIf="plan.isPublic">Public</span>
+      <span class="private-tag" *ngIf="!plan.isPublic">Private</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button *ngIf="showDetails" class="action-btn btn-primary" (click)="onDetails.emit(plan)">
+      Details
+    </button>
+    <button *ngIf="showSelect || showUse" class="action-btn btn-success" (click)="onUse.emit(plan); onSelect.emit(plan)">
+      Use Plan
+    </button>
+    <button *ngIf="showFavorite" class="action-btn btn-outline" (click)="onFavorite.emit(plan)">
+      Add to Favorites ⭐️
+    </button>
+    <button *ngIf="showUnfavorite" class="action-btn btn-outline" (click)="onUnfavorite.emit(plan)">
+      Remove Favorite 💔
+    </button>
+    <button *ngIf="showRemove" class="action-btn btn-danger" (click)="onRemove.emit(plan)">
+      {{ removeLabel }}
+    </button>
+  </div>
+</div>

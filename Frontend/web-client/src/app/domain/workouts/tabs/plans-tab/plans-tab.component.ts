@@ -1,0 +1,85 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { WorkoutPlanService } from '../../../../services/workout-plan.service';
+import { WorkoutPlan } from '../../models/workout.model';
+import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
+@Component({
+  selector: 'app-plans-tab',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, WorkoutPlanCardComponent],
+  templateUrl: './plans-tab.component.html',
+  styleUrls: ['./plans-tab.component.css']
+})
+export class PlansTabComponent implements OnInit {
+  plans: WorkoutPlan[] = [];
+  searchForm: FormGroup;
+  loading = false;
+
+  constructor(
+    private fb: FormBuilder,
+    private workoutPlanService: WorkoutPlanService,
+    private router: Router
+  ) {
+    this.searchForm = this.fb.group({
+      searchTerm: [''],
+      category: [''],
+      dayOfWeek: [''],
+      sortByDifficultyDesc: [false]
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadPlans();
+
+    // Listen to changes in the form to auto-search
+    this.searchForm.valueChanges.pipe(
+      debounceTime(400),
+      distinctUntilChanged()
+    ).subscribe(() => {
+      this.loadPlans();
+    });
+  }
+
+  loadPlans() {
+    this.loading = true;
+    const formVal = this.searchForm.value;
+    const cat = formVal.category !== '' ? Number(formVal.category) : undefined;
+    const day = formVal.dayOfWeek !== '' ? Number(formVal.dayOfWeek) : undefined;
+
+    this.workoutPlanService.searchPublicPlans(
+      formVal.searchTerm || undefined,
+      cat,
+      undefined,
+      day,
+      formVal.sortByDifficultyDesc
+    ).subscribe({
+      next: (data) => {
+        this.plans = data;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
+    });
+  }
+
+  onUsePlan(plan: WorkoutPlan) {
+    this.workoutPlanService.setCurrentPlan(plan.id).subscribe(() => {
+      alert('Plan is now set as your current plan!');
+    });
+  }
+
+  onFavoritePlan(plan: WorkoutPlan) {
+    this.workoutPlanService.addFavoritePlan(plan.id).subscribe(() => {
+      alert('Plan added to favorites!');
+    });
+  }
+
+  onDetails(plan: WorkoutPlan) {
+    this.router.navigate(['/workouts', plan.id]);
+  }
+}

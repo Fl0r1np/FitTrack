@@ -42,7 +42,11 @@ export const routes: Routes = [
       },
       {
         path: 'workouts',
-        loadComponent: () => import('./domain/workouts/workouts').then(c => c.Workouts)
+        loadComponent: () => import('./domain/workouts/workouts.component').then(c => c.WorkoutsComponent)
+      },
+      {
+        path: 'workouts/:id',
+        loadComponent: () => import('./domain/workouts/workout-plan-details/workout-plan-details.component').then(c => c.WorkoutPlanDetailsComponent)
       },
       {
         path: 'progress',
