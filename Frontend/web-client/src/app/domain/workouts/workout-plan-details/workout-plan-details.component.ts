@@ -5,6 +5,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../services/workout-plan.service';
 import { ExerciseService } from '../../../services/exercise.service';
 import { AuthService } from '../../../services/auth.service';
+import { ToastService } from '../../../services/toast.service';
+import { ConfirmService } from '../../../services/confirm.service';
 import { WorkoutPlanDetail, Exercise } from '../models/workout.model';
 
 @Component({
@@ -40,6 +42,8 @@ export class WorkoutPlanDetailsComponent implements OnInit {
     private workoutPlanService: WorkoutPlanService,
     private exerciseService: ExerciseService,
     private authService: AuthService,
+    private toastService: ToastService,
+    private confirmService: ConfirmService,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef
   ) {}
@@ -146,8 +150,11 @@ export class WorkoutPlanDetailsComponent implements OnInit {
     });
   }
 
-  deleteDay(dayId: number) {
-    if (!this.plan || !confirm('Are you sure you want to delete this day?')) return;
+  async deleteDay(dayId: number) {
+    if (!this.plan) return;
+    const confirmed = await this.confirmService.confirm('Are you sure you want to delete this day?', 'Delete Day');
+    if (!confirmed) return;
+    
     this.workoutPlanService.deleteWorkoutDay(this.plan.id, dayId).subscribe({
       next: () => {
         this.loadPlan();
@@ -182,8 +189,11 @@ export class WorkoutPlanDetailsComponent implements OnInit {
     });
   }
 
-  deleteExercise(dayId: number, exerciseId: number) {
-    if (!this.plan || !confirm('Remove this exercise?')) return;
+  async deleteExercise(dayId: number, exerciseId: number) {
+    if (!this.plan) return;
+    const confirmed = await this.confirmService.confirm('Remove this exercise?', 'Delete Exercise');
+    if (!confirmed) return;
+
     this.workoutPlanService.deleteExerciseFromDay(this.plan.id, dayId, exerciseId).subscribe({
       next: () => {
         this.loadPlan();

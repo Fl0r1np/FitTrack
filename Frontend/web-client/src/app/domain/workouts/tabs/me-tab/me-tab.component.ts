@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../../services/workout-plan.service';
 import { ToastService } from '../../../../services/toast.service';
+import { ConfirmService } from '../../../../services/confirm.service';
 import { WorkoutPlan, WorkoutPlanDetail } from '../../models/workout.model';
 import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
 import { Observable, forkJoin, of } from 'rxjs';
@@ -24,6 +25,7 @@ export class MeTabComponent implements OnInit {
   constructor(
     private workoutPlanService: WorkoutPlanService,
     private toastService: ToastService,
+    private confirmService: ConfirmService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
@@ -77,8 +79,9 @@ export class MeTabComponent implements OnInit {
     });
   }
 
-  onDeleteOwnPlan(plan: WorkoutPlan) {
-    if (confirm('Are you sure you want to delete this plan?')) {
+  async onDeleteOwnPlan(plan: WorkoutPlan) {
+    const confirmed = await this.confirmService.confirm('Are you sure you want to delete this plan?', 'Delete Plan');
+    if (confirmed) {
       this.workoutPlanService.deleteWorkoutPlan(plan.id).subscribe({
         next: () => {
           this.toastService.show('Plan deleted.', 'info');
