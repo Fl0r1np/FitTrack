@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../../services/workout-plan.service';
+import { ToastService } from '../../../../services/toast.service';
 import { WorkoutPlan, WorkoutPlanDetail } from '../../models/workout.model';
 import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
 import { Observable, forkJoin, of } from 'rxjs';
@@ -22,6 +23,7 @@ export class MeTabComponent implements OnInit {
 
   constructor(
     private workoutPlanService: WorkoutPlanService,
+    private toastService: ToastService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
@@ -58,25 +60,28 @@ export class MeTabComponent implements OnInit {
   }
 
   onUnselectCurrent() {
-    this.workoutPlanService.unselectCurrentPlan().subscribe(() => {
-      this.currentPlan = null;
-      this.cdr.detectChanges();
+    this.workoutPlanService.unselectCurrentPlan().subscribe({
+      next: () => {
+        this.toastService.show('Current plan unselected.', 'info');
+        this.loadData();
+      }
     });
   }
 
   onRemoveFavorite(plan: WorkoutPlan) {
-    this.workoutPlanService.removeFavoritePlan(plan.id).subscribe(() => {
-      this.favoritePlans = this.favoritePlans.filter(p => p.id !== plan.id);
-      this.cdr.detectChanges();
+    this.workoutPlanService.removeFavoritePlan(plan.id).subscribe({
+      next: () => {
+        this.toastService.show('Removed from favorites.', 'info');
+        this.loadData();
+      }
     });
   }
 
   onDeleteOwnPlan(plan: WorkoutPlan) {
     if (confirm('Are you sure you want to delete this plan?')) {
-      this.workoutPlanService.deleteWorkoutPlan(plan.id).subscribe(() => {
-        this.ownPlans = this.ownPlans.filter(p => p.id !== plan.id);
-        // If it was the current plan or in favorites, reload to be safe
-        if (this.currentPlan?.id === plan.id || this.favoritePlans.some(p => p.id === plan.id)) {
+      this.workoutPlanService.deleteWorkoutPlan(plan.id).subscribe({
+        next: () => {
+          this.toastService.show('Plan deleted.', 'info');
           this.loadData();
         }
       });
@@ -84,8 +89,11 @@ export class MeTabComponent implements OnInit {
   }
 
   onSelectPlan(plan: WorkoutPlan) {
-    this.workoutPlanService.setCurrentPlan(plan.id).subscribe(() => {
-      this.loadData(); // reload to get the newly selected plan
+    this.workoutPlanService.setCurrentPlan(plan.id).subscribe({
+      next: () => {
+        this.toastService.show('Plan selected as current.');
+        this.loadData();
+      }
     });
   }
 }

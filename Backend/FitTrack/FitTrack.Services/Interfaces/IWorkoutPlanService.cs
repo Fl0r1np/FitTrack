@@ -66,7 +66,7 @@ namespace FitTrack.Services.Interfaces
         /// <returns>
         /// Returns a <see cref="Task{List{WorkoutPlanResponse}}"> representing the asynchronous operation, containing a list of workout plans that match the search criteria.
         /// </returns>
-        Task<List<WorkoutPlanResponse>> SearchPublicWorkoutPlansAsync(Guid userId, string searchTerm, string category, Guid? authorId, int? dayOfWeek, bool sortByDifficultyDesc, int skip, int take);
+        Task<List<WorkoutPlanResponse>> SearchPublicWorkoutPlansAsync(Guid userId, string? searchTerm, string? category, Guid? authorId, int? dayOfWeek, bool sortByDifficultyDesc, int skip, int take);
 
         /// <summary>
         /// Gets the list of workout plans that the specified user has marked as favorites.

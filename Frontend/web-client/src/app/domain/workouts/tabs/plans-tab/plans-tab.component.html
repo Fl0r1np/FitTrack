@@ -61,9 +61,12 @@
         *ngFor="let plan of plans" 
         [plan]="plan"
         [showUse]="true"
-        [showFavorite]="true"
+        [isCurrent]="currentPlanId === plan.id"
+        [showFavorite]="!favoritePlanIds.has(plan.id)"
+        [showUnfavorite]="favoritePlanIds.has(plan.id)"
         (onUse)="onUsePlan($event)"
         (onFavorite)="onFavoritePlan($event)"
+        (onUnfavorite)="onUnfavoritePlan($event)"
         (onDetails)="onDetails($event)">
       </app-workout-plan-card>
     </div>

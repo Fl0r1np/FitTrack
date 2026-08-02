@@ -30,7 +30,7 @@ namespace FitTrack.Web.Controllers
         /// Searches public workout plans based on the provided criteria.
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> SearchPublicWorkoutPlans([FromQuery] string searchTerm, [FromQuery] string category, [FromQuery] Guid? authorId, [FromQuery] int? dayOfWeek, [FromQuery] bool sortByDifficultyDesc = false, [FromQuery] int skip = 0, [FromQuery] int take = 10)
+        public async Task<IActionResult> SearchPublicWorkoutPlans([FromQuery] string? searchTerm, [FromQuery] string? category, [FromQuery] Guid? authorId, [FromQuery] int? dayOfWeek, [FromQuery] bool sortByDifficultyDesc = false, [FromQuery] int skip = 0, [FromQuery] int take = 10)
         {
             Guid userId = User.Identity?.IsAuthenticated == true ? GetUserId() : Guid.Empty;
             var result = await _workoutPlanService.SearchPublicWorkoutPlansAsync(userId, searchTerm, category, authorId, dayOfWeek, sortByDifficultyDesc, skip, take);

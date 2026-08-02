@@ -78,7 +78,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         }
 
         public async Task<List<WorkoutPlan>> SearchPublicWorkoutPlansAsync(
-            string searchTerm, 
+            string? searchTerm, 
             WorkoutCategory? category, 
             Guid? authorId, 
             int? dayOfWeek, 

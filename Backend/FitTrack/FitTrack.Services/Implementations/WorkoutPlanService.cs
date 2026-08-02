@@ -150,8 +150,8 @@ namespace FitTrack.Services.Implementations
 
         public async Task<List<WorkoutPlanResponse>> SearchPublicWorkoutPlansAsync(
             Guid userId, 
-            string searchTerm, 
-            string category, 
+            string? searchTerm, 
+            string? category, 
             Guid? authorId, 
             int? dayOfWeek, 
             bool sortByDifficultyDesc, 

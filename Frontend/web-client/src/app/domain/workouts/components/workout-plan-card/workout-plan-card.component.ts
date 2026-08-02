@@ -19,6 +19,7 @@ export class WorkoutPlanCardComponent {
   @Input() showDetails = true;
   @Input() showFavorite = false;
   @Input() showUnfavorite = false;
+  @Input() isCurrent = false;
   
   // Custom label for the remove button (e.g. "Unselect", "Remove from Favorites", "Delete")
   @Input() removeLabel = 'Remove';
