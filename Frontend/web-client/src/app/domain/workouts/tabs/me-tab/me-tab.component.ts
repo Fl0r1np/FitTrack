@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { WorkoutPlanService } from '../../../../services/workout-plan.service';
 import { WorkoutPlan, WorkoutPlanDetail } from '../../models/workout.model';
 import { WorkoutPlanCardComponent } from '../../components/workout-plan-card/workout-plan-card.component';
 import { Observable, forkJoin, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, defaultIfEmpty } from 'rxjs/operators';
 
 @Component({
   selector: 'app-me-tab',
@@ -22,7 +22,8 @@ export class MeTabComponent implements OnInit {
 
   constructor(
     private workoutPlanService: WorkoutPlanService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -35,15 +36,19 @@ export class MeTabComponent implements OnInit {
       current: this.workoutPlanService.getCurrentPlan().pipe(catchError(() => of(null))),
       favorites: this.workoutPlanService.getFavoritePlans().pipe(catchError(() => of([]))),
       authored: this.workoutPlanService.getAuthoredPlans().pipe(catchError(() => of([])))
-    }).subscribe({
+    }).pipe(defaultIfEmpty(null)).subscribe({
       next: (result) => {
-        this.currentPlan = result.current;
-        this.favoritePlans = result.favorites;
-        this.ownPlans = result.authored;
+        if (result) {
+          this.currentPlan = result.current;
+          this.favoritePlans = result.favorites;
+          this.ownPlans = result.authored;
+        }
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -55,12 +60,14 @@ export class MeTabComponent implements OnInit {
   onUnselectCurrent() {
     this.workoutPlanService.unselectCurrentPlan().subscribe(() => {
       this.currentPlan = null;
+      this.cdr.detectChanges();
     });
   }
 
   onRemoveFavorite(plan: WorkoutPlan) {
     this.workoutPlanService.removeFavoritePlan(plan.id).subscribe(() => {
       this.favoritePlans = this.favoritePlans.filter(p => p.id !== plan.id);
+      this.cdr.detectChanges();
     });
   }
 

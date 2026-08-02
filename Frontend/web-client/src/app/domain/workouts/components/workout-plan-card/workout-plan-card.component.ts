@@ -31,8 +31,11 @@ export class WorkoutPlanCardComponent {
   @Output() onUnfavorite = new EventEmitter<WorkoutPlan>();
 
   // Helper method to convert enum value to string if needed
-  getCategoryName(category: number): string {
+  getCategoryName(category: any): string {
+    if (typeof category === 'string') {
+      return category.replace(/([A-Z])/g, ' $1').trim();
+    }
     const categories = ['Hypertrophy', 'Strength', 'Endurance', 'Weight Loss', 'General Fitness', 'Flexibility'];
-    return categories[category] || 'Unknown';
+    return categories[category as number] || 'Unknown';
   }
 }

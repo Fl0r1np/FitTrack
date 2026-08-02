@@ -15,7 +15,17 @@ namespace FitTrack.DataAccess.Mappers
                 ExerciseId = entityModel.ExerciseId,
                 Sets = entityModel.Sets,
                 SetOrder = entityModel.SetOrder,
-                Reps = entityModel.Reps
+                Reps = entityModel.Reps,
+                Exercise = entityModel.Exercise != null ? new Exercise
+                {
+                    Id = entityModel.Exercise.Id,
+                    Name = entityModel.Exercise.Name,
+                    Description = entityModel.Exercise.Description,
+                    TargetMuscleGroup = entityModel.Exercise.TargetMuscleGroup,
+                    DifficultyLevel = entityModel.Exercise.DifficultyLevel,
+                    ImageUrl = entityModel.Exercise.ImageUrl,
+                    VideoUrl = entityModel.Exercise.VideoUrl
+                } : null
             };
         }
 

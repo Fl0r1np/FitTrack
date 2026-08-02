@@ -70,7 +70,17 @@ namespace FitTrack.Services.Implementations
                         ExerciseId = e.ExerciseId,
                         Sets = e.Sets,
                         SetOrder = e.SetOrder,
-                        Reps = e.Reps
+                        Reps = e.Reps,
+                        Exercise = e.Exercise != null ? new ExerciseResponse
+                        {
+                            Id = e.Exercise.Id,
+                            Name = e.Exercise.Name,
+                            Description = e.Exercise.Description,
+                            TargetMuscleGroup = e.Exercise.TargetMuscleGroup,
+                            DifficultyLevel = e.Exercise.DifficultyLevel,
+                            ImageUrl = e.Exercise.ImageUrl,
+                            VideoUrl = e.Exercise.VideoUrl
+                        } : null
                     }).ToList() ?? new List<WorkoutDayExerciseResponse>()
                 }).ToList() ?? new List<WorkoutDayResponse>()
             };

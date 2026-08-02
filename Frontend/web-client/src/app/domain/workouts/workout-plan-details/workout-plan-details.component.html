@@ -1,10 +1,22 @@
-<div class="details-page" *ngIf="plan">
+<div class="details-page">
   <div class="page-header">
     <button class="back-btn" (click)="goBack()">← Back</button>
   </div>
 
-  <!-- Base Info Section -->
-  <div class="base-info-card glassmorphism">
+  <div *ngIf="loading" class="loading-state">
+    Loading workout plan details...
+  </div>
+
+  <div *ngIf="errorMsg" class="error-state glassmorphism">
+    <h3>Error</h3>
+    <p>{{ errorMsg }}</p>
+    <button class="btn-primary" (click)="loadPlan()">Retry</button>
+  </div>
+
+  <!-- Main Content wrapped in ng-container to guarantee 'plan' is not null -->
+  <ng-container *ngIf="!loading && !errorMsg && plan">
+    <!-- Base Info Section -->
+    <div class="base-info-card glassmorphism">
     <div *ngIf="!isEditingBase">
       <div class="header-row">
         <h1 class="plan-name">{{ plan.name }}</h1>
@@ -13,6 +25,7 @@
       <p class="plan-desc">{{ plan.description || 'No description' }}</p>
       
       <div class="tags">
+        <span class="badge category-badge">{{ getCategoryName(plan.category) }}</span>
         <span class="badge">Level {{ plan.difficultyLevel }}</span>
         <span class="badge" *ngIf="plan.isPublic">Public</span>
       </div>
@@ -103,8 +116,7 @@
         <div class="exercises-list" *ngIf="day.exercises.length > 0">
           <div class="exercise-item" *ngFor="let ex of day.exercises">
             <div class="ex-info">
-              <strong>{{ ex.exercise?.name }}</strong>
-              <span class="ex-meta">{{ ex.sets }} sets × {{ ex.reps }} reps</span>
+              <strong>{{ ex.exercise?.name }}:</strong> {{ ex.sets }} sets × {{ ex.reps }} reps
             </div>
             <button *ngIf="isOwner" class="btn-delete-sm" (click)="deleteExercise(day.id, ex.id)">Remove</button>
           </div>
@@ -119,12 +131,21 @@
           <button *ngIf="addingExerciseToDayId !== day.id" class="btn-add-sm" (click)="openAddExercise(day.id)">+ Add Exercise</button>
           
           <form *ngIf="addingExerciseToDayId === day.id" [formGroup]="exerciseForm" (ngSubmit)="saveExercise(day.id)" class="inline-add-form">
-            <select formControlName="exerciseId" class="form-control inline-input ex-select">
-              <option value="" disabled>Select Exercise</option>
-              <option *ngFor="let globalEx of exercises" [ngValue]="globalEx.id">{{ globalEx.name }}</option>
-            </select>
-            <input type="number" formControlName="sets" class="form-control inline-input sm-input" placeholder="Sets" title="Sets">
-            <input type="number" formControlName="reps" class="form-control inline-input sm-input" placeholder="Reps" title="Reps">
+            <div class="input-group-col">
+              <label>Exercise</label>
+              <select formControlName="exerciseId" class="form-control inline-input ex-select">
+                <option value="" disabled>Select Exercise</option>
+                <option *ngFor="let globalEx of exercises" [ngValue]="globalEx.id">{{ globalEx.name }}</option>
+              </select>
+            </div>
+            <div class="input-group-col">
+              <label>Sets</label>
+              <input type="number" formControlName="sets" class="form-control inline-input sm-input" placeholder="Sets" title="Sets">
+            </div>
+            <div class="input-group-col">
+              <label>Reps</label>
+              <input type="number" formControlName="reps" class="form-control inline-input sm-input" placeholder="Reps" title="Reps">
+            </div>
             
             <div class="inline-actions">
               <button type="button" class="btn-cancel-sm" (click)="addingExerciseToDayId = null">Cancel</button>
@@ -135,5 +156,6 @@
       </div>
     </div>
 
-  </div>
+    </div>
+  </ng-container>
 </div>

@@ -70,6 +70,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             var em = await _context.Set<WorkoutPlanEM>()
                 .Include(p => p.WorkoutDays)
                     .ThenInclude(d => d.WorkoutExercises)
+                        .ThenInclude(e => e.Exercise)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.Id == id && !p.IsDeleted);
             
@@ -151,6 +152,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                 .Include(up => up.WorkoutPlan)
                     .ThenInclude(p => p.WorkoutDays)
                         .ThenInclude(d => d.WorkoutExercises)
+                            .ThenInclude(e => e.Exercise)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(up => up.UserId == userId && up.IsSelected && !up.IsDeleted && !up.WorkoutPlan.IsDeleted);
 

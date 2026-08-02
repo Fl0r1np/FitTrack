@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,6 +19,9 @@ export class WorkoutPlanDetailsComponent implements OnInit {
   plan: WorkoutPlanDetail | null = null;
   exercises: Exercise[] = [];
   
+  loading = true;
+  errorMsg: string | null = null;
+
   isOwner = false;
   isEditingBase = false;
   baseForm!: FormGroup;
@@ -37,14 +40,24 @@ export class WorkoutPlanDetailsComponent implements OnInit {
     private workoutPlanService: WorkoutPlanService,
     private exerciseService: ExerciseService,
     private authService: AuthService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.planId = Number(this.route.snapshot.paramMap.get('id'));
     this.loadPlan();
 
-    this.exerciseService.getPublicExercises().subscribe(ex => this.exercises = ex);
+    this.exerciseService.getPublicExercises().subscribe({
+      next: ex => {
+        this.exercises = ex;
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to load public exercises', err);
+        this.cdr.detectChanges();
+      }
+    });
 
     this.baseForm = this.fb.group({
       name: ['', Validators.required],
@@ -68,10 +81,22 @@ export class WorkoutPlanDetailsComponent implements OnInit {
   }
 
   loadPlan() {
-    this.workoutPlanService.getWorkoutPlan(this.planId).subscribe(p => {
-      this.plan = p;
-      const currentUserId = this.authService.getUserId();
-      this.isOwner = p.authorId === currentUserId;
+    this.loading = true;
+    this.errorMsg = null;
+    this.workoutPlanService.getWorkoutPlan(this.planId).subscribe({
+      next: p => {
+        this.plan = p;
+        const currentUserId = this.authService.getUserId();
+        this.isOwner = p.authorId === currentUserId;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to load plan', err);
+        this.errorMsg = 'Failed to load the workout plan. Please try again.';
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -86,51 +111,88 @@ export class WorkoutPlanDetailsComponent implements OnInit {
       isPublic: this.plan.isPublic
     });
     this.isEditingBase = true;
+    this.cdr.detectChanges();
   }
 
   saveBaseInfo() {
     if (this.baseForm.invalid) return;
-    this.workoutPlanService.updateWorkoutPlan(this.planId, this.baseForm.value).subscribe(() => {
-      this.isEditingBase = false;
-      this.loadPlan();
+    this.workoutPlanService.updateWorkoutPlan(this.planId, this.baseForm.value).subscribe({
+      next: () => {
+        this.plan = { ...this.plan!, ...this.baseForm.value };
+        this.isEditingBase = false;
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Update failed', err);
+        this.cdr.detectChanges();
+      }
     });
   }
 
   // --- Days ---
   saveDay() {
-    if (this.dayForm.invalid) return;
-    this.workoutPlanService.addWorkoutDay(this.planId, this.dayForm.value).subscribe(() => {
-      this.showAddDayForm = false;
-      this.dayForm.reset({ dayOfWeek: 1 });
-      this.loadPlan();
+    if (this.dayForm.invalid || !this.plan) return;
+    this.workoutPlanService.addWorkoutDay(this.plan.id, this.dayForm.value).subscribe({
+      next: () => {
+        this.loadPlan();
+        this.showAddDayForm = false;
+        this.dayForm.reset({ dayOfWeek: 1 });
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to add day', err);
+        this.cdr.detectChanges();
+      }
     });
   }
 
   deleteDay(dayId: number) {
-    if (confirm('Are you sure you want to remove this day?')) {
-      this.workoutPlanService.deleteWorkoutDay(this.planId, dayId).subscribe(() => {
+    if (!this.plan || !confirm('Are you sure you want to delete this day?')) return;
+    this.workoutPlanService.deleteWorkoutDay(this.plan.id, dayId).subscribe({
+      next: () => {
         this.loadPlan();
-      });
-    }
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to delete day', err);
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   // --- Exercises ---
   openAddExercise(dayId: number) {
     this.addingExerciseToDayId = dayId;
     this.exerciseForm.reset({ sets: 3, reps: 10, setOrder: 1 });
+    this.cdr.detectChanges();
   }
 
   saveExercise(dayId: number) {
-    if (this.exerciseForm.invalid) return;
-    this.workoutPlanService.addExerciseToDay(this.planId, dayId, this.exerciseForm.value).subscribe(() => {
-      this.addingExerciseToDayId = null;
-      this.loadPlan();
+    if (this.exerciseForm.invalid || !this.plan) return;
+    this.workoutPlanService.addExerciseToDay(this.plan.id, dayId, this.exerciseForm.value).subscribe({
+      next: () => {
+        this.loadPlan();
+        this.addingExerciseToDayId = null;
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to add exercise', err);
+        this.cdr.detectChanges();
+      }
     });
   }
 
   deleteExercise(dayId: number, exerciseId: number) {
-    this.workoutPlanService.deleteExerciseFromDay(this.planId, dayId, exerciseId).subscribe(() => {
-      this.loadPlan();
+    if (!this.plan || !confirm('Remove this exercise?')) return;
+    this.workoutPlanService.deleteExerciseFromDay(this.plan.id, dayId, exerciseId).subscribe({
+      next: () => {
+        this.loadPlan();
+        this.cdr.detectChanges();
+      },
+      error: err => {
+        console.error('Failed to remove exercise', err);
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -142,5 +204,13 @@ export class WorkoutPlanDetailsComponent implements OnInit {
   getDayName(day: number): string {
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     return days[day] || 'Unknown';
+  }
+
+  getCategoryName(category: any): string {
+    if (typeof category === 'string') {
+      return category.replace(/([A-Z])/g, ' $1').trim();
+    }
+    const categories = ['Hypertrophy', 'Strength', 'Endurance', 'Weight Loss', 'General Fitness', 'Flexibility'];
+    return categories[category as number] || 'Unknown';
   }
 }

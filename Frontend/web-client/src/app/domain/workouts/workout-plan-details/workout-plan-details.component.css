@@ -145,6 +145,18 @@
   padding: 0.75rem 1rem;
   border-radius: 8px;
 }
+.tags { display: flex; gap: 0.5rem; }
+.badge { 
+  background: rgba(255,255,255,0.1); 
+  padding: 0.3rem 0.8rem; 
+  border-radius: 20px; 
+  font-size: 0.85rem; 
+  color: #fbbf24;
+}
+.category-badge {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+}
 .ex-info strong { color: white; margin-right: 1rem; }
 .ex-meta { color: #94a3b8; font-size: 0.9rem; }
 .btn-delete-sm { background: none; border: none; color: #f87171; font-size: 0.8rem; cursor: pointer; }
@@ -159,16 +171,55 @@
 
 .inline-add-form {
   display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  flex-wrap: wrap;
-  background: rgba(0,0,0,0.2);
-  padding: 0.75rem;
+  gap: 1rem;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
   border-radius: 8px;
+  margin-top: 1rem;
 }
-.inline-input { padding: 0.5rem; }
-.ex-select { flex: 2; min-width: 150px; }
-.sm-input { flex: 1; max-width: 80px; text-align: center; }
-.inline-actions { display: flex; gap: 0.5rem; }
+.input-group-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.input-group-col label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+.inline-input { padding: 0.4rem 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; }
+.ex-select { min-width: 150px; }
+.sm-input { width: 80px; }
+.inline-actions { display: flex; gap: 0.5rem; align-items: center; padding-bottom: 0.2rem; }
 .btn-cancel-sm { background: none; border: none; color: #94a3b8; cursor: pointer; }
 .btn-save-sm { background: var(--green); border: none; color: white; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; }
+
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+  color: #94a3b8;
+}
+.error-state {
+  text-align: center;
+  padding: 3rem;
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+.error-state h3 {
+  margin-top: 0;
+}
+.error-state .btn-primary {
+  margin-top: 1rem;
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.error-state .btn-primary:hover {
+  background: rgba(248, 113, 113, 0.25);
+}

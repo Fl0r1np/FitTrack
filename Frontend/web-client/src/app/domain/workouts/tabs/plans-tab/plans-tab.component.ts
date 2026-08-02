@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -22,7 +22,8 @@ export class PlansTabComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private workoutPlanService: WorkoutPlanService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
     this.searchForm = this.fb.group({
       searchTerm: [''],
@@ -60,9 +61,11 @@ export class PlansTabComponent implements OnInit {
       next: (data) => {
         this.plans = data;
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -70,12 +73,14 @@ export class PlansTabComponent implements OnInit {
   onUsePlan(plan: WorkoutPlan) {
     this.workoutPlanService.setCurrentPlan(plan.id).subscribe(() => {
       alert('Plan is now set as your current plan!');
+      this.cdr.detectChanges();
     });
   }
 
   onFavoritePlan(plan: WorkoutPlan) {
     this.workoutPlanService.addFavoritePlan(plan.id).subscribe(() => {
       alert('Plan added to favorites!');
+      this.cdr.detectChanges();
     });
   }
 
