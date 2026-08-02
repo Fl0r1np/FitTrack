@@ -11,6 +11,7 @@ using FitTrack.Domain.Entities;
 using FitTrack.Services.Implementations;
 using FitTrack.Services.Interfaces;
 using FitTrack.Web.Middleware;
+using FitTrack.DataAccess.Seeders;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -65,6 +66,7 @@ try
     builder.Services.AddScoped<IUserGoalService, UserGoalService>();
     builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
     builder.Services.AddScoped<IWorkoutPlanService, WorkoutPlanService>();
+    builder.Services.AddScoped<DataSeeder>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
@@ -274,6 +276,12 @@ builder.Services.AddControllers();
     app.MapControllers();
 
     Log.Information("FitTrack API started. Listening for requests...");
+
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+        await seeder.SeedAsync();
+    }
 
     app.Run();
 
