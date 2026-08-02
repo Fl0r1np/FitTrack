@@ -84,7 +84,8 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             int? dayOfWeek, 
             bool sortByDifficultyDesc,
             int skip, 
-            int take)
+            int take,
+            Guid? excludeAuthorId = null)
         {
             var query = _context.Set<WorkoutPlanEM>()
                 .Include(p => p.WorkoutDays)
@@ -104,6 +105,11 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             if (authorId.HasValue)
             {
                 query = query.Where(p => p.AuthorId == authorId.Value);
+            }
+
+            if (excludeAuthorId.HasValue)
+            {
+                query = query.Where(p => p.AuthorId != excludeAuthorId.Value);
             }
 
             if (dayOfWeek.HasValue)

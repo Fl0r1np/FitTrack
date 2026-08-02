@@ -64,7 +64,8 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
             int? dayOfWeek, 
             bool sortByDifficultyDesc,
             int skip, 
-            int take);
+            int take,
+            Guid? excludeAuthorId = null);
 
         /// <summary>
         /// Gets the favorite workout plans of a specific user.

@@ -167,7 +167,7 @@ namespace FitTrack.Services.Implementations
                 enumCategory = parsedCategory;
             }
 
-            var plans = await _planRepo.SearchPublicWorkoutPlansAsync(searchTerm, enumCategory, authorId, dayOfWeek, sortByDifficultyDesc, skip, take);
+            var plans = await _planRepo.SearchPublicWorkoutPlansAsync(searchTerm, enumCategory, authorId, dayOfWeek, sortByDifficultyDesc, skip, take, userId);
             var result = plans.Select(MapToResponse).ToList();
 
             _logger.LogInformation("Successfully retrieved {Count} public workout plans.", result.Count);
