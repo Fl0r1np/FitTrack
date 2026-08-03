@@ -256,7 +256,8 @@ builder.Services.AddControllers();
         });
         options.AddFixedWindowLimiter("ChatPolicy", opt =>
         {
-            opt.PermitLimit = 5;
+            var chatPermitLimit = builder.Configuration.GetValue<int>("RateLimiting:ChatPolicy:PermitLimit", 15);
+            opt.PermitLimit = chatPermitLimit;
             opt.Window = TimeSpan.FromMinutes(1);
             opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             opt.QueueLimit = 2;

@@ -83,7 +83,13 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
         error: (err) => {
           this.isLoading = false;
           console.error(err);
-          this.messages.push({ role: 'Assistant', content: JSON.stringify({ message: 'Sorry, I encountered an error connecting to the server.' }) });
+          
+          let errorMessage = 'Sorry, I encountered an error connecting to the server.';
+          if (err?.error?.message) {
+            errorMessage = err.error.message;
+          }
+
+          this.messages.push({ role: 'Assistant', content: JSON.stringify({ message: errorMessage }) });
           this.saveState();
           this.cdr.detectChanges();
         }
