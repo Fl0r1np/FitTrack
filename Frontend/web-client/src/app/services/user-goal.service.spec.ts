@@ -3,7 +3,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { UserGoalService } from './user-goal.service';
 import { AuthService } from './auth.service';
 import { ConfigService } from './ConfigService';
-import { UserGoalStatus, UserGoalType } from '../domain/progress/progress.models';
+import { UserGoalStatus, UserGoalType } from '../domain/progress/models';
 
 describe('UserGoalService', () => {
   let service: UserGoalService;

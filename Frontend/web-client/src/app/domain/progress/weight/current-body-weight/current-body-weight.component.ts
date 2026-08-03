@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BodyWeightService } from '../../../../services/body-weight.service';
-import { BodyWeightRecord } from '../../progress.models';
+import { BodyWeightRecord } from '../../models';
 import { Subscription } from 'rxjs';
 
 @Component({

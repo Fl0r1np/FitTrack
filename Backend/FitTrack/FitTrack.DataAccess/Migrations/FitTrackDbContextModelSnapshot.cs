@@ -297,7 +297,7 @@ namespace FitTrack.DataAccess.Migrations
                     b.Property<int>("ExerciseId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Resp")
+                    b.Property<int>("Reps")
                         .HasColumnType("int");
 
                     b.Property<int>("SetOrder")

@@ -11,6 +11,7 @@ using FitTrack.Domain.Entities;
 using FitTrack.Services.Implementations;
 using FitTrack.Services.Interfaces;
 using FitTrack.Web.Middleware;
+using FitTrack.DataAccess.Seeders;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -44,12 +45,19 @@ try
     builder.Services.AddScoped<IEntityMapper<User, UserEM>, UserMapper>();
     builder.Services.AddScoped<IEntityMapper<UserBodyWeight, UserBodyWeightEM>, UserBodyWeightMapper>();
     builder.Services.AddScoped<IEntityMapper<UserGoal, UserGoalEM>, UserGoalMapper>();
+    builder.Services.AddScoped<IEntityMapper<WorkoutPlan, WorkoutPlanEM>, WorkoutPlanMapper>();
+    builder.Services.AddScoped<IEntityMapper<WorkoutDay, WorkoutDayEM>, WorkoutDayMapper>();
+    builder.Services.AddScoped<IEntityMapper<Exercise, ExerciseEM>, ExerciseMapper>();
+    builder.Services.AddScoped<IEntityMapper<WorkoutDayExercise, WorkoutDayExercisesEM>, WorkoutDayExerciseMapper>();
+    builder.Services.AddScoped<IEntityMapper<UserWorkoutPlan, UserWorkoutPlansEM>, UserWorkoutPlanMapper>();
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
     builder.Services.AddScoped<IUserRepository, UserRepository>();
     builder.Services.AddScoped<IUserWeightRepository, UserWeightRepository>();
     builder.Services.AddScoped<IUserGoalRepository, UserGoalRepository>();
+    builder.Services.AddScoped<IWorkoutPlanRepository, WorkoutPlanRepository>();
+    builder.Services.AddScoped<IExerciseRepository, ExerciseRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
@@ -57,6 +65,9 @@ try
     builder.Services.AddScoped<IUserWeightService, UserWeightService>();
     builder.Services.AddScoped<IUserGoalService, UserGoalService>();
     builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
+    builder.Services.AddScoped<IWorkoutPlanService, WorkoutPlanService>();
+    builder.Services.AddScoped<IExerciseService, ExerciseService>();
+    builder.Services.AddScoped<DataSeeder>();
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
@@ -66,6 +77,12 @@ try
     builder.Services.AddScoped<AbstractValidator<ChangePasswordRequest>, ChangePasswordRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<CreateUserGoalRequest>, CreateUserGoalRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<UpdateUserGoalStatusRequest>, UpdateUserGoalStatusRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<CreateWorkoutPlanRequest>, CreateWorkoutPlanRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateWorkoutPlanRequest>, UpdateWorkoutPlanRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<AddWorkoutDayRequest>, AddWorkoutDayRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateWorkoutDayRequest>, UpdateWorkoutDayRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<AddExerciseToDayRequest>, AddExerciseToDayRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<UpdateExerciseInDayRequest>, UpdateExerciseInDayRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
@@ -261,6 +278,12 @@ builder.Services.AddControllers();
 
     Log.Information("FitTrack API started. Listening for requests...");
 
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+        await seeder.SeedAsync();
+    }
+
     app.Run();
 
 }
@@ -277,3 +300,5 @@ finally
 {
     Log.CloseAndFlush();
 }
+
+public partial class Program { }

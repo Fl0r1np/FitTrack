@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, map, tap, throwError } from 'rxjs';
-import { ApiError, LoginRequest, UserInfo, AuthResponse } from '../domain/auth/auth.models';
+import { ApiError, LoginRequest, UserInfo, AuthResponse } from '../domain/auth/models';
 import { ConfigService } from './ConfigService';
 
 @Injectable({

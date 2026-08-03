@@ -1,0 +1,161 @@
+<div class="details-page">
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    Loading workout plan details...
+  </div>
+
+  <div *ngIf="errorMsg" class="error-state glassmorphism">
+    <h3>Error</h3>
+    <p>{{ errorMsg }}</p>
+    <button class="btn-primary" (click)="loadPlan()">Retry</button>
+  </div>
+
+  <!-- Main Content wrapped in ng-container to guarantee 'plan' is not null -->
+  <ng-container *ngIf="!loading && !errorMsg && plan">
+    <!-- Base Info Section -->
+    <div class="base-info-card glassmorphism">
+    <div *ngIf="!isEditingBase">
+      <div class="header-row">
+        <h1 class="plan-name">{{ plan.name }}</h1>
+        <button *ngIf="isOwner" class="btn-edit" (click)="editBaseInfo()">Edit Info</button>
+      </div>
+      <p class="plan-desc">{{ plan.description || 'No description' }}</p>
+      
+      <div class="tags">
+        <span class="badge category-badge">{{ getCategoryName(plan.category) }}</span>
+        <span class="badge">Level {{ plan.difficultyLevel }}</span>
+        <span class="badge" *ngIf="plan.isPublic">Public</span>
+      </div>
+    </div>
+
+    <!-- Edit Form for Base Info -->
+    <form *ngIf="isEditingBase" [formGroup]="baseForm" (ngSubmit)="saveBaseInfo()" class="edit-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" formControlName="name" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea formControlName="description" class="form-control" rows="2"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Category</label>
+          <select formControlName="category" class="form-control">
+            <option [ngValue]="0">Hypertrophy</option>
+            <option [ngValue]="1">Strength</option>
+            <option [ngValue]="2">Endurance</option>
+            <option [ngValue]="3">Weight Loss</option>
+            <option [ngValue]="4">General Fitness</option>
+            <option [ngValue]="5">Flexibility</option>
+          </select>
+        </div>
+        <div class="form-group half">
+          <label>Level (1-5)</label>
+          <input type="number" formControlName="difficultyLevel" class="form-control">
+        </div>
+      </div>
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isPublic"> Public Plan
+        </label>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-cancel" (click)="isEditingBase = false">Cancel</button>
+        <button type="submit" class="btn-save">Save Info</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Workout Days Section -->
+  <div class="days-section">
+    <div class="section-header">
+      <h2>Workout Days</h2>
+      <button *ngIf="isOwner && !showAddDayForm" class="btn-add" (click)="showAddDayForm = true">+ Add Day</button>
+    </div>
+
+    <!-- Add Day Form -->
+    <form *ngIf="showAddDayForm" [formGroup]="dayForm" (ngSubmit)="saveDay()" class="add-day-form glassmorphism">
+      <h4>Add New Day</h4>
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Name (e.g. Push Day)</label>
+          <input type="text" formControlName="name" class="form-control">
+        </div>
+        <div class="form-group half">
+          <label>Day of Week</label>
+          <select formControlName="dayOfWeek" class="form-control">
+            <option [ngValue]="1">Monday</option>
+            <option [ngValue]="2">Tuesday</option>
+            <option [ngValue]="3">Wednesday</option>
+            <option [ngValue]="4">Thursday</option>
+            <option [ngValue]="5">Friday</option>
+            <option [ngValue]="6">Saturday</option>
+            <option [ngValue]="0">Sunday</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-cancel" (click)="showAddDayForm = false">Cancel</button>
+        <button type="submit" class="btn-save">Add Day</button>
+      </div>
+    </form>
+
+    <!-- List of Days -->
+    <div class="days-list">
+      <div *ngFor="let day of plan.workoutDays" class="day-card glassmorphism">
+        <div class="day-header">
+          <h3>{{ day.name }} <span class="day-badge">{{ getDayName(day.dayOfWeek) }}</span></h3>
+          <button *ngIf="isOwner" class="btn-delete" (click)="deleteDay(day.id)">&times;</button>
+        </div>
+
+        <!-- Exercises List -->
+        <div class="exercises-list" *ngIf="day.exercises.length > 0">
+          <div class="exercise-item" *ngFor="let ex of day.exercises">
+            <div class="ex-info">
+              <strong>{{ ex.exercise?.name }}:</strong> {{ ex.sets }} sets × {{ ex.reps }} reps
+            </div>
+            <button *ngIf="isOwner" class="btn-delete-sm" (click)="deleteExercise(day.id, ex.id)">Remove</button>
+          </div>
+        </div>
+
+        <div *ngIf="day.exercises.length === 0" class="empty-exercises">
+          No exercises added yet.
+        </div>
+
+        <!-- Add Exercise Button / Form -->
+        <div *ngIf="isOwner" class="add-exercise-section">
+          <button *ngIf="addingExerciseToDayId !== day.id" class="btn-add-sm" (click)="openAddExercise(day.id)">+ Add Exercise</button>
+          
+          <form *ngIf="addingExerciseToDayId === day.id" [formGroup]="exerciseForm" (ngSubmit)="saveExercise(day.id)" class="inline-add-form">
+            <div class="input-group-col">
+              <label>Exercise</label>
+              <select formControlName="exerciseId" class="form-control inline-input ex-select">
+                <option value="" disabled>Select Exercise</option>
+                <option *ngFor="let globalEx of exercises" [ngValue]="globalEx.id">{{ globalEx.name }}</option>
+              </select>
+            </div>
+            <div class="input-group-col">
+              <label>Sets</label>
+              <input type="number" formControlName="sets" class="form-control inline-input sm-input" placeholder="Sets" title="Sets">
+            </div>
+            <div class="input-group-col">
+              <label>Reps</label>
+              <input type="number" formControlName="reps" class="form-control inline-input sm-input" placeholder="Reps" title="Reps">
+            </div>
+            
+            <div class="inline-actions">
+              <button type="button" class="btn-cancel-sm" (click)="addingExerciseToDayId = null">Cancel</button>
+              <button type="submit" class="btn-save-sm">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </ng-container>
+</div>

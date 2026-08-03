@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { AddUserWeightRequest, BodyWeightRecord, BodyWeightStats } from '../domain/progress/progress.models';
+import { AddUserWeightRequest, BodyWeightRecord, BodyWeightStats } from '../domain/progress/models';
 import { environment } from '../../environments/environment';
 
 @Injectable({

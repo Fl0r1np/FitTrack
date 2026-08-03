@@ -1,4 +1,5 @@
-﻿using System.Net;
+using FitTrack.Common.Exceptions;
+using System.Net;
 using System.Text.Json;
 
 namespace FitTrack.Web.Middleware
@@ -38,6 +39,18 @@ namespace FitTrack.Web.Middleware
             }
             catch (Exception ex)
             {
+                if (ex is NotFoundException notFoundEx)
+                {
+                    await WriteErrorResponseAsync(context, HttpStatusCode.NotFound, notFoundEx.Message);
+                    return;
+                }
+                
+                if (ex is ForbiddenException forbiddenEx)
+                {
+                    await WriteErrorResponseAsync(context, HttpStatusCode.Forbidden, forbiddenEx.Message);
+                    return;
+                }
+
                 // Log the full exception details 
                 _logger.LogError(
                     ex,
@@ -47,7 +60,7 @@ namespace FitTrack.Web.Middleware
                     context.TraceIdentifier
                 );
 
-                await WriteErrorResponseAsync(context);
+                await WriteErrorResponseAsync(context, HttpStatusCode.InternalServerError, "An unexpected error occurred. Please try again later.");
             }
         }
 
@@ -60,16 +73,15 @@ namespace FitTrack.Web.Middleware
         /// <returns>
         /// Completes the task of writing the error response to the HTTP context.
         /// </returns>
-        private static async Task WriteErrorResponseAsync(HttpContext context)
+        private static async Task WriteErrorResponseAsync(HttpContext context, HttpStatusCode statusCode, string message)
         {
             context.Response.ContentType = "application/json";
-            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            context.Response.StatusCode = (int)statusCode;
             
             var response = new
             {
                 statusCode = context.Response.StatusCode,
-                message = "An unexpected error occurred. Please try again later."
-                
+                message = message
             };
 
             var json = JsonSerializer.Serialize(response, new JsonSerializerOptions

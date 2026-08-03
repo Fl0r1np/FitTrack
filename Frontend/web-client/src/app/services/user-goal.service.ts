@@ -8,7 +8,7 @@ import {
   UpdateGoalStatusRequest, 
   UserGoal, 
   UserGoalStats 
-} from '../domain/progress/progress.models';
+} from '../domain/progress/models';
 import { forkJoin } from 'rxjs';
 
 @Injectable({

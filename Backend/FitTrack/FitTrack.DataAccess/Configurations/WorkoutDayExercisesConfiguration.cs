@@ -26,7 +26,7 @@ namespace FitTrack.DataAccess.Configurations
             builder.Property(wde => wde.SetOrder)
                 .IsRequired();
 
-            builder.Property(wde => wde.Resp)
+            builder.Property(wde => wde.Reps)
                 .IsRequired();
 
             // Relationships
