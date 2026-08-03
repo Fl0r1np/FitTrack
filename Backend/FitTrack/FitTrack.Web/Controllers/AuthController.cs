@@ -59,7 +59,6 @@ namespace FitTrack.Web.Controllers
             {
                 return BadRequest(new { message = ex.Message, errors = ex.Errors });
             }
-
         }
 
         [HttpPost("login")]
@@ -86,8 +85,6 @@ namespace FitTrack.Web.Controllers
                 // Standard HTTP for authentication failure is 401 Unauthorized
                 return Unauthorized(new { message = ex.Message, errors = ex.Errors });
             }
-          
-
         }
 
 
