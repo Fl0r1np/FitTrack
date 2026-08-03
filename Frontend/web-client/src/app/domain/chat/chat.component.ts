@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewChecked, 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
+import { marked } from 'marked';
 import { ChatService } from '../../services/chat.service';
 import { ConfirmService } from '../../services/confirm.service';
 import { ChatMessage, ParsedChatResponse } from './models';
@@ -132,9 +133,14 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
       } else if (cleanContent.startsWith('```')) {
         cleanContent = cleanContent.replace(/^```\s*/, '').replace(/\s*```$/, '');
       }
-      return JSON.parse(cleanContent);
+      
+      const parsed = JSON.parse(cleanContent) as ParsedChatResponse;
+      if (parsed.message) {
+        parsed.message = marked.parse(parsed.message, { async: false }) as string;
+      }
+      return parsed;
     } catch (e) {
-      return { message: content };
+      return { message: marked.parse(content, { async: false }) as string };
     }
   }
 
