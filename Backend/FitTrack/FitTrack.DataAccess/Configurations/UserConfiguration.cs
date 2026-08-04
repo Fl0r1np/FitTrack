@@ -13,7 +13,7 @@ namespace FitTrack.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<UserEM> builder)
         {
-            
+
             // Table name
             builder.ToTable("Users");
 

@@ -21,7 +21,7 @@ namespace FitTrack.Common.Exceptions
         {
             Errors = errors ?? Array.Empty<string>();
         }
-        
+
         protected CustomException(string message, Exception innerException)
             : base(message, innerException)
         {

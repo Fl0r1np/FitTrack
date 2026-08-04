@@ -11,7 +11,7 @@ import { WorkoutPlan } from '../../models/';
 })
 export class WorkoutPlanCardComponent {
   @Input() plan!: WorkoutPlan;
-  
+
   // Controls which buttons are visible
   @Input() showUse = false;
   @Input() showRemove = false;
@@ -20,10 +20,10 @@ export class WorkoutPlanCardComponent {
   @Input() showFavorite = false;
   @Input() showUnfavorite = false;
   @Input() isCurrent = false;
-  
+
   // Custom label for the remove button (e.g. "Unselect", "Remove from Favorites", "Delete")
   @Input() removeLabel = 'Remove';
-  
+
   @Output() onUse = new EventEmitter<WorkoutPlan>();
   @Output() onRemove = new EventEmitter<WorkoutPlan>();
   @Output() onSelect = new EventEmitter<WorkoutPlan>();

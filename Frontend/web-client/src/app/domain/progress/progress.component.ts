@@ -12,8 +12,8 @@ import { Observable, map } from 'rxjs';
   selector: 'app-progress',
   standalone: true,
   imports: [
-    CommonModule, 
-    UserGoalsPanelComponent, 
+    CommonModule,
+    UserGoalsPanelComponent,
     CreateGoalModalComponent,
     AddBodyWeightComponent,
     CurrentBodyWeightComponent,

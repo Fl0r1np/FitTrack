@@ -13,7 +13,7 @@ import { BodyWeightService } from '../../../../services/body-weight.service';
 export class AddBodyWeightComponent {
   @Output() close = new EventEmitter<void>();
   @Input() isModal = true;
-  
+
   weightForm: FormGroup;
   isLoading = false;
   errorMessage = '';

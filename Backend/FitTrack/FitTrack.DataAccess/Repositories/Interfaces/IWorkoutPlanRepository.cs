@@ -58,12 +58,12 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// Returns a list of <see cref="WorkoutPlan"/> objects that match the search criteria. If no plans are found, an empty list is returned.
         /// </returns>
         Task<List<WorkoutPlan>> SearchPublicWorkoutPlansAsync(
-            string? searchTerm, 
-            WorkoutCategory? category, 
-            Guid? authorId, 
-            int? dayOfWeek, 
+            string? searchTerm,
+            WorkoutCategory? category,
+            Guid? authorId,
+            int? dayOfWeek,
             bool sortByDifficultyDesc,
-            int skip, 
+            int skip,
             int take,
             Guid? excludeAuthorId = null);
 

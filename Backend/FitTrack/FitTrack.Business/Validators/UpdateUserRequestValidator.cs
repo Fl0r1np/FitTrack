@@ -22,10 +22,9 @@ namespace FitTrack.Business.Validators
 
             RuleFor(x => x.FitnessLevel)
                 .IsInEnum().WithMessage("Invalid fitness level.");
-                
+
             RuleFor(x => x.Gender)
                 .IsInEnum().WithMessage("Gender must be one of the following values: Male, Female, Other.");
         }
     }
 }
- 

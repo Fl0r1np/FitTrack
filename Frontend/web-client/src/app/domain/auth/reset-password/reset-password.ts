@@ -35,7 +35,7 @@ export class ResetPassword implements OnInit {
   isSubmitting = false;
   apiError: ApiError | null = null;
   isSuccess = false;
-  
+
   email: string = '';
   code: string = '';
 
@@ -56,7 +56,7 @@ export class ResetPassword implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.email = params['email'] || '';
       this.code = params['code'] || '';
-      
+
       if (!this.email || !this.code) {
         this.apiError = { message: 'Invalid reset link.', errors: ['Missing email or code parameters. Please use the link sent to your email.'] };
         this.cdr.detectChanges();

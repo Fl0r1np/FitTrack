@@ -3,11 +3,11 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, map, of, tap, switchMap } from 'rxjs';
 import { AuthService } from './auth.service';
 import { ConfigService } from './ConfigService';
-import { 
-  CreateGoalRequest, 
-  UpdateGoalStatusRequest, 
-  UserGoal, 
-  UserGoalStats 
+import {
+  CreateGoalRequest,
+  UpdateGoalStatusRequest,
+  UserGoal,
+  UserGoalStats
 } from '../domain/progress/models';
 import { forkJoin } from 'rxjs';
 

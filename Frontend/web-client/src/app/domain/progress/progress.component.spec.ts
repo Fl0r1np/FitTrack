@@ -11,7 +11,7 @@ describe('Progress', () => {
       imports: [Progress, HttpClientTestingModule]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(Progress);
     component = fixture.componentInstance;
     fixture.detectChanges();

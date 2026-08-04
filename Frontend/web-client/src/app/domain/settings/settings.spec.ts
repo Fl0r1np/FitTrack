@@ -77,7 +77,7 @@ describe('Settings', () => {
       });
       // The mismatch validator is at the form group level
       expect(component.passwordForm.errors?.['mismatch']).toBe(true);
-      
+
       component.passwordForm.patchValue({
         confirmNewPassword: 'password123'
       });
@@ -87,39 +87,39 @@ describe('Settings', () => {
 
     it('should call changePassword when form is valid and save is clicked', async () => {
       vi.useFakeTimers();
-      
+
       component.passwordForm.patchValue({
         currentPassword: 'OldPassword123!',
         newPassword: 'NewPassword123!',
         confirmNewPassword: 'NewPassword123!'
       });
-      
+
       component.savePasswordChange();
-      
+
       expect(mockUserService.changePassword).toHaveBeenCalledWith({
         currentPassword: 'OldPassword123!',
         newPassword: 'NewPassword123!'
       });
       expect(component.passwordSuccess).toBe(true);
-      
+
       // Simulate timeout for logout redirect
       vi.advanceTimersByTime(2000);
       expect(mockAuthService.logout).toHaveBeenCalled();
-      
+
       vi.useRealTimers();
     });
 
     it('should show error when changePassword fails', () => {
       mockUserService.changePassword.mockReturnValue(throwError(() => ({ message: 'Wrong password' })));
-      
+
       component.passwordForm.patchValue({
         currentPassword: 'OldPassword123!',
         newPassword: 'NewPassword123!',
         confirmNewPassword: 'NewPassword123!'
       });
-      
+
       component.savePasswordChange();
-      
+
       expect(component.passwordError).toBe('Wrong password');
     });
   });

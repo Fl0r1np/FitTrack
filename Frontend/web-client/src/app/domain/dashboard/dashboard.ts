@@ -37,7 +37,7 @@ export class Dashboard {
       return FitnessLevel[numLevel];
     }
     if (typeof level === 'string' && isNaN(numLevel)) {
-      return level; 
+      return level;
     }
     return 'Unknown';
   }

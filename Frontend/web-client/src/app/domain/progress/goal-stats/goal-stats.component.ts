@@ -14,7 +14,7 @@ export class GoalStatsComponent {
 
   get pieChartGradient(): string {
     if (!this.stats || !this.stats.goalTypeBreakdown || this.stats.totalGoals === 0) return '';
-    
+
     let currentAngle = 0;
     const gradients = [];
     const colors = ['#34d399', '#3b82f6', '#c084fc', '#f59e0b', '#ef4444'];
@@ -39,11 +39,11 @@ export class GoalStatsComponent {
     const legend = [];
     for (const [type, count] of Object.entries(this.stats.goalTypeBreakdown)) {
       if (count > 0) {
-        legend.push({ 
+        legend.push({
           type: type.replace(/([A-Z])/g, ' $1').trim(), // Add space before capital letters
-          count, 
-          color: colors[i % colors.length], 
-          percentage: Math.round((count / this.stats.totalGoals) * 100) 
+          count,
+          color: colors[i % colors.length],
+          percentage: Math.round((count / this.stats.totalGoals) * 100)
         });
         i++;
       }

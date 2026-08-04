@@ -41,7 +41,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         {
             if (em == null) return null;
             var plan = _planMapper.ToDomain(em);
-            
+
             if (em.WorkoutDays != null)
             {
                 plan.WorkoutDays = em.WorkoutDays.Select(d => {
@@ -73,17 +73,17 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                         .ThenInclude(e => e.Exercise)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(p => p.Id == id && !p.IsDeleted);
-            
+
             return MapToDomainFully(em);
         }
 
         public async Task<List<WorkoutPlan>> SearchPublicWorkoutPlansAsync(
-            string? searchTerm, 
-            WorkoutCategory? category, 
-            Guid? authorId, 
-            int? dayOfWeek, 
+            string? searchTerm,
+            WorkoutCategory? category,
+            Guid? authorId,
+            int? dayOfWeek,
             bool sortByDifficultyDesc,
-            int skip, 
+            int skip,
             int take,
             Guid? excludeAuthorId = null)
         {
@@ -96,7 +96,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             {
                 query = query.Where(p => p.Name.Contains(searchTerm) || p.Description.Contains(searchTerm));
             }
-            
+
             if (category.HasValue)
             {
                 query = query.Where(p => p.Category == category.Value);

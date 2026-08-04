@@ -20,7 +20,7 @@ export class WorkoutPlanDetailsComponent implements OnInit {
   planId!: number;
   plan: WorkoutPlanDetail | null = null;
   exercises: Exercise[] = [];
-  
+
   loading = true;
   errorMsg: string | null = null;
 
@@ -154,7 +154,7 @@ export class WorkoutPlanDetailsComponent implements OnInit {
     if (!this.plan) return;
     const confirmed = await this.confirmService.confirm('Are you sure you want to delete this day?', 'Delete Day');
     if (!confirmed) return;
-    
+
     this.workoutPlanService.deleteWorkoutDay(this.plan.id, dayId).subscribe({
       next: () => {
         this.loadPlan();

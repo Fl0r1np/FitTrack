@@ -39,11 +39,11 @@ export class ChatService {
 
   sendMessage(prompt: string, history: ChatMessage[]): Observable<ChatResponse> {
     const request: ChatRequest = { prompt, history };
-    
+
     if (this.abortController) {
       this.abortController.abort();
     }
-    
+
     // We create a new AbortController for each request to allow cancellation
     // However, since Angular's HttpClient doesn't natively take an AbortSignal in older versions,
     // we use standard RxJS takeUntil pattern in the component, or we can just rely on component unsubscription.

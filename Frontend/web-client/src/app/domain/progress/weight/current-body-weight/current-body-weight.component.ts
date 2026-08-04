@@ -20,7 +20,7 @@ export class CurrentBodyWeightComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     // Initial fetch
     this.weightService.loadWeightHistory().subscribe();
-    
+
     this.sub = this.weightService.currentWeight$.subscribe(weight => {
       this.currentWeight = weight;
     });

@@ -46,7 +46,7 @@ namespace FitTrack.Tests.Unit
             // Arrange
             var userId = Guid.NewGuid();
             var request = new AddUserWeightRequest { WeightKg = 0 }; // Invalid
-            
+
             // Act & Assert
             var ex = await Assert.ThrowsAsync<CustomValidationException>(() => _service.RecordWeightAsync(userId, request));
             Assert.Contains("Weight must be greater than 0.", ex.Errors);
@@ -58,10 +58,10 @@ namespace FitTrack.Tests.Unit
             // Arrange
             var userId = Guid.NewGuid();
             var request = new AddUserWeightRequest { WeightKg = 80 };
-            
+
             var futureDate = DateTime.UtcNow.AddMinutes(5);
             var lastRecord = new UserBodyWeight { RecordedAt = futureDate };
-            
+
             _mockRepository.Setup(r => r.GetLastWeightRecordAsync(userId)).ReturnsAsync(lastRecord);
 
             // Act & Assert

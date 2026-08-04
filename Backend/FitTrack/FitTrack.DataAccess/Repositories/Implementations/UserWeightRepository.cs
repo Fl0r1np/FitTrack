@@ -21,7 +21,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
         public UserWeightRepository(
             ILogger<UserWeightRepository> logger,
-            FitTrackDbContext context, 
+            FitTrackDbContext context,
             IEntityMapper<UserBodyWeight, UserBodyWeightEM> mapper)
         {
             _logger = logger;
@@ -63,7 +63,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             {
                 // Warning
                 _logger.LogWarning("An error occurred while adding a weight record for user {UserId}.", weightDomain.UserId);
-                
+
                 await transaction.RollbackAsync();
                 throw new UserWeightRepositoryException("An error occurred while adding the weight record.", new List<string> { ex.Message });
             }

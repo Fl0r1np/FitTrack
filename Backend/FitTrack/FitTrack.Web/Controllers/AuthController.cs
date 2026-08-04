@@ -73,7 +73,7 @@ namespace FitTrack.Web.Controllers
                 {
                     return BadRequest(new { message = "Login failed." });
                 }
-                
+
                 return Ok(result);
             }
             catch (CustomValidationException ex)
@@ -92,7 +92,7 @@ namespace FitTrack.Web.Controllers
         public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
         {
             await _authService.ForgotPasswordAsync(request.Email);
-            
+
             return Ok(new { message = "If an account with this email exists, a password reset link has been sent." });
         }
 
@@ -103,7 +103,7 @@ namespace FitTrack.Web.Controllers
             try
             {
                 await _authService.ResetPasswordAsync(request.Email, request.ResetCode, request.NewPassword);
-                
+
                 return Ok(new { message = "Password has been reset successfully." });
             }
             catch (AuthRepositoryException ex)

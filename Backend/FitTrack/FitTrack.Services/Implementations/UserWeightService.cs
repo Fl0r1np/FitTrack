@@ -53,9 +53,9 @@ namespace FitTrack.Services.Implementations
             if (lastRecord != null && recordedAt <= lastRecord.RecordedAt)
             {
                 _logger.LogWarning("RecordedAt validation failed. Request date {ReqDate} is not strictly greater than last record date {LastDate}", recordedAt, lastRecord.RecordedAt);
-                throw new CustomValidationException("Validation failed", new List<string> 
-                { 
-                    $"The recorded date must be strictly after the most recent recorded date ({lastRecord.RecordedAt:O})." 
+                throw new CustomValidationException("Validation failed", new List<string>
+                {
+                    $"The recorded date must be strictly after the most recent recorded date ({lastRecord.RecordedAt:O})."
                 });
             }
 

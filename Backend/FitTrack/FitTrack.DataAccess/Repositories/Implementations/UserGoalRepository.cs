@@ -50,7 +50,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             var goalEm = await _context.Set<UserGoalEM>()
                 .AsNoTracking()
                 .FirstOrDefaultAsync(g => g.Id == id && g.UserId == userId);
-            
+
             return _mapper.ToDomain(goalEm);
         }
 
@@ -59,7 +59,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             var activeGoalEm = await _context.Set<UserGoalEM>()
                 .AsNoTracking()
                 .FirstOrDefaultAsync(g => g.UserId == userId && g.Status == UserGoalStatus.Active);
-            
+
             return _mapper.ToDomain(activeGoalEm);
         }
 

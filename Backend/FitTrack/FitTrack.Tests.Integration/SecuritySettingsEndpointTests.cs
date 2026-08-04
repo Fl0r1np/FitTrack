@@ -1,7 +1,7 @@
 using FitTrack.Business.DTOs.Requests;
 using FitTrack.Common.Exceptions;
 using FitTrack.Services.Interfaces;
-using FitTrack.Web; 
+using FitTrack.Web;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
@@ -25,7 +25,7 @@ namespace FitTrack.Tests.Integration
         {
             var testScheme = "FakeScheme";
             var principal = new ClaimsPrincipal();
-            
+
             // Check if we want to simulate an unauthorized user
             if (!context.Request.Headers.ContainsKey("Authorization"))
             {
@@ -35,7 +35,7 @@ namespace FitTrack.Tests.Integration
             principal.AddIdentity(new ClaimsIdentity(new[] {
                 new Claim(ClaimTypes.NameIdentifier, "11111111-1111-1111-1111-111111111111")
             }, testScheme));
-            
+
             return await Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal,
                 new AuthenticationProperties(), testScheme)));
         }

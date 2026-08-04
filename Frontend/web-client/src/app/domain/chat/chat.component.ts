@@ -18,14 +18,14 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
   messages: ChatMessage[] = [];
   userInput: string = '';
   isLoading: boolean = false;
-  
+
   @ViewChild('chatScrollContainer') private chatScrollContainer!: ElementRef;
-  
+
   private destroy$ = new Subject<void>();
   private cancelRequest$ = new Subject<void>();
 
   constructor(
-    private chatService: ChatService, 
+    private chatService: ChatService,
     private confirmService: ConfirmService,
     private cdr: ChangeDetectorRef
   ) {}
@@ -33,7 +33,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
   ngOnInit(): void {
     this.messages = this.chatService.getHistory();
   }
-  
+
   ngAfterViewChecked(): void {
     this.scrollToBottom();
   }
@@ -51,11 +51,11 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
 
     const prompt = this.userInput;
     this.userInput = ''; // clear input
-    
+
     // Add user message to UI
     this.messages.push({ role: 'User', content: prompt });
     this.saveState();
-    
+
     this.isLoading = true;
     this.cdr.detectChanges();
 
@@ -76,7 +76,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
             // fallback if json parse fails
             parsedResponse = { message: response.message || 'Error parsing response.' };
           }
-          
+
           this.messages.push({ role: 'Assistant', content: JSON.stringify(parsedResponse) });
           this.saveState();
           this.cdr.detectChanges();
@@ -84,7 +84,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
         error: (err) => {
           this.isLoading = false;
           console.error(err);
-          
+
           let errorMessage = 'Sorry, I encountered an error connecting to the server.';
           if (err?.error?.message) {
             errorMessage = err.error.message;
@@ -96,7 +96,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
         }
       });
   }
-  
+
   cancelProcessing(): void {
     if (this.isLoading) {
       this.cancelRequest$.next();
@@ -112,14 +112,14 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
       'Are you sure you want to clear the chat history?',
       'Clear Chat'
     );
-    
+
     if (isConfirmed) {
       this.messages = [];
       this.chatService.clearHistory();
       this.cdr.detectChanges();
     }
   }
-  
+
   private saveState(): void {
     this.chatService.saveHistory(this.messages);
   }
@@ -133,7 +133,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
       } else if (cleanContent.startsWith('```')) {
         cleanContent = cleanContent.replace(/^```\s*/, '').replace(/\s*```$/, '');
       }
-      
+
       const parsed = JSON.parse(cleanContent) as ParsedChatResponse;
       if (parsed.message) {
         parsed.message = marked.parse(parsed.message, { async: false }) as string;

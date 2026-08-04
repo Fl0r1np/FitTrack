@@ -1,0 +1,27 @@
+repos:
+  # 1. Standard Git Hooks (Basic formatting)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace # Removes extra spaces at the end of lines
+      - id: end-of-file-fixer   # Ensures files end with a single newline character
+
+  # 2. Markdown Linter (Enforces good Markdown formatting)
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.41.0
+    hooks:
+      - id: markdownlint
+        args: ["--fix"] # Automatically fixes minor formatting issues where possible
+        # Optional: Uncomment the next line to ONLY target your ADR folder
+        # files: ^docs?/adr/.*\.md$
+        exclude: '(\.github/|council/)'
+
+  # 3. Spell Checker (Finds typos in your records)
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.3.0
+    hooks:
+      - id: codespell
+        # Add 'flyes' (must be lowercase) to your ignored words list
+        args: ["--ignore-words-list", "adr,adrs,flyes"]
+        # Exclude specific files or folders using a Regular Expression
+        exclude: 'package-lock\.json'

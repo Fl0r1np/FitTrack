@@ -13,8 +13,8 @@ namespace FitTrack.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<UserWorkoutPlansEM> builder)
         {
-            
-            // Table name   
+
+            // Table name
             builder.ToTable("UserWorkoutPlans");
 
             // Primary key

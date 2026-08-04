@@ -146,11 +146,11 @@
   border-radius: 8px;
 }
 .tags { display: flex; gap: 0.5rem; }
-.badge { 
-  background: rgba(255,255,255,0.1); 
-  padding: 0.3rem 0.8rem; 
-  border-radius: 20px; 
-  font-size: 0.85rem; 
+.badge {
+  background: rgba(255,255,255,0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
   color: #fbbf24;
 }
 .category-badge {

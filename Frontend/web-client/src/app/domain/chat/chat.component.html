@@ -18,7 +18,7 @@
   </div>
 
   <div class="chat-messages" #chatScrollContainer>
-    
+
     <!-- Initial Greeting if no messages -->
     <div class="message assistant" *ngIf="messages.length === 0">
       <div class="message-content">
@@ -28,7 +28,7 @@
 
     <!-- Messages Loop -->
     <ng-container *ngFor="let msg of messages">
-      
+
       <!-- USER MESSAGE -->
       <div class="message user" *ngIf="msg.role === 'User'">
         <div class="message-content">
@@ -41,7 +41,7 @@
         <div class="message-content">
           <ng-container *ngIf="parseAssistantMessage(msg.content) as parsedMsg">
             <p [innerHTML]="parsedMsg.message"></p>
-            
+
             <!-- Suggested Workout Table -->
             <div class="workout-suggestion" *ngIf="parsedMsg.suggestedWorkout && parsedMsg.suggestedWorkout.length > 0">
               <h6>Suggested Workout</h6>
@@ -69,7 +69,7 @@
           </ng-container>
         </div>
       </div>
-      
+
     </ng-container>
 
     <!-- Loading Indicator -->
@@ -83,18 +83,18 @@
 
   <div class="chat-input-area">
     <div class="input-wrapper">
-      <textarea 
-        class="chat-input" 
-        [(ngModel)]="userInput" 
+      <textarea
+        class="chat-input"
+        [(ngModel)]="userInput"
         (keyup.enter)="$event.preventDefault(); sendMessage()"
         placeholder="Ask Joey for a workout plan or fitness advice..."
         [disabled]="isLoading">
       </textarea>
-      
+
       <button class="send-btn" type="button" (click)="sendMessage()" *ngIf="!isLoading" [disabled]="!userInput.trim()">
         Send
       </button>
-      
+
       <button class="cancel-btn" type="button" (click)="cancelProcessing()" *ngIf="isLoading">
         Cancel
       </button>

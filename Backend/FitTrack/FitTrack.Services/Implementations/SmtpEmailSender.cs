@@ -71,7 +71,7 @@ namespace FitTrack.Services.Implementations
         /// A string representing the recipient's email address.
         /// </param>
         /// <param name="subject">
-        /// A string representing the subject of the email.   
+        /// A string representing the subject of the email.
         /// </param>
         /// <param name="htmlBody">
         /// A string representing the HTML content of the email body.

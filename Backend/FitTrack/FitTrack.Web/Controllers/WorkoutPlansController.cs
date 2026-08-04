@@ -22,7 +22,7 @@ namespace FitTrack.Web.Controllers
 
         private Guid GetUserId()
         {
-            return Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier) 
+            return Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)
                 ?? throw new UnauthorizedAccessException("User ID claim not found."));
         }
 

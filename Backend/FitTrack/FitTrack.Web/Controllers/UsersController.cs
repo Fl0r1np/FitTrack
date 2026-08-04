@@ -21,7 +21,7 @@ namespace FitTrack.Web.Controllers
         private readonly IAuthService _authService;
 
         public UsersController(
-            IUserService userService, 
+            IUserService userService,
             IUserWeightService userWeightService,
             IAuthService authService
             )
@@ -156,7 +156,7 @@ namespace FitTrack.Web.Controllers
         private bool IsUserAuthorizedForAction(Guid requestedId)
         {
             var loggedInUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            
+
             if (string.IsNullOrEmpty(loggedInUserId))
             {
                 return false;

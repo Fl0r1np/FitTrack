@@ -125,7 +125,7 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         /// </param>
         /// <returns>
         /// Returns a <see cref="Task{String}"/> representing the asynchronous operation, with the user's email address as the result.
-        /// </returns>  
+        /// </returns>
         Task<string> GetUserEmailByIdAsync(string userId);
     }
 }
