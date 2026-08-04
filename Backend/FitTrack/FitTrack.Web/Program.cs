@@ -21,6 +21,9 @@ using Microsoft.OpenApi.Models;
 using Serilog;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using Microsoft.SemanticKernel;
+using Microsoft.SemanticKernel.ChatCompletion;
+using FitTrack.Services.Plugins;
 
 
 // Bootstrap logger
@@ -67,7 +70,25 @@ try
     builder.Services.AddScoped<IEmailService, SmtpEmailSender>();
     builder.Services.AddScoped<IWorkoutPlanService, WorkoutPlanService>();
     builder.Services.AddScoped<IExerciseService, ExerciseService>();
+    builder.Services.AddScoped<IChatbotService, ChatbotService>();
     builder.Services.AddScoped<DataSeeder>();
+
+    builder.Services.AddTransient<Kernel>(sp =>
+    {
+        var kernelBuilder = Kernel.CreateBuilder();
+        kernelBuilder.AddGoogleAIGeminiChatCompletion("gemini-3.6-flash", sp.GetRequiredService<IConfiguration>()["Gemini:ApiKey"] ?? "DUMMY_KEY");
+        var workoutRepo = sp.GetRequiredService<IWorkoutPlanRepository>();
+        var exerciseRepo = sp.GetRequiredService<IExerciseRepository>();
+        kernelBuilder.Plugins.AddFromObject(new FitnessPlugin(workoutRepo, exerciseRepo));
+        
+        return kernelBuilder.Build();
+    });
+    
+    builder.Services.AddTransient<IChatCompletionService>(sp => 
+    {
+        var kernel = sp.GetRequiredService<Kernel>();
+        return kernel.GetRequiredService<IChatCompletionService>();
+    });
 
     // Register the validators
     builder.Services.AddScoped<AbstractValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
@@ -83,6 +104,8 @@ try
     builder.Services.AddScoped<AbstractValidator<UpdateWorkoutDayRequest>, UpdateWorkoutDayRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<AddExerciseToDayRequest>, AddExerciseToDayRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<UpdateExerciseInDayRequest>, UpdateExerciseInDayRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<FitTrack.Business.DTOs.Dto.ChatMessageDto>, ChatMessageDtoValidator>();
+    builder.Services.AddScoped<AbstractValidator<ChatRequest>, ChatRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
@@ -227,6 +250,14 @@ builder.Services.AddControllers();
         options.AddFixedWindowLimiter("AuthPolicy", opt =>
         {
             opt.PermitLimit = 5;
+            opt.Window = TimeSpan.FromMinutes(1);
+            opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            opt.QueueLimit = 2;
+        });
+        options.AddFixedWindowLimiter("ChatPolicy", opt =>
+        {
+            var chatPermitLimit = builder.Configuration.GetValue<int>("RateLimiting:ChatPolicy:PermitLimit", 15);
+            opt.PermitLimit = chatPermitLimit;
             opt.Window = TimeSpan.FromMinutes(1);
             opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             opt.QueueLimit = 2;

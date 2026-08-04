@@ -1,4 +1,5 @@
 using FitTrack.Common.Exceptions;
+using Microsoft.SemanticKernel;
 using System.Net;
 using System.Text.Json;
 
@@ -48,6 +49,19 @@ namespace FitTrack.Web.Middleware
                 if (ex is ForbiddenException forbiddenEx)
                 {
                     await WriteErrorResponseAsync(context, HttpStatusCode.Forbidden, forbiddenEx.Message);
+                    return;
+                }
+
+                if (ex is HttpOperationException httpEx)
+                {
+                    if (httpEx.StatusCode == HttpStatusCode.TooManyRequests)
+                    {
+                        await WriteErrorResponseAsync(context, HttpStatusCode.TooManyRequests, "You have exceeded the maximum number of prompts per minute. Please wait a moment and try again.");
+                    }
+                    else
+                    {
+                        await WriteErrorResponseAsync(context, HttpStatusCode.BadGateway, "The AI service is currently unavailable or returned an error.");
+                    }
                     return;
                 }
 

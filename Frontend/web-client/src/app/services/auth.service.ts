@@ -88,6 +88,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('joey_chat_history'); // Clear chat history on logout
     this.currentUserSubject.next(null);
   }
 

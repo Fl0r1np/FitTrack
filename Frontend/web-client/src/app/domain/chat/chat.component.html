@@ -1,0 +1,103 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="header-info">
+      <div class="joey-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+      </div>
+      <div>
+        <h2>Joey</h2>
+        <span class="status-indicator">
+          <span class="dot" [class.active]="!isLoading" [class.thinking]="isLoading"></span>
+          <small>{{ isLoading ? 'Joey is thinking...' : 'Online' }}</small>
+        </span>
+      </div>
+    </div>
+    <button class="clear-btn" (click)="clearChat()" *ngIf="messages.length > 0" title="Clear Chat">
+      Clear
+    </button>
+  </div>
+
+  <div class="chat-messages" #chatScrollContainer>
+    
+    <!-- Initial Greeting if no messages -->
+    <div class="message assistant" *ngIf="messages.length === 0">
+      <div class="message-content">
+        <p>Hello there, I am your fitness buddy, Joey! How can I help you today?</p>
+      </div>
+    </div>
+
+    <!-- Messages Loop -->
+    <ng-container *ngFor="let msg of messages">
+      
+      <!-- USER MESSAGE -->
+      <div class="message user" *ngIf="msg.role === 'User'">
+        <div class="message-content">
+          <p>{{ msg.content }}</p>
+        </div>
+      </div>
+
+      <!-- ASSISTANT MESSAGE -->
+      <div class="message assistant" *ngIf="msg.role === 'Assistant'">
+        <div class="message-content">
+          <ng-container *ngIf="parseAssistantMessage(msg.content) as parsedMsg">
+            <p [innerHTML]="parsedMsg.message"></p>
+            
+            <!-- Suggested Workout Table -->
+            <div class="workout-suggestion" *ngIf="parsedMsg.suggestedWorkout && parsedMsg.suggestedWorkout.length > 0">
+              <h6>Suggested Workout</h6>
+              <div class="table-responsive">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Exercise</th>
+                      <th>Sets</th>
+                      <th>Reps</th>
+                      <th>Rest</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let ex of parsedMsg.suggestedWorkout">
+                      <td><strong>{{ ex.exercise }}</strong></td>
+                      <td>{{ ex.sets }}</td>
+                      <td>{{ ex.reps }}</td>
+                      <td>{{ ex.rest }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      
+    </ng-container>
+
+    <!-- Loading Indicator -->
+    <div class="message assistant" *ngIf="isLoading">
+      <div class="message-content typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chat-input-area">
+    <div class="input-wrapper">
+      <textarea 
+        class="chat-input" 
+        [(ngModel)]="userInput" 
+        (keyup.enter)="$event.preventDefault(); sendMessage()"
+        placeholder="Ask Joey for a workout plan or fitness advice..."
+        [disabled]="isLoading">
+      </textarea>
+      
+      <button class="send-btn" type="button" (click)="sendMessage()" *ngIf="!isLoading" [disabled]="!userInput.trim()">
+        Send
+      </button>
+      
+      <button class="cancel-btn" type="button" (click)="cancelProcessing()" *ngIf="isLoading">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
