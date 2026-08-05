@@ -75,6 +75,9 @@
 .mobile-bottom-nav {
   display: none;
 }
+.mobile-floating-fab {
+  display: none;
+}
 .desktop-only {
   display: flex;
 }
@@ -121,26 +124,26 @@
   .nav-item.active .nav-icon {
     transform: translateY(-2px);
   }
-  .nav-fab-container {
-    position: relative;
-    width: 60px;
-    height: 60px;
-  }
-  .fab-btn {
-    position: absolute;
-    top: -30px;
-    left: 0;
-    width: 60px;
-    height: 60px;
+  .mobile-floating-fab {
+    display: flex;
+    position: fixed;
+    bottom: 90px; /* Above the 70px bottom nav */
+    right: 20px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--green), var(--green));
     color: white;
-    border: 4px solid #0f172a;
     font-size: 2rem;
-    display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
     transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(45, 206, 137, 0.4);
+    z-index: 101;
+    border: none;
+  }
+  .mobile-floating-fab:active {
+    transform: scale(0.95);
   }
 }

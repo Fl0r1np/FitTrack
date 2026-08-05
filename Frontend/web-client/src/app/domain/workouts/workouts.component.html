@@ -20,17 +20,16 @@
     </ng-container>
   </div>
 
+  <!-- Mobile Floating Action Button (Standalone) -->
+  <button class="mobile-floating-fab" (click)="onAddFabClicked()">
+    +
+  </button>
+
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav">
     <div class="nav-item" [class.active]="activeTab === 'me'" (click)="activeTab = 'me'">
       <div class="nav-icon">👤</div>
       <span class="nav-label">Me</span>
-    </div>
-
-    <div class="nav-fab-container">
-      <button class="fab-btn" (click)="onAddFabClicked()">
-        +
-      </button>
     </div>
 
     <div class="nav-item" [class.active]="activeTab === 'plans'" (click)="activeTab = 'plans'">
