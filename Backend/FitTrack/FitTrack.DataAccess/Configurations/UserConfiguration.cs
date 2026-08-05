@@ -73,6 +73,11 @@ namespace FitTrack.DataAccess.Configurations
                 .HasForeignKey(ug => ug.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(u => u.CalorieLogs)
+                .WithOne(cl => cl.User)
+                .HasForeignKey(cl => cl.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
 
         }
     }

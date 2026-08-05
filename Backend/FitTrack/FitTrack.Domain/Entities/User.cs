@@ -26,6 +26,8 @@ namespace FitTrack.Domain.Entities
 
         public string ProfilePictureUrl { get; set; } = string.Empty;
 
+        public float HeightCm { get; set; } = 0;
+
         public FitnessLevel FitnessLevel { get; set; } = FitnessLevel.Beginner;
 
     }

@@ -53,6 +53,7 @@ try
     builder.Services.AddScoped<IEntityMapper<Exercise, ExerciseEM>, ExerciseMapper>();
     builder.Services.AddScoped<IEntityMapper<WorkoutDayExercise, WorkoutDayExercisesEM>, WorkoutDayExerciseMapper>();
     builder.Services.AddScoped<IEntityMapper<UserWorkoutPlan, UserWorkoutPlansEM>, UserWorkoutPlanMapper>();
+    builder.Services.AddScoped<IEntityMapper<UserCalorieLog, UserCalorieLogEM>, UserCalorieLogMapper>();
 
     // Register the repositories
     builder.Services.AddScoped<IAuthRepository, AuthRepository>();
@@ -61,6 +62,7 @@ try
     builder.Services.AddScoped<IUserGoalRepository, UserGoalRepository>();
     builder.Services.AddScoped<IWorkoutPlanRepository, WorkoutPlanRepository>();
     builder.Services.AddScoped<IExerciseRepository, ExerciseRepository>();
+    builder.Services.AddScoped<IUserCalorieLogRepository, UserCalorieLogRepository>();
 
     // Register the services
     builder.Services.AddScoped<IAuthService, AuthService>();
@@ -71,6 +73,7 @@ try
     builder.Services.AddScoped<IWorkoutPlanService, WorkoutPlanService>();
     builder.Services.AddScoped<IExerciseService, ExerciseService>();
     builder.Services.AddScoped<IChatbotService, ChatbotService>();
+    builder.Services.AddScoped<ICalorieService, CalorieService>();
     builder.Services.AddScoped<DataSeeder>();
 
     builder.Services.AddTransient<Kernel>(sp =>
@@ -106,6 +109,7 @@ try
     builder.Services.AddScoped<AbstractValidator<UpdateExerciseInDayRequest>, UpdateExerciseInDayRequestValidator>();
     builder.Services.AddScoped<AbstractValidator<FitTrack.Business.DTOs.Dto.ChatMessageDto>, ChatMessageDtoValidator>();
     builder.Services.AddScoped<AbstractValidator<ChatRequest>, ChatRequestValidator>();
+    builder.Services.AddScoped<AbstractValidator<AddCalorieLogRequest>, AddCalorieLogRequestValidator>();
 
     // Bind configuration sections to strongly typed settings classes
     builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
@@ -258,6 +262,13 @@ builder.Services.AddControllers();
         {
             var chatPermitLimit = builder.Configuration.GetValue<int>("RateLimiting:ChatPolicy:PermitLimit", 15);
             opt.PermitLimit = chatPermitLimit;
+            opt.Window = TimeSpan.FromMinutes(1);
+            opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+            opt.QueueLimit = 2;
+        });
+        options.AddFixedWindowLimiter("CaloriesPolicy", opt =>
+        {
+            opt.PermitLimit = 10;
             opt.Window = TimeSpan.FromMinutes(1);
             opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             opt.QueueLimit = 2;
