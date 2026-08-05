@@ -49,6 +49,7 @@ export class Register {
       confirmPassword: ['', [Validators.required]],
       gender: ['', [Validators.required]],
       weightKg: ['', [Validators.required, Validators.min(1)]],
+      heightCm: ['', [Validators.required, Validators.min(1)]],
       fitnessLevel: ['', [Validators.required]],
       birthDay: ['', [Validators.required]]
     }, { validators: this.passwordMatchValidator });
@@ -84,6 +85,7 @@ export class Register {
     // Convert string inputs to correct types
     const formValue = { ...this.registerForm.value };
     formValue.weightKg = Number(formValue.weightKg);
+    formValue.heightCm = Number(formValue.heightCm);
     formValue.fitnessLevel = Number(formValue.fitnessLevel);
 
     // Convert birthday to ISO string for the backend

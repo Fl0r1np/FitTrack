@@ -19,6 +19,7 @@ import { EMPTY, Observable } from 'rxjs';
 })
 export class CalorieTracker implements OnInit {
   public hasActiveGoal = false;
+  public activeGoalType: string | null = null;
   public todaySummary: DailyCalorieSummaryResponse | null = null;
   public chartData: ChartConfiguration['data'] = {
     datasets: [],
@@ -44,7 +45,8 @@ export class CalorieTracker implements OnInit {
   ngOnInit(): void {
     this.userGoalService.activeGoal$.subscribe(goal => {
       this.hasActiveGoal = !!goal;
-      if (this.hasActiveGoal) {
+      if (this.hasActiveGoal && goal) {
+        this.activeGoalType = goal.goalType;
         this.loadSummaryAndChart();
       }
       this.cdr.detectChanges();
@@ -100,10 +102,10 @@ export class CalorieTracker implements OnInit {
           data: reversed.map(s => s.totalCaloriesConsumed),
           label: 'Consumed Calories',
           backgroundColor: reversed.map(s =>
-            s.totalCaloriesConsumed > s.dailyTarget ? 'rgba(255, 99, 132, 0.7)' : 'rgba(75, 192, 192, 0.7)'
+            (s.totalCaloriesConsumed > s.dailyTarget && this.activeGoalType === 'WeightLoss') ? 'rgba(255, 99, 132, 0.7)' : 'rgba(75, 192, 192, 0.7)'
           ),
           borderColor: reversed.map(s =>
-            s.totalCaloriesConsumed > s.dailyTarget ? 'rgba(255, 99, 132, 1)' : 'rgba(75, 192, 192, 1)'
+            (s.totalCaloriesConsumed > s.dailyTarget && this.activeGoalType === 'WeightLoss') ? 'rgba(255, 99, 132, 1)' : 'rgba(75, 192, 192, 1)'
           ),
           borderWidth: 1
         },

@@ -13,7 +13,7 @@
       <div class="stats-row">
         <div class="stat-item">
           <span class="label">Consumed</span>
-          <span class="value" [class.over-target]="todaySummary.percentageOfTarget > 100">{{ todaySummary.totalCaloriesConsumed | number:'1.0-0' }} kcal</span>
+          <span class="value" [class.over-target]="todaySummary.percentageOfTarget > 100 && activeGoalType === 'WeightLoss'">{{ todaySummary.totalCaloriesConsumed | number:'1.0-0' }} kcal</span>
         </div>
         <div class="stat-item">
           <span class="label">Target</span>
@@ -24,11 +24,11 @@
       <div class="progress-bar-container">
         <div class="progress-bar"
              [style.width.%]="todaySummary.percentageOfTarget > 100 ? 100 : todaySummary.percentageOfTarget"
-             [class.warning]="todaySummary.percentageOfTarget > 100">
+             [class.warning]="todaySummary.percentageOfTarget > 100 && activeGoalType === 'WeightLoss'">
         </div>
       </div>
 
-      <div class="feedback-msg" [class.warning-text]="todaySummary.percentageOfTarget > 100">
+      <div class="feedback-msg" [class.warning-text]="todaySummary.percentageOfTarget > 100 && activeGoalType === 'WeightLoss'">
         {{ todaySummary.feedbackMessage }}
       </div>
     </div>
