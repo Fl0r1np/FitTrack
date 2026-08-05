@@ -31,6 +31,13 @@
         </ng-container>
       </div>
 
+      <!-- Mobile Floating Action Button (Standalone) -->
+      <button class="mobile-floating-fab"
+        [class.disabled]="(activeTab === 'goals' && (hasActiveGoal$ | async))"
+        (click)="onAddFabClicked()">
+        +
+      </button>
+
       <!-- Mobile Bottom Navigation -->
       <nav class="mobile-bottom-nav">
         <div class="nav-item" [class.active]="activeTab === 'goals'" (click)="activeTab = 'goals'">
@@ -38,13 +45,6 @@
           <span class="nav-label">Goals</span>
         </div>
 
-        <div class="nav-fab-container">
-          <button class="fab-btn"
-            [class.disabled]="(activeTab === 'goals' && (hasActiveGoal$ | async))"
-            (click)="onAddFabClicked()">
-            +
-          </button>
-        </div>
 
         <div class="nav-item" [class.active]="activeTab === 'weight'" (click)="activeTab = 'weight'">
           <div class="nav-icon">⚖️</div>
