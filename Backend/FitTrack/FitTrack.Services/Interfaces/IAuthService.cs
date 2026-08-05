@@ -97,7 +97,7 @@ namespace FitTrack.Services.Interfaces
         /// <param name="newPassword">A string representing the new password for the user.</param>
         /// <returns>
         /// Completes the asynchronous operation of changing the user's password. If the current password is valid, the user's password will be updated to the new password; otherwise, an exception may be thrown indicating the failure reason.
-        /// </returns>  
+        /// </returns>
         Task ChangePasswordAsync(string userId, string currentPassword, string newPassword);
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace FitTrack.Services.Interfaces
         /// <param name="userId">A string representing the unique identifier of the authenticated user.</param>
         /// <returns>
         /// Completes the asynchronous operation of resending the email confirmation link. If the user exists and their email is not confirmed, a new confirmation email will be sent; otherwise, an exception may be thrown indicating the failure reason.
-        /// </returns>  
+        /// </returns>
         Task ResendConfirmationEmailAsync(string userId);
 
         /// <summary>

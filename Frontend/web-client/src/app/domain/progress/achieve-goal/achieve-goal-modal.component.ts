@@ -35,7 +35,7 @@ export class AchieveGoalModalComponent {
 
   onSubmit() {
     this.errorMessage = '';
-    
+
     if (this.achieveForm.invalid) {
       this.achieveForm.markAllAsTouched();
       return;
@@ -47,7 +47,7 @@ export class AchieveGoalModalComponent {
       notes: this.achieveForm.value.notes === 'None' ? undefined : this.achieveForm.value.notes
     };
 
-    // If 'None' was left unchanged, let's keep it as is, or pass it. 
+    // If 'None' was left unchanged, let's keep it as is, or pass it.
     // The requirement says "by default this textarea should contain 'None'".
     request.notes = this.achieveForm.value.notes;
 

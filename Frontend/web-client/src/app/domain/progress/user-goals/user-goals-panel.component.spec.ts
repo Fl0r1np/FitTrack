@@ -11,7 +11,7 @@ describe('UserGoalsPanelComponent', () => {
       imports: [UserGoalsPanelComponent, HttpClientTestingModule]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(UserGoalsPanelComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

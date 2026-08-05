@@ -80,11 +80,11 @@ try
         var workoutRepo = sp.GetRequiredService<IWorkoutPlanRepository>();
         var exerciseRepo = sp.GetRequiredService<IExerciseRepository>();
         kernelBuilder.Plugins.AddFromObject(new FitnessPlugin(workoutRepo, exerciseRepo));
-        
+
         return kernelBuilder.Build();
     });
-    
-    builder.Services.AddTransient<IChatCompletionService>(sp => 
+
+    builder.Services.AddTransient<IChatCompletionService>(sp =>
     {
         var kernel = sp.GetRequiredService<Kernel>();
         return kernel.GetRequiredService<IChatCompletionService>();
@@ -132,7 +132,7 @@ try
 builder.Services.AddControllers();
 
 
-    // Model Binding Error Handling 
+    // Model Binding Error Handling
     // By default, [ApiController] returns ASP.NET Core's raw ValidationProblemDetails
     // when JSON deserialization fails (wrong types, malformed values, etc.).
     // This overrides that behavior to match our existing error response format
@@ -213,10 +213,10 @@ builder.Services.AddControllers();
 
 
     // JWT Authentication Configuration
-    
+
     // Bind JwtSettings for DI
     builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
-    
+
     // Register our custom JWT Generator
     builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
@@ -267,12 +267,12 @@ builder.Services.AddControllers();
 
     var app = builder.Build();
 
-    // Global Exception Handler 
+    // Global Exception Handler
     app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 
     app.UseStaticFiles();
 
-    // HTTP Request Logging 
+    // HTTP Request Logging
     // Automatically logs every incoming request with method, path, status code
     // and response time.
     app.UseSerilogRequestLogging(options =>

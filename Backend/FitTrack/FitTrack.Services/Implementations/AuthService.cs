@@ -88,11 +88,11 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("User registered successfully. UserId: {UserId}, Email: {Email}", user.Id, user.Email);
 
             // Generate JWT for the newly registered user
-            var userEm = new UserEM 
-            { 
-                Id = user.Id, 
-                Email = user.Email, 
-                FullName = user.FullName 
+            var userEm = new UserEM
+            {
+                Id = user.Id,
+                Email = user.Email,
+                FullName = user.FullName
             };
             var token = _jwtTokenGenerator.GenerateToken(userEm);
 
@@ -107,10 +107,10 @@ namespace FitTrack.Services.Implementations
                 FitnessLevel = user.FitnessLevel
             };
 
-            return new LoginResponse 
-            { 
+            return new LoginResponse
+            {
                 Token = token,
-                User = userResponse 
+                User = userResponse
             };
         }
 
@@ -137,11 +137,11 @@ namespace FitTrack.Services.Implementations
             var user = await _authRepository.LoginUserAsync(request.Email, request.Password);
 
             // Construct UserEM required by token generator
-            var userEm = new UserEM 
-            { 
-                Id = user.Id, 
-                Email = user.Email, 
-                FullName = user.FullName 
+            var userEm = new UserEM
+            {
+                Id = user.Id,
+                Email = user.Email,
+                FullName = user.FullName
             };
             var token = _jwtTokenGenerator.GenerateToken(userEm);
 
@@ -158,15 +158,15 @@ namespace FitTrack.Services.Implementations
                 EmailConfirmed = await _authRepository.IsEmailConfirmedAsync(user.Id.ToString())
             };
 
-            var result = new LoginResponse 
-            { 
+            var result = new LoginResponse
+            {
                 Token = token,
-                User = userResponse 
+                User = userResponse
             };
 
             // Log the successful validation
             _logger.LogInformation("User logged in successfully. UserId: {UserId}, Email: {Email}", user.Id, user.Email);
-        
+
             return result;
 
         }
@@ -199,13 +199,13 @@ namespace FitTrack.Services.Implementations
             try
             {
                 var token = await _authRepository.GeneratePasswordResetTokenAsync(email);
-                
+
                 var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
                 var resetLink = $"{_clientSettings.BaseUrl}{_clientSettings.ResetPasswordPath}" + $"?email={Uri.EscapeDataString(email)}&code={encodedToken}";
-                
+
                 await _emailService.SendPasswordResetEmailAsync(email, email, resetLink);
-                
+
                 _logger.LogInformation("Password reset email sent to {Email}", email);
             }
             catch (AuthRepositoryException)
@@ -218,11 +218,11 @@ namespace FitTrack.Services.Implementations
         {
 
             _logger.LogInformation("Password reset attempt for {Email}", email);
-            
+
             await _authRepository.ResetPasswordAsync(email, resetCode, newPassword);
-            
+
             _logger.LogInformation("Password reset successfully for {Email}", email);
-            
+
         }
 
         public async Task ChangePasswordAsync(string userId, string currentPassword, string newPassword)

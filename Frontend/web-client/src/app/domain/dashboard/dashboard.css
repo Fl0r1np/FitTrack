@@ -135,12 +135,12 @@
   .dashboard-row {
     background-color: var(--input-bg, #242b3d);
   }
-  
+
   .avatar-img {
     width: 90px;
     height: 90px;
   }
-  
+
   .avatar-placeholder {
     width: 90px;
     height: 90px;

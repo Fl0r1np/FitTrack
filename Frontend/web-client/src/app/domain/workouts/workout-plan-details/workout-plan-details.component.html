@@ -23,7 +23,7 @@
         <button *ngIf="isOwner" class="btn-edit" (click)="editBaseInfo()">Edit Info</button>
       </div>
       <p class="plan-desc">{{ plan.description || 'No description' }}</p>
-      
+
       <div class="tags">
         <span class="badge category-badge">{{ getCategoryName(plan.category) }}</span>
         <span class="badge">Level {{ plan.difficultyLevel }}</span>
@@ -129,7 +129,7 @@
         <!-- Add Exercise Button / Form -->
         <div *ngIf="isOwner" class="add-exercise-section">
           <button *ngIf="addingExerciseToDayId !== day.id" class="btn-add-sm" (click)="openAddExercise(day.id)">+ Add Exercise</button>
-          
+
           <form *ngIf="addingExerciseToDayId === day.id" [formGroup]="exerciseForm" (ngSubmit)="saveExercise(day.id)" class="inline-add-form">
             <div class="input-group-col">
               <label>Exercise</label>
@@ -146,7 +146,7 @@
               <label>Reps</label>
               <input type="number" formControlName="reps" class="form-control inline-input sm-input" placeholder="Reps" title="Reps">
             </div>
-            
+
             <div class="inline-actions">
               <button type="button" class="btn-cancel-sm" (click)="addingExerciseToDayId = null">Cancel</button>
               <button type="submit" class="btn-save-sm">Save</button>

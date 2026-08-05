@@ -20,7 +20,7 @@ namespace FitTrack.Services.Plugins
         [KernelFunction("get_user_exercises")]
         [Description("Gets the exercises for a specific day in a workout plan")]
         public async Task<string> GetUserExercisesAsync(
-            [Description("The ID of the workout plan")] int planId, 
+            [Description("The ID of the workout plan")] int planId,
             [Description("The day of the week (0=Sunday, 1=Monday, etc.)")] int dayOfWeek)
         {
             var plan = await _workoutPlanRepository.GetWorkoutPlanByIdAsync(planId);
@@ -35,7 +35,7 @@ namespace FitTrack.Services.Plugins
             var exercises = day.WorkoutExercises.Select(e => $"- {e.Exercise?.Name}: {e.Sets} sets of {e.Reps} reps.");
             return string.Join("\n", exercises);
         }
-        
+
         [KernelFunction("search_global_exercises")]
         [Description("Searches available exercises")]
         public async Task<string> SearchGlobalExercisesAsync([Description("Filter text for exercise name")] string filter)
@@ -45,9 +45,9 @@ namespace FitTrack.Services.Plugins
             {
                 exercises = exercises.Where(e => e.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
             }
-            
+
             if (!exercises.Any()) return "No exercises found matching the criteria.";
-            
+
             return string.Join("\n", exercises.Take(10).Select(e => $"- {e.Name} (Target Muscle: {e.TargetMuscleGroup})"));
         }
     }

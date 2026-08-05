@@ -39,7 +39,7 @@ namespace FitTrack.DataAccess.Mappers
                 ExerciseId = domainEntity.ExerciseId,
                 Sets = domainEntity.Sets,
                 SetOrder = domainEntity.SetOrder,
-                Reps = domainEntity.Reps 
+                Reps = domainEntity.Reps
             };
         }
     }

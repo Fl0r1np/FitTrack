@@ -73,8 +73,8 @@ namespace FitTrack.DataAccess.Repositories.Implementations
                        .Select(err => err.Description)
                        .ToList();
 
-                _logger.LogError("Failed to update user with ID {UserId}. Errors: {Errors}", 
-                    user.Id, 
+                _logger.LogError("Failed to update user with ID {UserId}. Errors: {Errors}",
+                    user.Id,
                     errors);
 
                 throw new UserRepositoryException($"Failed to update user: {errors}");

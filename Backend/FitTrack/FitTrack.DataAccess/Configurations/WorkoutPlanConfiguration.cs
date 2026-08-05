@@ -53,7 +53,7 @@ namespace FitTrack.DataAccess.Configurations
             builder.HasOne(wp => wp.Author)
                 .WithMany(u => u.CreatedWorkoutPlans)
                 .HasForeignKey(wp => wp.AuthorId)
-                .OnDelete(DeleteBehavior.Restrict); 
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasMany(wp => wp.WorkoutDays)
                 .WithOne(wd => wd.WorkoutPlan)

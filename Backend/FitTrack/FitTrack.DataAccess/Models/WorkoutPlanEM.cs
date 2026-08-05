@@ -29,7 +29,7 @@ namespace FitTrack.DataAccess.Models
         public bool IsDeleted { get; set; }
 
         // Navigation properties
-        public UserEM Author { get; set; } // Many-to-one 
+        public UserEM Author { get; set; } // Many-to-one
 
         public ICollection<WorkoutDayEM> WorkoutDays { get; set; } // One-to-many
 

@@ -10,9 +10,9 @@ import { ConfigService } from './ConfigService';
 export class AuthService {
   private http = inject(HttpClient);
   private configService = inject(ConfigService);
-  
+
   private apiUrl = `${this.configService.apiUrl}/Auth`;
-  
+
   // BehaviorSubject to hold the current user state across the app
   private currentUserSubject = new BehaviorSubject<UserInfo | null>(this.getStoredUser());
   public currentUser$ = this.currentUserSubject.asObservable();

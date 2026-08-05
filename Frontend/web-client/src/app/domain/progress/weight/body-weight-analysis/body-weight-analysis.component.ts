@@ -72,7 +72,7 @@ export class BodyWeightAnalysisComponent implements OnInit, OnDestroy {
     ]).subscribe(([history, stats]) => {
       this.history = history;
       this.stats = stats;
-      
+
       this.updateChart();
     });
   }
@@ -89,7 +89,7 @@ export class BodyWeightAnalysisComponent implements OnInit, OnDestroy {
     this.lineChartData.datasets[0].borderColor = '#4ade80'; // var(--green)
     (this.lineChartData.datasets[0] as any).pointBorderColor = '#4ade80';
     (this.lineChartData.datasets[0] as any).pointHoverBorderColor = '#4ade80';
-    this.lineChartData.datasets[0].backgroundColor = 'rgba(74, 222, 128, 0.1)'; 
+    this.lineChartData.datasets[0].backgroundColor = 'rgba(74, 222, 128, 0.1)';
 
     this.chart?.update();
   }

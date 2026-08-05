@@ -18,7 +18,7 @@ namespace FitTrack.DataAccess.Models
         public int Sets { get; set; }
 
         public int SetOrder { get; set; }
-        
+
         public int Reps { get; set; }
 
         public float WeightKg { get; set; }

@@ -56,7 +56,7 @@ namespace FitTrack.Services.Implementations
             var systemPrompt = BuildSystemPrompt(user, activePlan, activeGoal, lastWeight);
 
             var history = new ChatHistory(systemPrompt);
-            
+
             // Add sliding window history
             foreach (var msg in request.History)
             {
@@ -82,22 +82,22 @@ namespace FitTrack.Services.Implementations
                 cancellationToken);
 
             var responseContent = responseMessage.Content ?? "{}";
-            
+
             // Try parse JSON to extract the Message or just return RawJson
             string message = "I'm sorry, I couldn't process that.";
-            try 
+            try
             {
                 using var jsonDoc = JsonDocument.Parse(responseContent);
                 if (jsonDoc.RootElement.TryGetProperty("message", out var messageProp))
                 {
                     message = messageProp.GetString() ?? "";
                 }
-                else 
+                else
                 {
                     message = "Here is your workout information.";
                 }
             }
-            catch 
+            catch
             {
                 // Fallback if not valid JSON
                 message = responseContent;

@@ -15,10 +15,10 @@ namespace FitTrack.Services.Interfaces
         /// A unique identifier for the user making the request. This ID is used to personalize the chat response and maintain context across multiple interactions.
         /// </param>
         /// <param name="request">
-        /// A ChatRequest object containing the user's prompt and any relevant chat history. 
+        /// A ChatRequest object containing the user's prompt and any relevant chat history.
         /// </param>
         /// <param name="cancellationToken">
-        /// A CancellationToken that can be used to cancel the operation if needed. 
+        /// A CancellationToken that can be used to cancel the operation if needed.
         /// </param>
         /// <returns>
         /// Returns a Task that represents the asynchronous operation. The task result contains a ChatResponseDto object with the chatbot's response message and any additional data.

@@ -23,10 +23,10 @@ namespace FitTrack.Tests.Unit
         public AuthRepositorySecurityTests()
         {
             _mockLogger = new Mock<ILogger<AuthRepository>>();
-            
+
             var store = new Mock<IUserStore<UserEM>>();
             _mockUserManager = new Mock<UserManager<UserEM>>(store.Object, null, null, null, null, null, null, null, null);
-            
+
             _mockMapper = new Mock<IEntityMapper<User, UserEM>>();
 
             _repository = new AuthRepository(_mockLogger.Object, _mockUserManager.Object, _mockMapper.Object);
@@ -63,7 +63,7 @@ namespace FitTrack.Tests.Unit
             _mockUserManager.Setup(m => m.CheckPasswordAsync(userEM, "WrongPass!")).ReturnsAsync(false);
 
             // Act
-            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() => 
+            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() =>
                 _repository.ChangePasswordAsync(userId, "WrongPass!", "NewPass123!"));
 
             // Assert
@@ -80,7 +80,7 @@ namespace FitTrack.Tests.Unit
             _mockUserManager.Setup(m => m.FindByIdAsync(userId)).ReturnsAsync((UserEM)null);
 
             // Act
-            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() => 
+            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() =>
                 _repository.ChangePasswordAsync(userId, "OldPass123!", "NewPass123!"));
 
             // Assert
@@ -115,7 +115,7 @@ namespace FitTrack.Tests.Unit
             _mockUserManager.Setup(m => m.IsEmailConfirmedAsync(userEM)).ReturnsAsync(true);
 
             // Act
-            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() => 
+            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() =>
                 _repository.ResendConfirmationEmailAsync(userId));
 
             // Assert
@@ -131,7 +131,7 @@ namespace FitTrack.Tests.Unit
             _mockUserManager.Setup(m => m.FindByIdAsync(userId)).ReturnsAsync((UserEM)null);
 
             // Act
-            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() => 
+            var exception = await Assert.ThrowsAsync<AuthRepositoryException>(() =>
                 _repository.ResendConfirmationEmailAsync(userId));
 
             // Assert

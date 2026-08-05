@@ -138,7 +138,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
         {
 
             var userEM = await _userManager.FindByEmailAsync(email);
-            
+
             if (userEM == null)
             {
                 _logger.LogWarning("Password reset failed for {Email}. User not found.", email);
@@ -147,9 +147,9 @@ namespace FitTrack.DataAccess.Repositories.Implementations
 
             // Decode the Base64Url token
             var decodedCode = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(resetCode));
-            
+
             var result = await _userManager.ResetPasswordAsync(userEM, decodedCode, newPassword);
-            
+
             if (!result.Succeeded)
             {
                 var errors = result.Errors

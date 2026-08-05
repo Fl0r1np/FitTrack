@@ -71,7 +71,7 @@ export class Settings implements OnInit, OnDestroy {
 
   // Change password state
   showPasswordForm = false;
-  
+
   // Visibility toggles
   showCurrentPassword = false;
   showNewPassword = false;
@@ -265,7 +265,7 @@ export class Settings implements OnInit, OnDestroy {
       this.passwordForm.markAllAsTouched();
       return;
     }
-    
+
     this.isChangingPassword = true;
     this.passwordError = null;
     this.passwordErrors = [];

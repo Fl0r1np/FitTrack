@@ -106,7 +106,7 @@ namespace FitTrack.Services.Implementations
             goal.Status = UserGoalStatus.Achieved;
             goal.AchievedAt = DateTime.UtcNow;
             goal.Notes = request.Notes;
-            
+
             // Note: The Target Weight is used as the Achieved Weight
             var updatedGoal = await _repository.UpdateGoalAsync(goal);
             var response = MapToResponse(updatedGoal);
@@ -143,23 +143,23 @@ namespace FitTrack.Services.Implementations
             var goals = await _repository.GetAllGoalsAsync(userId);
             var stats = new UserGoalStatsResponse();
             stats.TotalGoals = goals.Count;
-            
+
             if (stats.TotalGoals == 0) return stats;
 
             stats.AchievedBeforeTarget = goals.Count(g => g.Status == UserGoalStatus.Achieved && g.AchievedAt <= g.TargetDate);
             stats.AchievedAfterTarget = goals.Count(g => g.Status == UserGoalStatus.Achieved && g.AchievedAt > g.TargetDate);
             stats.InProgress = goals.Count(g => g.Status == UserGoalStatus.Active);
-            
+
             var achievedCount = goals.Count(g => g.Status == UserGoalStatus.Achieved);
-            stats.OnTimeCompletionRate = achievedCount > 0 
-                ? (float)stats.AchievedBeforeTarget / achievedCount * 100f 
+            stats.OnTimeCompletionRate = achievedCount > 0
+                ? (float)stats.AchievedBeforeTarget / achievedCount * 100f
                 : 0f;
 
             stats.GoalTypeBreakdown = goals.GroupBy(g => g.GoalType.ToString())
                                            .ToDictionary(g => g.Key, g => g.Count());
 
             stats.EstimatedCompletionProgress = 0f; // Mocked until UserBodyWeight feature is fully linked with historical sets.
-            
+
             _logger.LogInformation("Goal statistics retrieved successfully for user {UserId}", userId);
             return stats;
         }

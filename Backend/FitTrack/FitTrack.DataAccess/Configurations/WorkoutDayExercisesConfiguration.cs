@@ -17,7 +17,7 @@ namespace FitTrack.DataAccess.Configurations
             // Table name
             builder.ToTable("WorkoutDayExercises");
 
-         
+
             // Column configurations
 
             builder.Property(wde => wde.Sets)

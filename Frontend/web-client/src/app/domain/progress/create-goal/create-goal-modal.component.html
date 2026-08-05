@@ -6,7 +6,7 @@
         <div class="global-error" *ngIf="errorMessage">
           {{ errorMessage }}
         </div>
-        
+
         <form [formGroup]="goalForm" (ngSubmit)="onSubmit()" class="form-container">
           <div class="form-group">
             <label for="goalType">Goal Type</label>

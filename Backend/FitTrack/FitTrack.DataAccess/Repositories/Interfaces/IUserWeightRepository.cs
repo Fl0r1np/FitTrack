@@ -21,7 +21,7 @@ namespace FitTrack.DataAccess.Repositories.Interfaces
         Task<UserBodyWeight> AddWeightRecordAsync(UserBodyWeight weightDomain);
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="userId"></param>
         /// <returns></returns>

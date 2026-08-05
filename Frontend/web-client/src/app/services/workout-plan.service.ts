@@ -2,9 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { 
-  WorkoutPlan, 
-  WorkoutPlanDetail, 
+import {
+  WorkoutPlan,
+  WorkoutPlanDetail,
   CreateWorkoutPlanRequest,
   UpdateWorkoutPlanRequest,
   CreateWorkoutDayRequest,
@@ -21,7 +21,7 @@ export class WorkoutPlanService {
   private apiUrl = `${environment.apiUrl}/WorkoutPlans`;
 
   // === Workouts CRUD ===
-  
+
   createWorkoutPlan(request: CreateWorkoutPlanRequest): Observable<{ id: number }> {
     return this.http.post<{ id: number }>(this.apiUrl, request);
   }
@@ -33,7 +33,7 @@ export class WorkoutPlanService {
   updateWorkoutPlan(id: number, request: UpdateWorkoutPlanRequest): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/${id}`, request);
   }
-  
+
   deleteWorkoutPlan(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
@@ -61,7 +61,7 @@ export class WorkoutPlanService {
   }
 
   // === Context (Favorites, Authored, Current) ===
-  
+
   getFavoritePlans(): Observable<WorkoutPlan[]> {
     return this.http.get<WorkoutPlan[]>(`${this.apiUrl}/me/favorites`);
   }
@@ -91,7 +91,7 @@ export class WorkoutPlanService {
   }
 
   // === Workout Days & Exercises (Draft Editor) ===
-  
+
   addWorkoutDay(planId: number, request: CreateWorkoutDayRequest): Observable<{ id: number }> {
     return this.http.post<{ id: number }>(`${this.apiUrl}/${planId}/days`, request);
   }

@@ -94,10 +94,10 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("User's profile picture upload attempt for the user with id = {UserId}", userId);
 
             var user = await _userRepository.GetUserByIdAsync(userId);
-          
+
             // Define the local path to save the file
             var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), _fileStorageSettings.ProfilePicturesUploadFolder);
-            
+
             if (!Directory.Exists(uploadsFolder))
             {
                 _logger.LogInformation("Uploads folder does not exist. Creating directory at {UploadsFolder}", uploadsFolder);

@@ -4,8 +4,8 @@
         <nav class="desktop-tabs">
           <button class="tab-btn" [class.active]="activeTab === 'goals'" (click)="activeTab = 'goals'">🎯 Goals</button>
           <button class="tab-btn" [class.active]="activeTab === 'weight'" (click)="activeTab = 'weight'">⚖️ Weight</button>
-          
-          <button class="add-btn-desktop" 
+
+          <button class="add-btn-desktop"
             [disabled]="activeTab === 'goals' && (hasActiveGoal$ | async)"
             [class.disabled]="activeTab === 'goals' && (hasActiveGoal$ | async)"
             (click)="onAddFabClicked()">
@@ -33,9 +33,9 @@
           <div class="nav-icon">🎯</div>
           <span class="nav-label">Goals</span>
         </div>
-        
+
         <div class="nav-fab-container">
-          <button class="fab-btn" 
+          <button class="fab-btn"
             [class.disabled]="(activeTab === 'goals' && (hasActiveGoal$ | async))"
             (click)="onAddFabClicked()">
             +
@@ -48,8 +48,8 @@
         </div>
       </nav>
 
-      <app-create-goal-modal 
-        *ngIf="showAddGoalModal" 
+      <app-create-goal-modal
+        *ngIf="showAddGoalModal"
         (close)="showAddGoalModal = false">
       </app-create-goal-modal>
 

@@ -11,7 +11,7 @@ describe('AchieveGoalModalComponent', () => {
       imports: [AchieveGoalModalComponent, HttpClientTestingModule]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(AchieveGoalModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -38,7 +38,7 @@ export class CreateGoalModalComponent {
 
   onSubmit() {
     this.errorMessage = '';
-    
+
     if (this.goalForm.invalid) {
       this.goalForm.markAllAsTouched();
       return;

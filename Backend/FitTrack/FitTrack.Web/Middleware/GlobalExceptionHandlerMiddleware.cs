@@ -45,7 +45,7 @@ namespace FitTrack.Web.Middleware
                     await WriteErrorResponseAsync(context, HttpStatusCode.NotFound, notFoundEx.Message);
                     return;
                 }
-                
+
                 if (ex is ForbiddenException forbiddenEx)
                 {
                     await WriteErrorResponseAsync(context, HttpStatusCode.Forbidden, forbiddenEx.Message);
@@ -65,7 +65,7 @@ namespace FitTrack.Web.Middleware
                     return;
                 }
 
-                // Log the full exception details 
+                // Log the full exception details
                 _logger.LogError(
                     ex,
                     "Unhandled exception on {RequestMethod} {RequestPath}. TraceId: {TraceId}",
@@ -91,7 +91,7 @@ namespace FitTrack.Web.Middleware
         {
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)statusCode;
-            
+
             var response = new
             {
                 statusCode = context.Response.StatusCode,

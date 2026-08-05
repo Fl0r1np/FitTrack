@@ -1,10 +1,10 @@
 <div class="panel-container">
-  
+
   <section class="current-plan-section">
     <h2 class="section-title">Current Workout Plan</h2>
     <div *ngIf="loading" class="loading-state">Loading...</div>
     <div *ngIf="!loading && currentPlan">
-      <app-workout-plan-card 
+      <app-workout-plan-card
         [plan]="currentPlan"
         [showDetails]="true"
         [showRemove]="true"
@@ -24,7 +24,7 @@
     <h2 class="section-title">Favorite Workout Plans</h2>
     <div *ngIf="loading" class="loading-state">Loading...</div>
     <div class="plans-list" *ngIf="!loading && favoritePlans.length > 0">
-      <app-workout-plan-card 
+      <app-workout-plan-card
         *ngFor="let plan of favoritePlans"
         [plan]="plan"
         [showDetails]="true"
@@ -48,7 +48,7 @@
     <h2 class="section-title">My Authored Plans</h2>
     <div *ngIf="loading" class="loading-state">Loading...</div>
     <div class="plans-list" *ngIf="!loading && ownPlans.length > 0">
-      <app-workout-plan-card 
+      <app-workout-plan-card
         *ngFor="let plan of ownPlans"
         [plan]="plan"
         [showDetails]="true"

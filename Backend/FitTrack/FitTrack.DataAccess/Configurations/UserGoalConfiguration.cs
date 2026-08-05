@@ -14,7 +14,7 @@ namespace FitTrack.DataAccess.Configurations
     {
         public void Configure(EntityTypeBuilder<UserGoalEM> builder)
         {
-            
+
             // Table name
             builder.ToTable("UserGoals");
 

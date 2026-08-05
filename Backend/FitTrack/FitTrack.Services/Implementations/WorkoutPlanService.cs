@@ -149,13 +149,13 @@ namespace FitTrack.Services.Implementations
         }
 
         public async Task<List<WorkoutPlanResponse>> SearchPublicWorkoutPlansAsync(
-            Guid userId, 
-            string? searchTerm, 
-            string? category, 
-            Guid? authorId, 
-            int? dayOfWeek, 
-            bool sortByDifficultyDesc, 
-            int skip, 
+            Guid userId,
+            string? searchTerm,
+            string? category,
+            Guid? authorId,
+            int? dayOfWeek,
+            bool sortByDifficultyDesc,
+            int skip,
             int take
             )
         {
@@ -213,7 +213,7 @@ namespace FitTrack.Services.Implementations
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(planId);
             if (plan == null) throw new NotFoundException($"WorkoutPlan with id {planId} not found.");
-            
+
             if (plan.AuthorId != userId)
                 throw new ForbiddenException("You do not have permission to modify this workout plan.");
 
@@ -280,7 +280,7 @@ namespace FitTrack.Services.Implementations
 
             day.Name = request.Name;
             day.DayOfWeek = request.DayOfWeek;
-            
+
             await _planRepo.UpdateWorkoutDayAsync(day);
             var result =  MapToDayResponse(day);
 
@@ -319,7 +319,7 @@ namespace FitTrack.Services.Implementations
             };
 
             await _planRepo.AddExerciseToDayAsync(workoutDayExercise);
-            
+
             var result = new WorkoutDayExerciseResponse
             {
                 Id = workoutDayExercise.Id,
@@ -373,7 +373,7 @@ namespace FitTrack.Services.Implementations
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
             var day = plan.WorkoutDays.FirstOrDefault(d => d.Id == dayId);
             if (day == null) throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
-            
+
             var targetExercise = day.WorkoutExercises.FirstOrDefault(e => e.Id == exerciseId);
             if (targetExercise == null) throw new NotFoundException($"Exercise with id {exerciseId} not found in this day.");
 
@@ -388,7 +388,7 @@ namespace FitTrack.Services.Implementations
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(workoutPlanId);
             if (plan == null) throw new NotFoundException($"WorkoutPlan with id {workoutPlanId} not found.");
-            
+
             if (!plan.IsPublic && plan.AuthorId != userId)
                 throw new ForbiddenException("Cannot favorite a private plan that you do not own.");
 

@@ -31,7 +31,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             var exerciseEm = await _context.Set<ExerciseEM>()
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.Id == id);
-            
+
             return _mapper.ToDomain(exerciseEm);
         }
 
