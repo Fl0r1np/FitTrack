@@ -48,16 +48,39 @@ namespace FitTrack.Web.Controllers
             }
 
             var userId = GetCurrentUserId();
-            var response = await _calorieService.AddCalorieLogAsync(userId, request);
-            return Ok(response);
+
+            try
+            {
+                var response = await _calorieService.AddCalorieLogAsync(userId, request);
+                return Ok(response);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An unexpected error occurred while adding the calorie log." });
+            }
         }
 
         [HttpGet("summaries/today")]
         public async Task<ActionResult<DailyCalorieSummaryResponse>> GetTodaySummary()
         {
             var userId = GetCurrentUserId();
-            var response = await _calorieService.GetTodaySummaryAsync(userId);
-            return Ok(response);
+            try
+            {
+                var response = await _calorieService.GetTodaySummaryAsync(userId);
+                return Ok(response);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An unexpected error occurred while fetching today's summary." });
+            }
         }
 
         [HttpGet("summaries")]
@@ -69,8 +92,19 @@ namespace FitTrack.Web.Controllers
             }
 
             var userId = GetCurrentUserId();
-            var response = await _calorieService.GetSummariesAsync(userId, days);
-            return Ok(response);
+            try
+            {
+                var response = await _calorieService.GetSummariesAsync(userId, days);
+                return Ok(response);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "An unexpected error occurred while fetching summaries." });
+            }
         }
     }
 }
