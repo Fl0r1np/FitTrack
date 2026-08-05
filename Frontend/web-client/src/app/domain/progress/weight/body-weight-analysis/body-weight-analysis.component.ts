@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartType } from 'chart.js';
@@ -14,6 +14,8 @@ import { Subscription, combineLatest } from 'rxjs';
   styleUrls: ['./body-weight-analysis.component.css']
 })
 export class BodyWeightAnalysisComponent implements OnInit, OnDestroy {
+  @Input() hideTitles = false;
+
   stats: BodyWeightStats | null = null;
   history: BodyWeightRecord[] = [];
   private sub?: Subscription;

@@ -5,6 +5,10 @@
 
   @if (currentUser$ | async; as user) {
   <div class="dashboard-list">
+    @if (!user.emailConfirmed) {
+      <app-email-unconfirmed-banner></app-email-unconfirmed-banner>
+    }
+
     <!-- Profile & Welcome Row -->
     <div class="dashboard-row profile-row">
       <div class="avatar-container">
@@ -13,16 +17,44 @@
         } @else {
           <div class="avatar-placeholder">
             <span>{{ user.fullName ? user.fullName.charAt(0).toUpperCase() : '?' }}</span>
-      </div>
+          </div>
         }
-        </div>
+      </div>
       <div class="welcome-text">
         <h2>Welcome, {{ user.fullName }}! 👋</h2>
         <p class="email-text">{{ user.email }}</p>
         <p class="fitness-text">Level: {{ getFitnessLevelText(user.fitnessLevel) }}</p>
-        </div>
       </div>
     </div>
+
+    <!-- Analytics Sections -->
+    <div class="analytics-container">
+      @if (userGoalStats$ | async; as stats) {
+        @if (stats.totalGoals > 0) {
+          <section class="analytics-section">
+            <h3>Goals</h3>
+            <app-goal-stats [stats]="stats"></app-goal-stats>
+          </section>
+        }
+      }
+
+      @if (weightHistory$ | async; as history) {
+        @if (history.length > 0) {
+          <section class="analytics-section">
+            <h3>Weight</h3>
+            <app-body-weight-analysis [hideTitles]="true"></app-body-weight-analysis>
+          </section>
+        }
+      }
+
+      @if (activeGoal$ | async) {
+        <section class="analytics-section">
+          <h3>Calories</h3>
+          <app-calorie-tracker></app-calorie-tracker>
+        </section>
+      }
+    </div>
+  </div>
   } @else {
     <div class="no-user">
       <p>No user session found. Please log in.</p>

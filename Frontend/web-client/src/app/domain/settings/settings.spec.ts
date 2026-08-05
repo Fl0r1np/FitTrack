@@ -6,7 +6,7 @@ import { UserService } from '../../services/user.service';
 import { of, throwError } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { FitnessLevel } from '../auth/auth.models';
+import { FitnessLevel } from '../auth/models';
 
 import { provideRouter } from '@angular/router';
 

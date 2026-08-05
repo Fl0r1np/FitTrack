@@ -7,6 +7,7 @@ import { UserService } from '../../services/user.service';
 import { UserInfo, FitnessLevel } from '../auth/models/';
 import { Subscription, switchMap, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { EmailUnconfirmedBannerComponent } from '../../shared/components/email-unconfirmed-banner/email-unconfirmed-banner.component';
 
 function passwordStrengthValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -27,7 +28,7 @@ function passwordStrengthValidator(): ValidatorFn {
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, EmailUnconfirmedBannerComponent],
   providers: [DatePipe],
   templateUrl: './settings.html',
   styleUrl: './settings.css'

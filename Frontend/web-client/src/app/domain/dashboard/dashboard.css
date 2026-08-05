@@ -147,3 +147,26 @@
     font-size: 1.5rem;
   }
 }
+
+/* Analytics Styles */
+.analytics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.analytics-section h3 {
+  font-size: 1.25rem;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #374151);
+  padding-bottom: 0.5rem;
+}
+
+.weight-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
