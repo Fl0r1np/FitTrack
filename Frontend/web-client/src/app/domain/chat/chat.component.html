@@ -82,16 +82,19 @@
   </div>
 
   <div class="chat-input-area">
+    <div class="verification-warning" *ngIf="!isEmailConfirmed">
+      <p>Please verify your email address to use the chat assistant.</p>
+    </div>
     <div class="input-wrapper">
       <textarea
         class="chat-input"
         [(ngModel)]="userInput"
         (keyup.enter)="$event.preventDefault(); sendMessage()"
         placeholder="Ask Joey for a workout plan or fitness advice..."
-        [disabled]="isLoading">
+        [disabled]="isLoading || !isEmailConfirmed">
       </textarea>
 
-      <button class="send-btn" type="button" (click)="sendMessage()" *ngIf="!isLoading" [disabled]="!userInput.trim()">
+      <button class="send-btn" type="button" (click)="sendMessage()" *ngIf="!isLoading" [disabled]="!userInput.trim() || !isEmailConfirmed">
         Send
       </button>
 

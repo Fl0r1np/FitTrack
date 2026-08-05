@@ -281,3 +281,18 @@
 .chat-input::-webkit-scrollbar-thumb:hover {
   background: var(--gray);
 }
+
+.verification-warning {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.verification-warning p {
+  margin: 0;
+}

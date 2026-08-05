@@ -44,11 +44,6 @@ export class ChatService {
       this.abortController.abort();
     }
 
-    // We create a new AbortController for each request to allow cancellation
-    // However, since Angular's HttpClient doesn't natively take an AbortSignal in older versions,
-    // we use standard RxJS takeUntil pattern in the component, or we can just rely on component unsubscription.
-    // For simplicity, we just return the observable and handle cancellation via RxJS in the component.
-
     return this.http.post<ChatResponse>(`${this.apiUrl}/message`, request);
   }
 }

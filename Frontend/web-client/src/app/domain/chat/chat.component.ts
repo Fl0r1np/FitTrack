@@ -5,6 +5,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { marked } from 'marked';
 import { ChatService } from '../../services/chat.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { AuthService } from '../../services/auth.service';
 import { ChatMessage, ParsedChatResponse } from './models';
 
 @Component({
@@ -18,6 +19,7 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
   messages: ChatMessage[] = [];
   userInput: string = '';
   isLoading: boolean = false;
+  isEmailConfirmed: boolean = false;
 
   @ViewChild('chatScrollContainer') private chatScrollContainer!: ElementRef;
 
@@ -27,11 +29,15 @@ export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {
   constructor(
     private chatService: ChatService,
     private confirmService: ConfirmService,
+    private authService: AuthService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.messages = this.chatService.getHistory();
+    this.authService.currentUser$.pipe(takeUntil(this.destroy$)).subscribe(user => {
+      this.isEmailConfirmed = user?.emailConfirmed ?? false;
+    });
   }
 
   ngAfterViewChecked(): void {
