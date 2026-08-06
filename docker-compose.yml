@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: fittrack-db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Strong_Password123!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  backend:
+    build:
+      context: ./Backend/FitTrack
+      dockerfile: Dockerfile
+    container_name: fittrack-backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Override the default connection string to point to the 'db' container
+      - ConnectionStrings__DefaultConnection=Server=db;Database=FitTrackDb;User Id=sa;Password=Strong_Password123!;TrustServerCertificate=True;
+    depends_on:
+      - db
+    volumes:
+      # Persist file uploads onto a Docker volume
+      - profile_pictures:/app/wwwroot/uploads/profile-pictures
+
+  frontend:
+    build:
+      context: ./Frontend/web-client
+      dockerfile: Dockerfile
+    container_name: fittrack-frontend
+    ports:
+      - "4200:80" # Maps port 4200 on your host to port 80 in Nginx
+    depends_on:
+      - backend
+
+volumes:
+  sql_data:
+  profile_pictures:
