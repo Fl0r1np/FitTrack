@@ -50,7 +50,7 @@
   right: 0;
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: 99;
+  z-index: 9998;
 }
 
 .side-nav {
@@ -62,7 +62,7 @@
   height: 100vh;
   background-color: var(--card-bg, #1a1f2e);
   box-shadow: -4px 0 10px rgba(0, 0, 0, 0.2);
-  z-index: 100;
+  z-index: 9999;
   transition: right 0.3s ease-in-out;
   display: flex;
   flex-direction: column;

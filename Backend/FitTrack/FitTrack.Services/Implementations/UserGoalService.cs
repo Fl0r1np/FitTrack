@@ -27,7 +27,10 @@ namespace FitTrack.Services.Implementations
 
         private UserGoalResponse MapToResponse(UserGoal goal)
         {
-            if (goal == null) return null;
+            if (goal == null)
+            {
+                return null;
+            }
             return new UserGoalResponse
             {
                 Id = goal.Id,
@@ -96,8 +99,10 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to achieve goal {GoalId} for user {UserId}", goalId, userId);
 
             var goal = await _repository.GetGoalByIdAsync(goalId, userId);
-            if (goal == null) throw new KeyNotFoundException("Goal not found.");
-
+            if (goal == null)
+            {
+                throw new KeyNotFoundException("Goal not found.");
+            }
             if (goal.Status != UserGoalStatus.Active)
             {
                 throw new InvalidOperationException("Only active goals can be achieved.");
@@ -121,7 +126,10 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to abandon goal {GoalId} for user {UserId}", goalId, userId);
 
             var goal = await _repository.GetGoalByIdAsync(goalId, userId);
-            if (goal == null) throw new KeyNotFoundException("Goal not found.");
+            if (goal == null)
+            {
+                throw new KeyNotFoundException("Goal not found.");
+            }
 
             if (goal.Status != UserGoalStatus.Active)
             {
@@ -144,7 +152,10 @@ namespace FitTrack.Services.Implementations
             var stats = new UserGoalStatsResponse();
             stats.TotalGoals = goals.Count;
 
-            if (stats.TotalGoals == 0) return stats;
+            if (stats.TotalGoals == 0)
+            {
+                return stats;
+            }
 
             stats.AchievedBeforeTarget = goals.Count(g => g.Status == UserGoalStatus.Achieved && g.AchievedAt <= g.TargetDate);
             stats.AchievedAfterTarget = goals.Count(g => g.Status == UserGoalStatus.Achieved && g.AchievedAt > g.TargetDate);
