@@ -52,9 +52,10 @@ namespace FitTrack.Web.Controllers
             {
                 return StatusCode(429, new { message = "You have exceeded the maximum number of prompts per minute. Please wait a moment and try again." });
             }
-            catch (HttpOperationException)
+            catch (HttpOperationException ex)
             {
-                return StatusCode(502, new { message = "The AI service is currently unavailable or returned an error." });
+                // Temporarily return the exact error message to the frontend for debugging
+                return StatusCode(502, new { message = "The AI service is currently unavailable or returned an error.", details = ex.Message, inner = ex.InnerException?.Message });
             }
             catch (TaskCanceledException)
             {

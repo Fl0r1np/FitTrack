@@ -4,7 +4,7 @@ services:
     container_name: fittrack-db
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "Your_Strong_Password123!"
+      MSSQL_SA_PASSWORD: "Strong_Password123!"
       MSSQL_PID: "Developer"
     ports:
       - "1433:1433"
@@ -18,10 +18,12 @@ services:
     container_name: fittrack-backend
     ports:
       - "8080:8080"
+    env_file:
+      - .env
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       # Override the default connection string to point to the 'db' container
-      - ConnectionStrings__DefaultConnection=Server=db;Database=FitTrackDb;User Id=sa;Password=Your_Strong_Password123!;TrustServerCertificate=True;
+      - ConnectionStrings__DefaultConnection=Server=db;Database=FitTrackDb;User Id=sa;Password=Strong_Password123!;TrustServerCertificate=True;
     depends_on:
       - db
     volumes:

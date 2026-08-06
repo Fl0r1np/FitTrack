@@ -308,7 +308,7 @@ builder.Services.AddControllers();
     // Map Identity API Endpoints
     app.MapIdentityApi<UserEM>();
 
-    app.UseHttpsRedirection();
+    // app.UseHttpsRedirection();
 
     app.UseRateLimiter();
 

@@ -8,6 +8,7 @@ COPY FitTrack.Web/FitTrack.Web.csproj FitTrack.Web/
 COPY FitTrack.Domain/FitTrack.Domain.csproj FitTrack.Domain/
 COPY FitTrack.DataAccess/FitTrack.DataAccess.csproj FitTrack.DataAccess/
 COPY FitTrack.Services/FitTrack.Services.csproj FitTrack.Services/
+COPY FitTrack.Business/FitTrack.Business.csproj FitTrack.Business/
 COPY FitTrack.Common/FitTrack.Common.csproj FitTrack.Common/
 COPY FitTrack.Tests.Integration/FitTrack.Tests.Integration.csproj FitTrack.Tests.Integration/
 COPY FitTrack.Tests.Unit/FitTrack.Tests.Unit.csproj FitTrack.Tests.Unit/
