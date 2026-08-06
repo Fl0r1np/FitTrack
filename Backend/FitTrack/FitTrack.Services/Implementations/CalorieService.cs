@@ -143,17 +143,23 @@ namespace FitTrack.Services.Implementations
         {
             var user = await _userRepository.GetUserByIdAsync(userId);
             if (user == null)
+            {
                 throw new KeyNotFoundException("User not found.");
+            }
 
             if (user.HeightCm <= 0)
+            {
                 throw new InvalidOperationException("User height is missing. Please update your profile.");
+            }
 
             // Get latest weight, fallback to User.WeightKg
             var latestWeightRecord = await _weightRepository.GetLastWeightRecordAsync(userId);
             var latestWeight = latestWeightRecord?.WeightKg ?? user.WeightKg;
 
             if (latestWeight <= 0)
+            {
                 throw new InvalidOperationException("User weight is missing. Please update your profile or add a weight log.");
+            }
 
             int age = DateTime.UtcNow.Year - user.BirthDay.Year;
             if (user.BirthDay.Date > DateTime.UtcNow.AddYears(-age)) age--;
@@ -193,8 +199,10 @@ namespace FitTrack.Services.Implementations
 
         private string GenerateFeedbackMessage(float percentage, UserGoalType goalType, bool hasEntries)
         {
-            if (!hasEntries) return "No calories logged today.";
-
+            if (!hasEntries)
+            {
+                return "No calories logged today.";
+            }
             if (percentage < 80)
             {
                 return goalType == UserGoalType.WeightLoss

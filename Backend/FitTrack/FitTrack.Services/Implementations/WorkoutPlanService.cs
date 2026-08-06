@@ -135,11 +135,15 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to get get the workout plan with the id {id}", id);
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(id);
-            if (plan == null) throw new NotFoundException($"WorkoutPlan with id {id} not found.");
-
+            if (plan == null)
+            {
+                throw new NotFoundException($"WorkoutPlan with id {id} not found.");
+            }
             // Data Privacy: Only author can view private plans
             if (!plan.IsPublic && plan.AuthorId != userId)
+            {
                 throw new ForbiddenException("You do not have access to this private workout plan.");
+            }
 
             var result = MapToDetailResponse(plan);
 
@@ -212,11 +216,14 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Ensuring ownership for user {UserId} on workout plan {PlanId}.", userId, planId);
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(planId);
-            if (plan == null) throw new NotFoundException($"WorkoutPlan with id {planId} not found.");
-
+            if (plan == null)
+            {
+                throw new NotFoundException($"WorkoutPlan with id {planId} not found.");
+            }
             if (plan.AuthorId != userId)
+            {
                 throw new ForbiddenException("You do not have permission to modify this workout plan.");
-
+            }
             _logger.LogInformation("Ownership confirmed for user {UserId} on workout plan {PlanId}.", userId, planId);
             return plan;
         }
@@ -276,7 +283,10 @@ namespace FitTrack.Services.Implementations
 
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
             var day = plan.WorkoutDays.FirstOrDefault(d => d.Id == dayId);
-            if (day == null) throw new NotFoundException($"WorkoutDay with id {dayId} not found in this plan.");
+            if (day == null)
+            {
+                throw new NotFoundException($"WorkoutDay with id {dayId} not found in this plan.");
+            }
 
             day.Name = request.Name;
             day.DayOfWeek = request.DayOfWeek;
@@ -293,7 +303,10 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to delete workout day with id {DayId} from plan {PlanId} for user {UserId}.", dayId, workoutPlanId, userId);
 
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
-            if (!plan.WorkoutDays.Any(d => d.Id == dayId)) throw new NotFoundException($"WorkoutDay with id {dayId} not found in this plan.");
+            if (!plan.WorkoutDays.Any(d => d.Id == dayId))
+            {
+                throw new NotFoundException($"WorkoutDay with id {dayId} not found in this plan.");
+            }
 
             await _planRepo.DeleteWorkoutDayAsync(dayId);
 
@@ -304,11 +317,16 @@ namespace FitTrack.Services.Implementations
         {
             _logger.LogInformation("Attempting to add exercise with id {ExerciseId} to workout day {DayId} in plan {PlanId} for user {UserId}.", request.ExerciseId, dayId, workoutPlanId, userId);
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
-            if (!plan.WorkoutDays.Any(d => d.Id == dayId)) throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
+            if (!plan.WorkoutDays.Any(d => d.Id == dayId))
+            {
+                throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
+            }
 
             var exercise = await _exerciseRepo.GetExerciseByIdAsync(request.ExerciseId);
-            if (exercise == null) throw new NotFoundException($"Exercise with id {request.ExerciseId} not found.");
-
+            if (exercise == null)
+            {
+                throw new NotFoundException($"Exercise with id {request.ExerciseId} not found.");
+            }
             var workoutDayExercise = new WorkoutDayExercise
             {
                 WorkoutDayId = dayId,
@@ -341,10 +359,15 @@ namespace FitTrack.Services.Implementations
 
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
             var day = plan.WorkoutDays.FirstOrDefault(d => d.Id == dayId);
-            if (day == null) throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
-
+            if (day == null)
+            {
+                throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
+            }
             var targetExercise = day.WorkoutExercises.FirstOrDefault(e => e.Id == exerciseId);
-            if (targetExercise == null) throw new NotFoundException($"Exercise with id {exerciseId} not found in this day.");
+            if (targetExercise == null)
+            {
+                throw new NotFoundException($"Exercise with id {exerciseId} not found in this day.");
+            }
 
             targetExercise.Sets = request.Sets;
             targetExercise.SetOrder = request.SetOrder;
@@ -372,10 +395,16 @@ namespace FitTrack.Services.Implementations
 
             var plan = await EnsureOwnershipAsync(userId, workoutPlanId);
             var day = plan.WorkoutDays.FirstOrDefault(d => d.Id == dayId);
-            if (day == null) throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
+            if (day == null)
+            {
+                throw new NotFoundException($"WorkoutDay with id {dayId} not found.");
+            }
 
             var targetExercise = day.WorkoutExercises.FirstOrDefault(e => e.Id == exerciseId);
-            if (targetExercise == null) throw new NotFoundException($"Exercise with id {exerciseId} not found in this day.");
+            if (targetExercise == null)
+            {
+                throw new NotFoundException($"Exercise with id {exerciseId} not found in this day.");
+            }
 
             await _planRepo.DeleteExerciseFromDayAsync(exerciseId);
 
@@ -387,11 +416,15 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to add workout plan {PlanId} to favorites for user {UserId}.", workoutPlanId, userId);
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(workoutPlanId);
-            if (plan == null) throw new NotFoundException($"WorkoutPlan with id {workoutPlanId} not found.");
+            if (plan == null)
+            {
+                throw new NotFoundException($"WorkoutPlan with id {workoutPlanId} not found.");
+            }
 
             if (!plan.IsPublic && plan.AuthorId != userId)
+            {
                 throw new ForbiddenException("Cannot favorite a private plan that you do not own.");
-
+            }
             await _planRepo.AddPlanToFavoritesAsync(userId, workoutPlanId);
 
             _logger.LogInformation("Successfully added workout plan {PlanId} to favorites for user {UserId}.", workoutPlanId, userId);
@@ -411,11 +444,14 @@ namespace FitTrack.Services.Implementations
             _logger.LogInformation("Attempting to set workout plan {PlanId} as current for user {UserId}.", workoutPlanId, userId);
 
             var plan = await _planRepo.GetWorkoutPlanByIdAsync(workoutPlanId);
-            if (plan == null) throw new NotFoundException($"WorkoutPlan with id {workoutPlanId} not found.");
-
+            if (plan == null)
+            {
+                throw new NotFoundException($"WorkoutPlan with id {workoutPlanId} not found.");
+            }
             if (!plan.IsPublic && plan.AuthorId != userId)
+            {
                 throw new ForbiddenException("Cannot set a private plan that you do not own as current.");
-
+            }
             await _planRepo.SetUserCurrentPlanAsync(userId, workoutPlanId);
 
             _logger.LogInformation("Successfully set workout plan {PlanId} as current for user {UserId}.", workoutPlanId, userId);
