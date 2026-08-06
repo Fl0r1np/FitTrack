@@ -1,0 +1,58 @@
+<div class="layout-container">
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="logo-container" routerLink="/dashboard" (click)="closeMenu()">
+      <img src="assets/logo.png" alt="FitTrack Logo" class="logo-img" />
+    </div>
+
+    <button class="menu-toggle-btn" (click)="toggleMenu()" aria-label="Toggle Navigation">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Side Navigation Overlay -->
+  @if (isMenuOpen) {
+    <div class="menu-backdrop" (click)="closeMenu()"></div>
+  }
+
+  <!-- Side Navigation Drawer -->
+  <nav class="side-nav" [class.open]="isMenuOpen">
+    <div class="nav-header">
+      <div class="logo-container desktop-logo" routerLink="/dashboard" (click)="closeMenu()">
+        <img src="assets/logo.png" alt="FitTrack Logo" class="logo-img" />
+      </div>
+      <h2 class="mobile-nav-title">Menu</h2>
+      <button class="close-btn" (click)="closeMenu()">&times;</button>
+    </div>
+    <ul class="nav-list">
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">Dashboard</a>
+      </li>
+      <li>
+        <a routerLink="/workouts" routerLinkActive="active" (click)="closeMenu()">Workouts</a>
+      </li>
+      <li>
+        <a routerLink="/progress" routerLinkActive="active" (click)="closeMenu()">Progress</a>
+      </li>
+      <li>
+        <a routerLink="/chat" routerLinkActive="active" (click)="closeMenu()">Joey AI</a>
+      </li>
+      <li>
+        <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">Settings</a>
+      </li>
+    </ul>
+
+    <div class="nav-footer">
+      <button class="logout-btn" (click)="logout()">Log Out</button>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

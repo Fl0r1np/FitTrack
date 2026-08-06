@@ -1,0 +1,85 @@
+<div class="panel-container">
+
+      <!-- Active Goal Section -->
+      <section class="active-goal-section">
+        <h2 class="section-title">Current Active Goal</h2>
+
+        <div class="active-goal-card glassmorphism" *ngIf="userGoalService.activeGoal$ | async as activeGoal; else noActiveGoal">
+          <div class="goal-header">
+            <span class="goal-type">{{ activeGoal.goalType.replace('([A-Z])', ' $1').trim() }}</span>
+            <div class="status-badge pulse">Active</div>
+          </div>
+
+          <div class="goal-details">
+            <div class="detail-item">
+              <span class="detail-label">Target Date</span>
+              <span class="detail-value">{{ activeGoal.targetDate | date:'mediumDate' }}</span>
+            </div>
+            <div class="detail-item" *ngIf="activeGoal.targetWeightKg">
+              <span class="detail-label">Target Weight</span>
+              <span class="detail-value">{{ activeGoal.targetWeightKg }} kg</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Set On</span>
+              <span class="detail-value">{{ activeGoal.setAt | date:'mediumDate' }}</span>
+            </div>
+          </div>
+
+          <div class="goal-actions">
+            <button class="btn-achieve" (click)="showAchieveModal = true">
+              Mark as Achieved 🚀
+            </button>
+          </div>
+        </div>
+
+        <app-achieve-goal-modal
+          *ngIf="showAchieveModal && (userGoalService.activeGoal$ | async) as activeGoal"
+          [goalId]="activeGoal.id"
+          (close)="showAchieveModal = false">
+        </app-achieve-goal-modal>
+
+        <ng-template #noActiveGoal>
+          <div class="empty-state glassmorphism">
+            <div class="empty-icon">🎯</div>
+            <h3>No Active Goal</h3>
+            <p>Set a new goal to track your fitness journey.</p>
+            <p class="hint">Use the '+' button below to get started.</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <h2 class="section-title">Analytics</h2>
+        <app-goal-stats [stats]="userGoalService.stats$ | async"></app-goal-stats>
+      </section>
+
+      <!-- Goal History Section -->
+      <section class="history-section">
+        <h2 class="section-title">Goal History</h2>
+
+        <div class="history-list">
+          <div class="history-item glassmorphism" *ngFor="let goal of userGoalService.completedGoals$ | async">
+            <div class="history-left">
+              <div class="history-type">{{ goal.goalType.replace('([A-Z])', ' $1').trim() }}</div>
+              <div class="history-dates">
+                Set: {{ goal.setAt | date:'shortDate' }}
+                <span class="arrow">→</span>
+                Achieved: {{ goal.achievedAt | date:'shortDate' }}
+              </div>
+              <div class="history-notes" *ngIf="goal.notes && goal.notes !== 'None'">
+                "{{ goal.notes }}"
+              </div>
+            </div>
+            <div class="history-right" *ngIf="goal.targetWeightKg">
+              <span class="history-weight">{{ goal.targetWeightKg }} kg</span>
+            </div>
+          </div>
+
+          <div *ngIf="(userGoalService.completedGoals$ | async)?.length === 0" class="empty-history">
+            No completed goals yet. Keep pushing!
+          </div>
+        </div>
+      </section>
+
+    </div>

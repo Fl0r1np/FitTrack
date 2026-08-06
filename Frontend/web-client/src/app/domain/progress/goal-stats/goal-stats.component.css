@@ -1,0 +1,115 @@
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+    .glassmorphism {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+    }
+    .stat-card {
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-bg);
+    }
+    .stat-card.full-width {
+      grid-column: 1 / -1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .stat-icon {
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+    }
+    .progress-icon { color: var(--green); }
+    .success-icon { color: var(--green); }
+    .active-icon { color: #f59e0b; }
+
+    .stat-content {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+.stat-label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: normal;
+  line-height: 1.2;
+}
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 0.2rem;
+    }
+    .pie-layout {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .pie-chart-wrapper {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+    }
+    .pie-chart {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex: 1;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .legend-name {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .legend-value {
+      font-size: 0.85rem;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .pie-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+    }

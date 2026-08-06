@@ -1,0 +1,71 @@
+<div class="panel-container">
+
+  <section class="current-plan-section">
+    <h2 class="section-title">Current Workout Plan</h2>
+    <div *ngIf="loading" class="loading-state">Loading...</div>
+    <div *ngIf="!loading && currentPlan">
+      <app-workout-plan-card
+        [plan]="currentPlan"
+        [showDetails]="true"
+        [showRemove]="true"
+        removeLabel="Unselect"
+        (onRemove)="onUnselectCurrent()"
+        (onDetails)="onDetails($event)">
+      </app-workout-plan-card>
+    </div>
+    <div *ngIf="!loading && !currentPlan" class="empty-state glassmorphism">
+      <div class="empty-icon">📌</div>
+      <h3>No Current Plan</h3>
+      <p>You haven't selected a current workout plan.</p>
+    </div>
+  </section>
+
+  <section class="favorite-plans-section">
+    <h2 class="section-title">Favorite Workout Plans</h2>
+    <div *ngIf="loading" class="loading-state">Loading...</div>
+    <div class="plans-list" *ngIf="!loading && favoritePlans.length > 0">
+      <app-workout-plan-card
+        *ngFor="let plan of favoritePlans"
+        [plan]="plan"
+        [showDetails]="true"
+        [showUse]="true"
+        [isCurrent]="currentPlan?.id === plan.id"
+        [showRemove]="true"
+        removeLabel="Remove"
+        (onUse)="onSelectPlan($event)"
+        (onDetails)="onDetails($event)"
+        (onRemove)="onRemoveFavorite($event)">
+      </app-workout-plan-card>
+    </div>
+    <div *ngIf="!loading && favoritePlans.length === 0" class="empty-state glassmorphism">
+      <div class="empty-icon">⭐️</div>
+      <h3>No Favorites Yet</h3>
+      <p>Find public plans and add them to your favorites!</p>
+    </div>
+  </section>
+
+  <section class="own-plans-section">
+    <h2 class="section-title">My Authored Plans</h2>
+    <div *ngIf="loading" class="loading-state">Loading...</div>
+    <div class="plans-list" *ngIf="!loading && ownPlans.length > 0">
+      <app-workout-plan-card
+        *ngFor="let plan of ownPlans"
+        [plan]="plan"
+        [showDetails]="true"
+        [showUse]="true"
+        [isCurrent]="currentPlan?.id === plan.id"
+        [showRemove]="true"
+        removeLabel="Delete"
+        (onUse)="onSelectPlan($event)"
+        (onDetails)="onDetails($event)"
+        (onRemove)="onDeleteOwnPlan($event)">
+      </app-workout-plan-card>
+    </div>
+    <div *ngIf="!loading && ownPlans.length === 0" class="empty-state glassmorphism">
+      <div class="empty-icon">📝</div>
+      <h3>No Plans Created</h3>
+      <p>Create a workout plan to see it here.</p>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,194 @@
+<div class="register-container">
+  <div class="card">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="FitTrack Logo" class="logo-img" />
+    </div>
+
+    <div class="header">
+      <h1>Create an Account</h1>
+      <p>Start your fitness journey today</p>
+    </div>
+
+    <!-- Global API Error Message -->
+    @if (apiError) {
+      <div class="error-container">
+        <p class="error-title">{{ apiError.message }}</p>
+        @if (apiError.errors.length > 0) {
+          <ul class="error-list">
+            @for (err of apiError.errors; track err) {
+              <li>{{ err }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-field">
+          <label>Full Name</label>
+          <div class="input-group" [class.has-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <input type="text" formControlName="fullName" placeholder="e.g. Florin Puscas" />
+          </div>
+          @if (registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched) {
+            <span class="validation-error">Full name is required.</span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label>Email</label>
+          <div class="input-group" [class.has-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <input type="email" formControlName="email" placeholder="Email Address" />
+          </div>
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <span class="validation-error">Valid email is required.</span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="form-field">
+          <label>Password</label>
+          <div class="input-group" [class.has-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" />
+            <button type="button" class="eye-toggle" (click)="togglePasswordVisibility()">
+              @if (showPassword) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              }
+            </button>
+          </div>
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+            <span class="validation-error">
+              @if (registerForm.get('password')?.errors?.['required']) {
+                Password is required.
+              } @else if (registerForm.get('password')?.errors?.['minlength']) {
+                Password must be at least 8 characters.
+              } @else if (registerForm.get('password')?.errors?.['passwordStrength']) {
+                Needs uppercase, lowercase, and a special character.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-field">
+          <label>Confirm Password</label>
+          <div class="input-group" [class.has-error]="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Rewrite Password" />
+            <button type="button" class="eye-toggle" (click)="toggleConfirmPasswordVisibility()">
+              @if (showConfirmPassword) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              }
+            </button>
+          </div>
+          @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+            <span class="validation-error">Passwords do not match.</span>
+          }
+        </div>
+
+        <!-- Birthday -->
+        <div class="form-field">
+          <label>Birthday</label>
+          <div class="input-group" [class.has-error]="registerForm.get('birthDay')?.invalid && registerForm.get('birthDay')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <input type="date" formControlName="birthDay" />
+          </div>
+          @if (registerForm.get('birthDay')?.invalid && registerForm.get('birthDay')?.touched) {
+            <span class="validation-error">Birthday is required.</span>
+          }
+        </div>
+
+        <!-- Weight -->
+        <div class="form-field">
+          <label>Weight (kg)</label>
+          <div class="input-group" [class.has-error]="registerForm.get('weightKg')?.invalid && registerForm.get('weightKg')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect><path d="M8 10h8a4 4 0 0 0-8 0z"></path><line x1="12" y1="10" x2="12" y2="7"></line></svg>
+            </div>
+            <input type="number" formControlName="weightKg" placeholder="65" />
+          </div>
+          @if (registerForm.get('weightKg')?.invalid && registerForm.get('weightKg')?.touched) {
+            <span class="validation-error">Valid weight is required.</span>
+          }
+        </div>
+
+        <!-- Height -->
+        <div class="form-field">
+          <label>Height (cm)</label>
+          <div class="input-group" [class.has-error]="registerForm.get('heightCm')?.invalid && registerForm.get('heightCm')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20"></path><path d="M4 6h4"></path><path d="M4 10h4"></path><path d="M4 14h4"></path><path d="M4 18h4"></path><path d="M14 6h6"></path><path d="M14 10h6"></path></svg>
+            </div>
+            <input type="number" formControlName="heightCm" placeholder="175" />
+          </div>
+          @if (registerForm.get('heightCm')?.invalid && registerForm.get('heightCm')?.touched) {
+            <span class="validation-error">Valid height is required.</span>
+          }
+        </div>
+
+        <!-- Fitness Level (Full Width) -->
+        <div class="form-field full-width">
+          <label>Fitness Level</label>
+          <div class="input-group select-wrapper" [class.has-error]="registerForm.get('fitnessLevel')?.invalid && registerForm.get('fitnessLevel')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <select formControlName="fitnessLevel" class="custom-select">
+              <option value="" disabled selected>Select your current level</option>
+              <option [value]="FitnessLevel.Beginner">Beginner</option>
+              <option [value]="FitnessLevel.Novice">Novice</option>
+              <option [value]="FitnessLevel.Intermediate">Intermediate</option>
+              <option [value]="FitnessLevel.Advanced">Advanced</option>
+              <option [value]="FitnessLevel.Expert">Expert</option>
+            </select>
+          </div>
+          @if (registerForm.get('fitnessLevel')?.invalid && registerForm.get('fitnessLevel')?.touched) {
+            <span class="validation-error">Fitness level is required.</span>
+          }
+        </div>
+
+        <!-- Gender (Full Width) -->
+        <div class="form-field full-width">
+          <label>Gender</label>
+          <div class="gender-toggle-container">
+            <button type="button" class="gender-btn" [class.active]="registerForm.get('gender')?.value === 'Male'" (click)="setGender('Male')">Male</button>
+            <span class="gender-divider">/</span>
+            <button type="button" class="gender-btn" [class.active]="registerForm.get('gender')?.value === 'Female'" (click)="setGender('Female')">Female</button>
+            <span class="gender-divider">/</span>
+            <button type="button" class="gender-btn" [class.active]="registerForm.get('gender')?.value === 'Other'" (click)="setGender('Other')">Other</button>
+          </div>
+          @if (registerForm.get('gender')?.invalid && registerForm.get('gender')?.touched) {
+            <span class="validation-error">Gender selection is required.</span>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary mt-2" [disabled]="isLoading">
+        @if (isLoading) { Loading... } @else { Sign Up }
+      </button>
+    </form>
+
+    <div class="footer">
+      <p>Already have an account? <a routerLink="/login">Log In</a></p>
+    </div>
+  </div>
+</div>

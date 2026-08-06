@@ -1,0 +1,45 @@
+<div class="workouts-page">
+  <header class="page-header desktop-only">
+    <h1 class="page-title">Workout Plans</h1>
+    <nav class="desktop-tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'me'" (click)="activeTab = 'me'">👤 Me</button>
+      <button class="tab-btn" [class.active]="activeTab === 'plans'" (click)="activeTab = 'plans'">📋 Plans</button>
+
+      <button class="add-btn-desktop" (click)="onAddFabClicked()">
+        + Add Workout Plan
+      </button>
+    </nav>
+  </header>
+
+  <div class="content-area">
+    <ng-container *ngIf="activeTab === 'me'">
+      <app-me-tab></app-me-tab>
+    </ng-container>
+    <ng-container *ngIf="activeTab === 'plans'">
+      <app-plans-tab></app-plans-tab>
+    </ng-container>
+  </div>
+
+  <!-- Mobile Floating Action Button (Standalone) -->
+  <button class="mobile-floating-fab" (click)="onAddFabClicked()">
+    +
+  </button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <div class="nav-item" [class.active]="activeTab === 'me'" (click)="activeTab = 'me'">
+      <div class="nav-icon">👤</div>
+      <span class="nav-label">Me</span>
+    </div>
+
+    <div class="nav-item" [class.active]="activeTab === 'plans'" (click)="activeTab = 'plans'">
+      <div class="nav-icon">📋</div>
+      <span class="nav-label">Plans</span>
+    </div>
+  </nav>
+
+  <app-create-workout-plan-modal
+    *ngIf="showCreateModal"
+    (close)="showCreateModal = false">
+  </app-create-workout-plan-modal>
+</div>

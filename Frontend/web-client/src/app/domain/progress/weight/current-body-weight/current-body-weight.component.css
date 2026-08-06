@@ -1,0 +1,119 @@
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1.2rem;
+  background: linear-gradient(to bottom, var(--green), var(--green));
+  border-radius: 4px;
+}
+.glassmorphism {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+.active-goal-card {
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.goal-type {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+}
+.status-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+.goal-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+.detail-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 0.2rem;
+}
+.detail-value {
+  font-size: 1.1rem;
+  color: #f8fafc;
+  font-weight: 500;
+}
+.notes-value {
+  font-style: italic;
+  font-size: 1rem;
+  white-space: pre-wrap;
+  color: #cbd5e1;
+}
+.empty-state {
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+.empty-state h3 {
+  color: white;
+  margin: 0 0 0.5rem 0;
+}
+.empty-state p {
+  color: #94a3b8;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.empty-state .hint {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-style: italic;
+}
+.slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="card text-center confirm-card">
+
+    <div *ngIf="isLoading" class="state-container">
+      <div class="spinner"></div>
+      <h1 class="state-title">Confirming your email...</h1>
+      <p class="state-desc">Please wait while we verify your confirmation code.</p>
+    </div>
+
+    <div *ngIf="!isLoading && isSuccess" class="state-container">
+      <div class="icon-circle success">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h1 class="state-title text-success">Email Confirmed!</h1>
+      <p class="state-desc">Thank you for confirming your email address. Your account is now fully verified.</p>
+      <button *ngIf="isLoggedIn" class="btn-primary w-100" routerLink="/dashboard">Continue to Dashboard</button>
+      <button *ngIf="!isLoggedIn" class="btn-primary w-100" routerLink="/login">Continue to Login</button>
+    </div>
+
+    <div *ngIf="!isLoading && !isSuccess" class="state-container">
+      <div class="icon-circle error">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      </div>
+      <h1 class="state-title text-danger">Verification Failed</h1>
+      <p class="state-desc">{{ errorMessage }}</p>
+      <button *ngIf="isLoggedIn" class="btn-primary w-100 mt-4" routerLink="/dashboard">Return to Dashboard</button>
+      <button *ngIf="!isLoggedIn" class="btn-primary w-100 mt-4" routerLink="/login">Return to Login</button>
+    </div>
+
+  </div>
+</div>

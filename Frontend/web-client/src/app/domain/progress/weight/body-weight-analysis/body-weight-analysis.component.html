@@ -1,0 +1,47 @@
+<section class="stats-section">
+  <h2 class="section-title" *ngIf="!hideTitles">Analytics</h2>
+  <div class="stats-row" *ngIf="stats && stats.lowestWeightKg !== undefined && stats.highestWeightKg !== undefined">
+    <div class="active-goal-card glassmorphism slide-up mini-card">
+      <div class="goal-header">
+        <span class="goal-type">Lowest Weight</span>
+        <div class="status-badge color-down">⬇️</div>
+      </div>
+      <div class="goal-details">
+        <div class="detail-item">
+          <span class="detail-value stat-giant">{{ stats.lowestWeightKg }} kg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="active-goal-card glassmorphism slide-up mini-card">
+      <div class="goal-header">
+        <span class="goal-type">Highest Weight</span>
+        <div class="status-badge color-up">⬆️</div>
+      </div>
+      <div class="goal-details">
+        <div class="detail-item">
+          <span class="detail-value stat-giant">{{ stats.highestWeightKg }} kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title" style="margin-top: 2rem;" *ngIf="!hideTitles">Weight History Chart</h2>
+  <div class="active-goal-card glassmorphism slide-up">
+    <div class="chart-wrapper" *ngIf="history.length > 0; else noChartData">
+      <canvas baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        [type]="lineChartType">
+      </canvas>
+    </div>
+
+    <ng-template #noChartData>
+      <div class="empty-state">
+        <div class="empty-icon">📈</div>
+        <h3>No Data</h3>
+        <p>Not enough data to display a chart. Add some weight records first!</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

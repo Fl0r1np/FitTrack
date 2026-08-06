@@ -427,3 +427,10 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+http-client.env.json.user
+
+council/
+Backend/FitTrack/.github/
+
+Backend/FitTrack/FitTrack.Web/wwwroot/uploads/profile-pictures/
