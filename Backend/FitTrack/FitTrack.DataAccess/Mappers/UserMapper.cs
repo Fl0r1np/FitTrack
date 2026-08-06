@@ -1,4 +1,4 @@
-﻿using FitTrack.DataAccess.Models;
+using FitTrack.DataAccess.Models;
 using FitTrack.Domain.Entities;
 using FitTrack.Domain.Enums;
 using System;
@@ -23,6 +23,7 @@ namespace FitTrack.DataAccess.Mappers
                 BirthDay = entityModel.BirthDay,
                 Gender = entityModel.Gender,
                 WeightKg = entityModel.WeightKg,
+                HeightCm = entityModel.HeightCm,
                 ProfilePictureUrl = entityModel.ProfilePictureFilename,
                 FitnessLevel = entityModel.FitnessLevel
             };
@@ -42,6 +43,7 @@ namespace FitTrack.DataAccess.Mappers
                 BirthDay = domainEntity.BirthDay,
                 Gender = domainEntity.Gender,
                 WeightKg = domainEntity.WeightKg,
+                HeightCm = domainEntity.HeightCm,
                 ProfilePictureFilename = domainEntity.ProfilePictureUrl,
                 FitnessLevel = domainEntity.FitnessLevel
 

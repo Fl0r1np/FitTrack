@@ -83,6 +83,26 @@ namespace FitTrack.Services.Implementations
 
             var responseContent = responseMessage.Content ?? "{}";
 
+            // Strip markdown code block if Gemini wrapped the JSON
+            responseContent = responseContent.Trim();
+            if (responseContent.StartsWith("```json", StringComparison.OrdinalIgnoreCase))
+            {
+                responseContent = responseContent.Substring(7);
+                if (responseContent.EndsWith("```"))
+                {
+                    responseContent = responseContent.Substring(0, responseContent.Length - 3);
+                }
+            }
+            else if (responseContent.StartsWith("```", StringComparison.OrdinalIgnoreCase))
+            {
+                responseContent = responseContent.Substring(3);
+                if (responseContent.EndsWith("```"))
+                {
+                    responseContent = responseContent.Substring(0, responseContent.Length - 3);
+                }
+            }
+            responseContent = responseContent.Trim();
+
             // Try parse JSON to extract the Message or just return RawJson
             string message = "I'm sorry, I couldn't process that.";
             try

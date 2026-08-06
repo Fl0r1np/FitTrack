@@ -45,6 +45,8 @@ export class Settings implements OnInit, OnDestroy {
     fullName: '',
     gender: '',
     birthDay: '',
+    weightKg: 0,
+    heightCm: 0,
     fitnessLevel: FitnessLevel.Beginner,
     email: '',
     emailConfirmed: false
@@ -118,6 +120,17 @@ export class Settings implements OnInit, OnDestroy {
           if (this.user.birthDay) {
             this.user.birthDay = this.datePipe.transform(this.user.birthDay, 'yyyy-MM-dd') || '';
           }
+
+          if (typeof this.user.fitnessLevel === 'string') {
+            const stringVal = this.user.fitnessLevel as string;
+            const enumKey = Object.keys(FitnessLevel).find(key => key.toLowerCase() === stringVal.toLowerCase());
+            if (enumKey) {
+              this.user.fitnessLevel = FitnessLevel[enumKey as keyof typeof FitnessLevel];
+              if (this.originalUser) {
+                this.originalUser.fitnessLevel = this.user.fitnessLevel;
+              }
+            }
+          }
         } else {
           if (this.originalUser) {
             this.originalUser.profilePictureUrl = currentUser.profilePictureUrl;
@@ -182,11 +195,21 @@ export class Settings implements OnInit, OnDestroy {
     if (!this.user.id || this.isSaving) return;
     this.isSaving = true;
 
+    let mappedFitnessLevel = Number(this.user.fitnessLevel);
+    if (isNaN(mappedFitnessLevel) && typeof this.user.fitnessLevel === 'string') {
+      const stringVal = this.user.fitnessLevel as string;
+      const enumKey = Object.keys(FitnessLevel).find(key => key.toLowerCase() === stringVal.toLowerCase());
+      if (enumKey) {
+        mappedFitnessLevel = FitnessLevel[enumKey as keyof typeof FitnessLevel];
+      }
+    }
+
     const payload = {
       fullName: this.user.fullName,
       birthDay: new Date(this.user.birthDay).toISOString(),
       gender: this.user.gender,
-      fitnessLevel: Number(this.user.fitnessLevel) as FitnessLevel
+      heightCm: Number(this.user.heightCm),
+      fitnessLevel: mappedFitnessLevel as FitnessLevel
     };
 
     this.authService.updateProfile(this.user.id, payload).pipe(

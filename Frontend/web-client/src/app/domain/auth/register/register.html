@@ -131,6 +131,20 @@
           }
         </div>
 
+        <!-- Height -->
+        <div class="form-field">
+          <label>Height (cm)</label>
+          <div class="input-group" [class.has-error]="registerForm.get('heightCm')?.invalid && registerForm.get('heightCm')?.touched">
+            <div class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20"></path><path d="M4 6h4"></path><path d="M4 10h4"></path><path d="M4 14h4"></path><path d="M4 18h4"></path><path d="M14 6h6"></path><path d="M14 10h6"></path></svg>
+            </div>
+            <input type="number" formControlName="heightCm" placeholder="175" />
+          </div>
+          @if (registerForm.get('heightCm')?.invalid && registerForm.get('heightCm')?.touched) {
+            <span class="validation-error">Valid height is required.</span>
+          }
+        </div>
+
         <!-- Fitness Level (Full Width) -->
         <div class="form-field full-width">
           <label>Fitness Level</label>

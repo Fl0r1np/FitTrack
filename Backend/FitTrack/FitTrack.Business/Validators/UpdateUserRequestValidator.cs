@@ -25,6 +25,11 @@ namespace FitTrack.Business.Validators
 
             RuleFor(x => x.Gender)
                 .IsInEnum().WithMessage("Gender must be one of the following values: Male, Female, Other.");
+
+            RuleFor(x => x.HeightCm)
+                .NotEmpty().WithMessage("Height is required.")
+                .GreaterThan(0).WithMessage("Height must be greater than 0 cm.")
+                .LessThan(300).WithMessage("Height must be a valid value.");
         }
     }
 }

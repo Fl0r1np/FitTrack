@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserGoalsPanelComponent } from './user-goals/user-goals-panel.component';
 import { CreateGoalModalComponent } from './create-goal/create-goal-modal.component';
 import { AddBodyWeightComponent } from './weight/add-body-weight/add-body-weight.component';
 import { CurrentBodyWeightComponent } from './weight/current-body-weight/current-body-weight.component';
 import { BodyWeightAnalysisComponent } from './weight/body-weight-analysis/body-weight-analysis.component';
+import { CalorieTracker } from './calorie-tracker/calorie-tracker';
+import { AddCalorieModalComponent } from './calorie-tracker/add-calorie-modal/add-calorie-modal.component';
 import { UserGoalService } from '../../services/user-goal.service';
 import { Observable, map } from 'rxjs';
 
@@ -17,15 +19,21 @@ import { Observable, map } from 'rxjs';
     CreateGoalModalComponent,
     AddBodyWeightComponent,
     CurrentBodyWeightComponent,
-    BodyWeightAnalysisComponent
+    CurrentBodyWeightComponent,
+    BodyWeightAnalysisComponent,
+    CalorieTracker,
+    AddCalorieModalComponent
   ],
   templateUrl: './progress.component.html',
   styleUrls: ['./progress.component.css']
 })
 export class Progress {
-  activeTab: 'goals' | 'weight' = 'goals';
+  @ViewChild(CalorieTracker) calorieTracker!: CalorieTracker;
+
+  activeTab: 'goals' | 'weight' | 'calories' = 'goals';
   showAddGoalModal = false;
   showAddWeightModal = false;
+  showAddCalorieModal = false;
 
   hasActiveGoal$: Observable<boolean>;
 
@@ -45,6 +53,15 @@ export class Progress {
       }).unsubscribe();
     } else if (this.activeTab === 'weight') {
       this.showAddWeightModal = true;
+    } else if (this.activeTab === 'calories') {
+      this.showAddCalorieModal = true;
+    }
+  }
+
+  onAddCalorieModalClosed(success: boolean) {
+    this.showAddCalorieModal = false;
+    if (success && this.calorieTracker) {
+      this.calorieTracker.refreshData();
     }
   }
 }

@@ -62,6 +62,7 @@ namespace FitTrack.DataAccess.Repositories.Implementations
             userModel.BirthDay = user.BirthDay;
             userModel.Gender = user.Gender;
             userModel.WeightKg = user.WeightKg;
+            userModel.HeightCm = user.HeightCm;
             userModel.FitnessLevel = user.FitnessLevel;
             userModel.ProfilePictureFilename = user.ProfilePictureUrl;
 

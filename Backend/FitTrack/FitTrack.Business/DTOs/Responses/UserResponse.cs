@@ -15,6 +15,7 @@ namespace FitTrack.Business.DTOs.Responses
         public DateTime BirthDay { get; set; }
         public string Gender { get; set; } = string.Empty;
         public float WeightKg { get; set; }
+        public float HeightCm { get; set; }
         public FitnessLevel FitnessLevel { get; set; }
         public string ProfilePictureUrl { get; set; } = string.Empty;
         public bool EmailConfirmed { get; set; }

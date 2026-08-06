@@ -7,5 +7,6 @@ export interface RegisterRequest {
   birthDay: string;
   gender: string;
   weightKg: number;
+  heightCm: number;
   fitnessLevel: FitnessLevel;
 }

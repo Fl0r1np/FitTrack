@@ -47,6 +47,11 @@ namespace FitTrack.Business.Validators
                 .GreaterThan(0).WithMessage("Weight must be greater than 0 kg.")
                 .LessThan(500).WithMessage("Weight must be a valid value.");
 
+            // Height Rules
+            RuleFor(x => x.HeightCm)
+                .NotEmpty().WithMessage("Height is required.")
+                .GreaterThan(0).WithMessage("Height must be greater than 0 cm.")
+                .LessThan(300).WithMessage("Height must be a valid value.");
 
             // Fitness Level Rules
             RuleFor(x => x.FitnessLevel)

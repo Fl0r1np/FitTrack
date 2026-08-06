@@ -100,6 +100,35 @@ namespace FitTrack.DataAccess.Migrations
                     b.ToTable("UserBodyWeights", (string)null);
                 });
 
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserCalorieLogEM", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<float>("CaloriesKcal")
+                        .HasColumnType("real");
+
+                    b.Property<DateTime>("LoggedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserCalorieLogs");
+                });
+
             modelBuilder.Entity("FitTrack.DataAccess.Models.UserEM", b =>
                 {
                     b.Property<Guid>("Id")
@@ -135,6 +164,9 @@ namespace FitTrack.DataAccess.Migrations
                     b.Property<string>("Gender")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<float>("HeightCm")
+                        .HasColumnType("real");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -616,6 +648,17 @@ namespace FitTrack.DataAccess.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("FitTrack.DataAccess.Models.UserCalorieLogEM", b =>
+                {
+                    b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
+                        .WithMany("CalorieLogs")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("FitTrack.DataAccess.Models.UserGoalEM", b =>
                 {
                     b.HasOne("FitTrack.DataAccess.Models.UserEM", "User")
@@ -785,6 +828,8 @@ namespace FitTrack.DataAccess.Migrations
             modelBuilder.Entity("FitTrack.DataAccess.Models.UserEM", b =>
                 {
                     b.Navigation("BodyWeights");
+
+                    b.Navigation("CalorieLogs");
 
                     b.Navigation("CreatedExercises");
 

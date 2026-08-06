@@ -19,10 +19,12 @@ namespace FitTrack.Web.Controllers
     public class ChatController : ControllerBase
     {
         private readonly IChatbotService _chatbotService;
+        private readonly IAuthService _authService;
 
-        public ChatController(IChatbotService chatbotService)
+        public ChatController(IChatbotService chatbotService, IAuthService authService)
         {
             _chatbotService = chatbotService;
+            _authService = authService;
         }
 
         [HttpPost("message")]
@@ -33,6 +35,12 @@ namespace FitTrack.Web.Controllers
             if (string.IsNullOrEmpty(userIdString) || !Guid.TryParse(userIdString, out var userId))
             {
                 return Unauthorized(new { message = "Invalid user token." });
+            }
+
+            var isEmailConfirmed = await _authService.IsEmailConfirmedAsync(userIdString);
+            if (!isEmailConfirmed)
+            {
+                return StatusCode(403, new { message = "Email verification is required to use the chat assistant." });
             }
 
             try

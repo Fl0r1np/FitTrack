@@ -23,6 +23,8 @@ namespace FitTrack.DataAccess.Models
 
         public string ProfilePictureFilename { get; set; }
 
+        public float HeightCm { get; set; }
+
         public FitnessLevel FitnessLevel { get; set; }
 
         // Navigation properties
@@ -37,6 +39,8 @@ namespace FitTrack.DataAccess.Models
         public ICollection<WorkoutSessionEM> WorkoutSessions { get; set; } // One-to-many
 
         public ICollection<UserWorkoutPlansEM> WorkoutPlans { get; set; } // Junction
+
+        public ICollection<UserCalorieLogEM> CalorieLogs { get; set; } // One-to-many
 
     }
 }

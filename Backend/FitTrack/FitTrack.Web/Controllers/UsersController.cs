@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
+using FluentValidation;
 
 namespace FitTrack.Web.Controllers
 {
@@ -19,16 +20,19 @@ namespace FitTrack.Web.Controllers
         private readonly IUserService _userService;
         private readonly IUserWeightService _userWeightService;
         private readonly IAuthService _authService;
+        private readonly AbstractValidator<UpdateUserRequest> _updateUserValidator;
 
         public UsersController(
             IUserService userService,
             IUserWeightService userWeightService,
-            IAuthService authService
+            IAuthService authService,
+            AbstractValidator<UpdateUserRequest> updateUserValidator
             )
         {
             _userService = userService;
             _userWeightService = userWeightService;
             _authService = authService;
+            _updateUserValidator = updateUserValidator;
         }
 
         [HttpGet("{id}")]
@@ -57,6 +61,12 @@ namespace FitTrack.Web.Controllers
             if (!IsUserAuthorizedForAction(id))
             {
                 return Forbid();
+            }
+
+            var validationResult = await _updateUserValidator.ValidateAsync(request);
+            if (!validationResult.IsValid)
+            {
+                return BadRequest(new { message = "Validation failed", errors = validationResult.Errors.Select(e => e.ErrorMessage) });
             }
 
             try

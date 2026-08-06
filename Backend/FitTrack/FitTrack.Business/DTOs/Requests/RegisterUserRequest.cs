@@ -22,6 +22,8 @@ namespace FitTrack.Business.DTOs.Requests
 
         public float WeightKg { get; set; }
 
+        public float HeightCm { get; set; }
+
         public FitnessLevel FitnessLevel { get; set; }
 
     }

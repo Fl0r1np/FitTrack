@@ -7,6 +7,7 @@ export interface UserInfo {
   birthDay: string;
   gender: string;
   weightKg: number;
+  heightCm: number;
   fitnessLevel: FitnessLevel;
   profilePictureUrl?: string;
   emailConfirmed: boolean;

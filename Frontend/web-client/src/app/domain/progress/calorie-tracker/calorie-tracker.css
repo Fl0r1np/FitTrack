@@ -1,0 +1,153 @@
+.calorie-tracker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.no-goal-message {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--card-bg);
+  border-radius: 12px;
+}
+
+.no-goal-message .icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.no-goal-message h2 {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.no-goal-message p {
+  color: var(--gray);
+}
+
+.summary-card, .add-log-card, .chart-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.summary-card h2, .add-log-card h3, .chart-card h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-item .label {
+  font-size: 0.9rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-item .value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-item .value.over-target {
+  color: #ef4444; /* red warning color */
+}
+
+.progress-bar-container {
+  height: 12px;
+  background: var(--input-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--green);
+  transition: width 0.5s ease-out;
+}
+
+.progress-bar.warning {
+  background: #ef4444;
+}
+
+.feedback-msg {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.feedback-msg.warning-text {
+  color: #ef4444;
+}
+
+.add-log-form {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-group {
+  flex: 1;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.submit-btn {
+  padding: 0.8rem 2rem;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.submit-btn:disabled {
+  background: var(--border-color);
+  color: var(--gray);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}

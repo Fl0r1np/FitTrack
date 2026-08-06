@@ -1,4 +1,4 @@
-﻿using FitTrack.DataAccess.Models;
+using FitTrack.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +13,8 @@ namespace FitTrack.DataAccess
 {
     public class FitTrackDbContext(DbContextOptions<FitTrackDbContext> options) : IdentityDbContext<UserEM, IdentityRole<Guid>, Guid>(options)
     {
+
+        public DbSet<UserCalorieLogEM> UserCalorieLogs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

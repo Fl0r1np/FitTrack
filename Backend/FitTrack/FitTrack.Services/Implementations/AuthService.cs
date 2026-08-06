@@ -79,6 +79,7 @@ namespace FitTrack.Services.Implementations
                 BirthDay = request.BirthDay,
                 Gender = request.Gender,
                 WeightKg = request.WeightKg,
+                HeightCm = request.HeightCm,
                 FitnessLevel = request.FitnessLevel
             };
 
@@ -104,6 +105,7 @@ namespace FitTrack.Services.Implementations
                 BirthDay = user.BirthDay,
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
+                HeightCm = user.HeightCm,
                 FitnessLevel = user.FitnessLevel
             };
 
@@ -153,6 +155,7 @@ namespace FitTrack.Services.Implementations
                 BirthDay = user.BirthDay,
                 Gender = user.Gender.ToString(),
                 WeightKg = user.WeightKg,
+                HeightCm = user.HeightCm,
                 FitnessLevel = user.FitnessLevel,
                 ProfilePictureUrl = string.IsNullOrEmpty(user.ProfilePictureUrl) ? null : $"{_fileStorageSettings.ProfilePicturesRelativeUrl}/{user.ProfilePictureUrl}",
                 EmailConfirmed = await _authRepository.IsEmailConfirmedAsync(user.Id.ToString())
