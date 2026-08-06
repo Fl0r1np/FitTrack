@@ -79,7 +79,12 @@ try
     builder.Services.AddTransient<Kernel>(sp =>
     {
         var kernelBuilder = Kernel.CreateBuilder();
-        kernelBuilder.AddGoogleAIGeminiChatCompletion("gemini-3.6-flash", sp.GetRequiredService<IConfiguration>()["Gemini:ApiKey"] ?? "DUMMY_KEY");
+        //kernelBuilder.AddGoogleAIGeminiChatCompletion("gemini-3.6-flash", sp.GetRequiredService<IConfiguration>()["Gemini:ApiKey"] ?? "DUMMY_KEY");
+        kernelBuilder.AddOpenAIChatCompletion(
+            modelId: "llama3.1:8b",
+            apiKey: "irrelevant",
+            endpoint: new Uri("http://host.docker.internal:11434/v1")
+        );
         var workoutRepo = sp.GetRequiredService<IWorkoutPlanRepository>();
         var exerciseRepo = sp.GetRequiredService<IExerciseRepository>();
         kernelBuilder.Plugins.AddFromObject(new FitnessPlugin(workoutRepo, exerciseRepo));
