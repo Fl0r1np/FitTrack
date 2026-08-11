@@ -4,7 +4,7 @@
 
 **FitTrack** is a modern fitness tracking platform designed to give users a complete toolbox for managing their health journey. From building custom weekly workout plans to logging daily calorie intake and chatting with an AI fitness assistant, FitTrack brings everything together in a clean, responsive interface.
 
-Built during a Nagarro internship program, it follows a clean architecture approach with a .NET 9 REST API backend and an Angular 21 frontend, containerized with Docker for zero-dependency local setup.
+Built during a Nagarro apprenticeship program, it follows a clean architecture approach with a .NET 9 REST API backend and an Angular 21 frontend, containerized with Docker for zero-dependency local setup.
 
 ---
 
@@ -332,10 +332,10 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## 📄 License
 
-This project was developed as part of a **Nagarro internship program** and is intended for educational purposes.
+This project was developed as part of a **Nagarro apprenticeship program** and is intended for educational purposes.
 
 ---
 
 <div align="center">
-  <p>Built with ❤️ during the Nagarro Internship Program</p>
+  <p>Built with ❤️ during the Nagarro Apprenticeship Program</p>
 </div>
