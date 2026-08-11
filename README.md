@@ -97,12 +97,8 @@ cd Nagarro-Project
 
 **2. Create your environment file**
 
-Copy the example environment file and fill in your secrets:
-```bash
-cp .env.example .env
-```
-
-Edit `.env` with your values (see [Environment Variables](#️-environment-variables) below).
+Create a `.env` file in the project root and fill in your values.
+See the [Environment Variables](#env-vars) section below for the full template.
 
 **3. Start the entire stack**
 ```bash
@@ -125,6 +121,33 @@ docker-compose up --build
 ### 🛠️ Option B: Run Locally (without Docker)
 
 #### Backend (.NET 9)
+
+**Step 1 — Set up .NET User Secrets**
+
+The backend uses [.NET User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets) to manage sensitive configuration locally (instead of hardcoding values in `appsettings.json`).
+
+Run the following commands from the `Backend/FitTrack/FitTrack.Web` directory to initialize and populate your secrets:
+
+```bash
+cd Backend/FitTrack/FitTrack.Web
+
+# Initialize user secrets for the project (only needed once)
+dotnet user-secrets init
+
+# Set each secret individually
+dotnet user-secrets set "JwtSettings:Secret" "SuperSecretFitTrackDevelopmentKeyThatIsVeryLongAndSecure123!"
+dotnet user-secrets set "JwtSettings:Issuer" "FitTrackApi"
+dotnet user-secrets set "JwtSettings:ExpiryMinutes" "120"
+dotnet user-secrets set "JwtSettings:Audience" "FitTrackFrontend"
+dotnet user-secrets set "EmailSettings:SenderName" "FitTrack App"
+dotnet user-secrets set "EmailSettings:SenderEmail" "your-email@gmail.com"
+dotnet user-secrets set "EmailSettings:Password" "YOUR_EMAIL_PASSWORD"
+dotnet user-secrets set "Gemini:ApiKey" "YOUR_GEMINI_API_KEY"
+```
+
+> **Note:** User Secrets are stored securely on your local machine and are **never committed to source control**. The `UserSecretsId` is already configured in `FitTrack.Web.csproj`.
+
+**Step 2 — Restore, migrate and run**
 
 ```bash
 cd Backend/FitTrack
@@ -156,6 +179,8 @@ ng serve
 The frontend will be available at `http://localhost:4200` with hot-reloading enabled.
 
 ---
+
+<a id="env-vars"></a>
 
 ## ⚙️ Environment Variables
 
