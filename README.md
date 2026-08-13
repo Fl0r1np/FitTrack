@@ -44,7 +44,7 @@ Built during a Nagarro apprenticeship program, it follows a clean architecture a
 ## 📁 Project Structure
 
 ```
-Nagarro-Project/
+FitTrack/
 ├── Backend/
 │   └── FitTrack/                        # ASP.NET Core 9 Solution
 │       ├── FitTrack.Web/                # Entry point: Controllers, Middleware, Program.cs
@@ -91,8 +91,8 @@ This is the fastest way to get the full stack running with **zero local dependen
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/Fl0r1np/Nagarro-Project.git
-cd Nagarro-Project
+git clone https://github.com/Fl0r1np/FitTrack.git
+cd FitTrack
 ```
 
 **2. Create your environment file**
