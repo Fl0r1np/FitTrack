@@ -1,6 +1,6 @@
 # FitTrack
 
-## 📖 About
+## About
 
 **FitTrack** is a modern fitness tracking platform designed to give users a complete toolbox for managing their health journey. From building custom weekly workout plans to logging daily calorie intake and chatting with an AI fitness assistant, FitTrack brings everything together in a clean, responsive interface.
 
@@ -8,22 +8,22 @@ Built during a Nagarro apprenticeship program, it follows a clean architecture a
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **Authentication & Authorization** — Secure JWT-based login and registration with email confirmation and password reset
-- 🏋️ **Workout Plan Management** — Create, browse, and add to favorite public workout plans
-- 📊 **Calorie Tracking** — Log daily meals and track progress against a dynamically computed TDEE (Total Daily Energy Expenditure) using the Mifflin-St Jeor formula
-- 🎯 **Goal Management** — Set active fitness goals (Weight Loss, Muscle Gain, etc.) and track achievement history with stats
-- 🤖 **AI Fitness Assistant** — Integrated chatbot powered by Microsoft Semantic Kernel, supporting **Google Gemini** (cloud) and **Ollama** (local LLM, currently active with `llama3.1:8b`) for personalized fitness advice
-- 📈 **Progress Charts** — Interactive Chart.js visualizations for calorie history and body weight trends
-- 👤 **User Profile** — Manage personal data, body stats, and profile picture uploads
-- 🐳 **One-Command Docker Setup** — Run the entire stack (frontend, backend, database) with a single `docker-compose up` command
-- 📝 **Structured Logging** — Serilog-powered logging with compact JSON formatting
-- 🛡️ **Rate Limiting** — Per-endpoint rate limit policies (e.g., `CaloriesPolicy`, `ChatPolicy`) to prevent API abuse
+- **Authentication & Authorization** — Secure JWT-based login and registration with email confirmation and password reset
+- **Workout Plan Management** — Create, browse, and add to favorite public workout plans
+- **Calorie Tracking** — Log daily meals and track progress against a dynamically computed TDEE (Total Daily Energy Expenditure) using the Mifflin-St Jeor formula
+- **Goal Management** — Set active fitness goals (Weight Loss, Muscle Gain, etc.) and track achievement history with stats
+- **AI Fitness Assistant** — Integrated chatbot powered by Microsoft Semantic Kernel, supporting **Google Gemini** (cloud) and **Ollama** (local LLM, currently active with `llama3.1:8b`) for personalized fitness advice
+- **Progress Charts** — Interactive Chart.js visualizations for calorie history and body weight trends
+- **User Profile** — Manage personal data, body stats, and profile picture uploads
+- **One-Command Docker Setup** — Run the entire stack (frontend, backend, database) with a single `docker-compose up` command
+- **Structured Logging** — Serilog-powered logging with compact JSON formatting
+- **Rate Limiting** — Per-endpoint rate limit policies (e.g., `CaloriesPolicy`, `ChatPolicy`) to prevent API abuse
 
 ---
 
-## 🏗️ Tech Stack
+## Tech Stack
 
 | Layer | Technology | Version |
 |---|---|---|
@@ -41,7 +41,7 @@ Built during a Nagarro apprenticeship program, it follows a clean architecture a
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 FitTrack/
@@ -69,7 +69,7 @@ FitTrack/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -85,7 +85,7 @@ Choose your preferred setup method:
 
 ---
 
-### ⚡ Option A: Run with Docker (Recommended)
+### Option A: Run with Docker (Recommended)
 
 This is the fastest way to get the full stack running with **zero local dependencies** (other than Docker).
 
@@ -118,7 +118,7 @@ docker-compose up --build
 
 ---
 
-### 🛠️ Option B: Run Locally (without Docker)
+### Option B: Run Locally (without Docker)
 
 #### Backend (.NET 9)
 
@@ -182,7 +182,7 @@ The frontend will be available at `http://localhost:4200` with hot-reloading ena
 
 <a id="env-vars"></a>
 
-## ⚙️ Environment Variables
+## Environment Variables
 
 The application is configured via a `.env` file in the project root (used by Docker Compose).
 
@@ -225,11 +225,11 @@ EmailSettings__SenderEmail=no-reply@fittrack.com
 EmailSettings__SenderPassword=YOUR_EMAIL_PASSWORD
 ```
 
-> **⚠️ Never commit your `.env` file to version control.** It is already listed in `.gitignore`.
+> **Never commit your `.env` file to version control.** It is already listed in `.gitignore`.
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 #### Backend Tests
 
@@ -257,7 +257,7 @@ npm test
 
 ---
 
-## 📐 API Overview
+## API Overview
 
 The backend exposes a RESTful API documented via Swagger at `/swagger` when running locally or in development mode.
 
@@ -273,7 +273,7 @@ The backend exposes a RESTful API documented via Swagger at `/swagger` when runn
 
 ---
 
-## 🏛️ Architecture
+## Architecture
 
 FitTrack follows a **Clean Architecture / Layered Architecture** pattern:
 
@@ -302,7 +302,7 @@ Key architectural decisions are documented in [`/docs/adr`](./docs/adr):
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please follow the steps below:
 
@@ -330,12 +330,6 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ---
 
-## 📄 License
+## License
 
 This project was developed as part of a **Nagarro apprenticeship program** and is intended for educational purposes.
-
----
-
-<div align="center">
-  <p>Built with ❤️ during the Nagarro Apprenticeship Program</p>
-</div>
